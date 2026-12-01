@@ -76,28 +76,29 @@ Describe 'Atlas power-saving state' {
         Mock Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware { @() }
         Mock Restore-AtlasBalancedPowerScheme -ModuleName Atlas.Hardware
         Mock Write-AtlasLog -ModuleName Atlas.Hardware
+        $script:powPath = Join-Path $TestDrive 'SynezPublicPower.pow'
+        Set-Content -LiteralPath $script:powPath -Value 'pow' -NoNewline
+        Mock Resolve-AtlasBundledPowerPlanPath -ModuleName Atlas.Hardware { $script:powPath }
     }
 
-    It 'creates the Atlas plan from Balanced and applies only the four reviewed AC settings' {
+    It 'imports the bundled Synez Public Power plan under the fixed Atlas GUID' {
         $script:activeQueue.Enqueue($script:custom)
         $script:activeQueue.Enqueue($script:atlas)
+        $pow = Join-Path $TestDrive 'SynezPublicPower.pow'
+        Set-Content -LiteralPath $pow -Value 'pow' -NoNewline
+        Mock Resolve-AtlasBundledPowerPlanPath -ModuleName Atlas.Hardware { $pow }
 
         Invoke-PowerSavingCore -Mode Atlas
 
         Should -Invoke Save-AtlasPreviousPowerScheme -ModuleName Atlas.Hardware -Times 1 -Exactly `
             -ParameterFilter { $SchemeGuid -ceq $script:custom }
         Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 1 -Exactly -ParameterFilter {
-            $ArgumentList[0] -ceq '/duplicatescheme' -and
-                $ArgumentList[1] -ceq $script:balanced -and
+            $ArgumentList[0] -ceq '/import' -and
+                $ArgumentList[1] -ceq $pow -and
                 $ArgumentList[2] -ceq $script:atlas
         }
-        Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 3 -Exactly -ParameterFilter {
-            $ArgumentList[0] -ceq '/setacvalueindex'
-        }
-        # The processor performance time check interval keeps Balanced's value.
         Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 0 -Exactly -ParameterFilter {
-            $ArgumentList[0] -ceq '/setacvalueindex' -and
-                $ArgumentList[3] -ceq '4d2b0152-7d5c-498b-88e2-34345392a2c5'
+            $ArgumentList[0] -ceq '/duplicatescheme' -or $ArgumentList[0] -ceq '/setacvalueindex'
         }
         Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 1 -Exactly -ParameterFilter {
             $ArgumentList[0] -ceq '/setactive' -and
@@ -114,6 +115,9 @@ Describe 'Atlas power-saving state' {
         }
         $script:activeQueue.Enqueue($script:atlas)
         $script:activeQueue.Enqueue($script:atlas)
+        $pow = Join-Path $TestDrive 'SynezPublicPower.pow'
+        Set-Content -LiteralPath $pow -Value 'pow' -NoNewline
+        Mock Resolve-AtlasBundledPowerPlanPath -ModuleName Atlas.Hardware { $pow }
 
         Invoke-PowerSavingCore -Mode Atlas
 
@@ -127,6 +131,9 @@ Describe 'Atlas power-saving state' {
             $ArgumentList[0] -ceq '/delete' -and
                 $ArgumentList[1] -ceq $script:atlas
         }
+        Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 1 -Exactly -ParameterFilter {
+            $ArgumentList[0] -ceq '/import' -and $ArgumentList[2] -ceq $script:atlas
+        }
     }
 
     It 'replaces an Atlas plan that Modern Standby leaves out of the list' {
@@ -135,12 +142,15 @@ Describe 'Atlas power-saving state' {
         Mock Test-AtlasPowerSchemeStored -ModuleName Atlas.Hardware { $SchemeGuid -ceq $script:atlas }
         $script:activeQueue.Enqueue($script:balanced)
         $script:activeQueue.Enqueue($script:atlas)
+        $pow = Join-Path $TestDrive 'SynezPublicPower.pow'
+        Set-Content -LiteralPath $pow -Value 'pow' -NoNewline
+        Mock Resolve-AtlasBundledPowerPlanPath -ModuleName Atlas.Hardware { $pow }
         $script:calls = New-Object Collections.Generic.List[string]
         Mock Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware { $script:calls.Add($ArgumentList[0]); @() }
 
         Invoke-PowerSavingCore -Mode Atlas
 
-        $script:calls.IndexOf('/delete') | Should -BeLessThan $script:calls.IndexOf('/duplicatescheme')
+        $script:calls.IndexOf('/delete') | Should -BeLessThan $script:calls.IndexOf('/import')
         Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 1 -Exactly -ParameterFilter {
             $ArgumentList[0] -ceq '/delete' -and $ArgumentList[1] -ceq $script:atlas
         }
@@ -207,7 +217,7 @@ Describe 'Atlas power-saving state' {
         Should -Invoke Clear-AtlasPreviousPowerScheme -ModuleName Atlas.Hardware -Times 0 -Exactly
     }
 
-    It 'recovers a missing Balanced plan before creating the Atlas plan' {
+    It 'recovers a missing Balanced plan before importing the Synez plan' {
         $script:restoredBalanced = $false
         Mock Get-AtlasPowerSchemeInventory -ModuleName Atlas.Hardware {
             if ($script:restoredBalanced) { $script:balanced }
@@ -216,6 +226,9 @@ Describe 'Atlas power-saving state' {
         Mock Restore-AtlasBalancedPowerScheme -ModuleName Atlas.Hardware { $script:restoredBalanced = $true }
         $script:activeQueue.Enqueue($script:custom)
         $script:activeQueue.Enqueue($script:atlas)
+        $pow = Join-Path $TestDrive 'SynezPublicPower.pow'
+        Set-Content -LiteralPath $pow -Value 'pow' -NoNewline
+        Mock Resolve-AtlasBundledPowerPlanPath -ModuleName Atlas.Hardware { $pow }
 
         Invoke-PowerSavingCore -Mode Atlas
 
@@ -225,7 +238,7 @@ Describe 'Atlas power-saving state' {
             $SchemeGuid -ceq $script:custom
         }
         Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 1 -Exactly -ParameterFilter {
-            $ArgumentList[0] -ceq '/duplicatescheme' -and $ArgumentList[1] -ceq $script:balanced
+            $ArgumentList[0] -ceq '/import' -and $ArgumentList[2] -ceq $script:atlas
         }
     }
 
@@ -292,14 +305,17 @@ Describe 'Recovering a missing active power plan' {
                     }
                     else { $ArgumentList[1] }
                 }
-                '/duplicatescheme' {
-                    if ($script:reportedActive -cne $script:balanced) { throw 'Balanced must be active before duplication.' }
+                '/import' {
+                    if ($ArgumentList[2] -cne $script:atlas) { throw 'Import must use the fixed Atlas GUID.' }
                 }
             }
         }
+        $pow = Join-Path $TestDrive 'SynezPublicPower.pow'
+        Set-Content -LiteralPath $pow -Value 'pow' -NoNewline
+        Mock Resolve-AtlasBundledPowerPlanPath -ModuleName Atlas.Hardware { $pow }
     }
 
-    It 'recovers from all-zero inventory and active-plan output before applying the Atlas plan' {
+    It 'recovers from all-zero inventory and active-plan output before importing the Synez plan' {
         Invoke-PowerSavingCore -Mode Atlas
 
         $script:reportedActive | Should -BeExactly $script:atlas
@@ -309,6 +325,9 @@ Describe 'Recovering a missing active power plan' {
         }
         Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 0 -Exactly -ParameterFilter {
             $ArgumentList[0] -eq '/restoredefaultschemes' -or $ArgumentList -contains $script:unsetGuid
+        }
+        Should -Invoke Invoke-AtlasPowerCfg -ModuleName Atlas.Hardware -Times 1 -Exactly -ParameterFilter {
+            $ArgumentList[0] -ceq '/import' -and $ArgumentList[2] -ceq $script:atlas
         }
     }
 
@@ -828,7 +847,7 @@ Describe 'Hardware toggle companions' {
         }
         Should -Invoke Write-AtlasPartial -ModuleName Atlas.Toggles -Times 1 -Exactly
         Should -Invoke Write-AtlasSuccess -ModuleName Atlas.Toggles -Times 1 -Exactly -ParameterFilter {
-            $Text -like 'The Atlas AC power policy is active*'
+            $Text -like 'The Synez Public Power plan is active*'
         }
     }
 

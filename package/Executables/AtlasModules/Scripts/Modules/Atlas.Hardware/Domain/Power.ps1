@@ -1,18 +1,55 @@
 # Atlas.Hardware domain: the Atlas power scheme and device power saving.
 #
-# 'Atlas' duplicates the Windows Balanced scheme under a fixed GUID, applies three
-# AC settings and activates it, remembering the previously active scheme in
-# the Atlas services state key. 'Default' reactivates that remembered scheme (or
-# Balanced when it is gone) and deletes the Atlas scheme. Every powercfg call is
-# exit-code checked and the final active scheme is verified.
+# 'Atlas' imports the bundled Synez Public Power plan under a fixed GUID and
+# activates it, remembering the previously active scheme in the Atlas services
+# state key. 'Default' reactivates that remembered scheme (or Balanced when it
+# is gone) and deletes the Atlas scheme. Every powercfg call is exit-code
+# checked and the final active scheme is verified.
 
 # The Atlas scheme's GUID is fixed so Atlas can always find, replace and verify its own plan.
+# The bundled .pow already uses this GUID (FriendlyName: Synez Power Plan).
 # 381b4222-f694-41f0-9685-ff5bb260df2e is the Windows Balanced scheme (SCHEME_BALANCED).
 $script:AtlasPowerScheme = '11111111-1111-1111-1111-111111111111'
 $script:BalancedPowerScheme = '381b4222-f694-41f0-9685-ff5bb260df2e'
+$script:BundledPowerPlanRelativePath = 'Other\SynezPublicPower.pow'
 $script:PowerStateSubKey = 'SOFTWARE\AtlasOS\Services\PowerSaving'
 $script:PowerStateValue = 'PreviousPowerSchemeGuid'
 $script:PowerTransactionMutexName = 'Global\AtlasOS.PowerSaving.Transaction.v1'
+
+function Get-AtlasBundledPowerPlanPath {
+    <#
+    .SYNOPSIS
+        Returns the absolute path of the bundled Synez Public Power .pow file.
+    #>
+    $modulesPath = $null
+    try {
+        $context = Get-AtlasContext
+        if ($null -ne $context -and
+            $null -ne $context.PSObject.Properties['AtlasModulesPath'] -and
+            -not [string]::IsNullOrWhiteSpace([string]$context.AtlasModulesPath)) {
+            $modulesPath = [IO.Path]::GetFullPath([string]$context.AtlasModulesPath)
+        }
+    }
+    catch {
+        $modulesPath = $null
+    }
+    if ([string]::IsNullOrWhiteSpace($modulesPath)) {
+        $modulesPath = [IO.Path]::Combine([Environment]::GetFolderPath('Windows'), 'AtlasModules')
+    }
+    return [IO.Path]::Combine($modulesPath, $script:BundledPowerPlanRelativePath)
+}
+
+function Resolve-AtlasBundledPowerPlanPath {
+    <#
+    .SYNOPSIS
+        Returns the bundled .pow path after checking that the file exists.
+    #>
+    $path = Get-AtlasBundledPowerPlanPath
+    if (-not [IO.File]::Exists($path)) {
+        throw "The bundled Synez Public Power plan is missing at '$path'."
+    }
+    return $path
+}
 
 function ConvertTo-AtlasPowerSchemeGuid {
     param(
@@ -385,36 +422,11 @@ function Invoke-AtlasPowerSavingState {
                     -ArgumentList @('/delete', $script:AtlasPowerScheme))
         }
 
+        # Import the bundled Synez Public Power plan under the fixed Atlas GUID.
+        # docs/power-saving-policy.md describes the plan and the AC values Health checks.
+        $powerPlanPath = Resolve-AtlasBundledPowerPlanPath
         [void](Invoke-AtlasPowerCfg -FilePath $PowerCfgPath `
-                -ArgumentList @('/duplicatescheme', $script:BalancedPowerScheme, $script:AtlasPowerScheme))
-        [void](Invoke-AtlasPowerCfg -FilePath $PowerCfgPath `
-                -ArgumentList @(
-                    '/changename',
-                    $script:AtlasPowerScheme,
-                    'Atlas Power Scheme',
-                    'Atlas AC power policy with documented Windows settings.'
-                ))
-
-        # Subgroup GUID, setting GUID, AC value; docs/power-saving-policy.md lists each one:
-        # Hard disk > NVMe NOPPME off; Processor power management > Allow Throttle States
-        # off; Display > Turn off display after never.
-        # The processor performance time check interval keeps Balanced's value: Windows
-        # counts its performance, core-parking and hybrid-core decisions in these
-        # intervals, so a longer one makes the CPU slower to respond to load.
-        foreach ($setting in @(
-                @('0012ee47-9041-4b5d-9b77-535fba8b1442', 'fc7372b6-ab2d-43ee-8797-15e9841f2cca', '0'),
-                @('54533251-82be-4824-96c1-47b60b740d00', '3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb', '0'),
-                @('7516b95f-f776-4464-8c53-06167f40cc99', '3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e', '0')
-            )) {
-            [void](Invoke-AtlasPowerCfg -FilePath $PowerCfgPath `
-                    -ArgumentList @(
-                        '/setacvalueindex',
-                        $script:AtlasPowerScheme,
-                        $setting[0],
-                        $setting[1],
-                        $setting[2]
-                    ))
-        }
+                -ArgumentList @('/import', $powerPlanPath, $script:AtlasPowerScheme))
         [void](Invoke-AtlasPowerCfg -FilePath $PowerCfgPath `
                 -ArgumentList @('/setactive', $script:AtlasPowerScheme))
         $expectedActive = $script:AtlasPowerScheme
@@ -446,9 +458,10 @@ function Invoke-AtlasPowerSavingState {
 function Set-AtlasPowerSavingState {
     <#
     .SYNOPSIS
-        Applies the Atlas AC power policy (Mode Atlas) or restores the previously
-        active power plan and removes the Atlas plan (Mode Default). Requires
-        Administrator rights; concurrent Atlas power operations are serialised.
+        Imports the bundled Synez Public Power plan (Mode Atlas) or restores the
+        previously active power plan and removes the Atlas plan (Mode Default).
+        Requires Administrator rights; concurrent Atlas power operations are
+        serialised.
     #>
     [CmdletBinding()]
     param(
@@ -465,7 +478,7 @@ function Set-AtlasPowerSavingState {
     Invoke-AtlasPowerTransaction -Operation {
         if (-not $Silent) {
             Write-AtlasStep -Text $(if ($Mode -ceq 'Atlas') {
-                    'Applying the Atlas AC power policy...'
+                    'Importing the Synez Public Power plan...'
                 }
                 else {
                     'Restoring the previous power plan...'

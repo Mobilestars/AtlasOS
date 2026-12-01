@@ -64,6 +64,15 @@ Third-party components keep their own licences, listed with each entry.
 - Licence: [CC0 1.0 Universal](https://github.com/TheyCreeper/StoreFixer/blob/main/LICENSE)
 - Used by: the `FixMSStoreIssues` troubleshooting toggle
 
+## Synez Public Power plan
+
+| Path | SHA-256 |
+| --- | --- |
+| `AtlasModules/Other/SynezPublicPower.pow` | `431B915E5BC26C0269624EED6F94D1163BEEA1E3352F24D03471FC212898E6C4` |
+
+- Source: Synez Public Power (`.pow`), FriendlyName **Synez Power Plan**, scheme GUID `11111111-1111-1111-1111-111111111111`
+- Used by: the `PowerSaving` toggle Disable state and the install choice **Turn off power saving**, which import this plan with `powercfg /import` under that fixed GUID ([power-saving policy](../../../docs/power-saving-policy.md))
+
 ## Autoruns and PowerRun
 
 | Path | SHA-256 |

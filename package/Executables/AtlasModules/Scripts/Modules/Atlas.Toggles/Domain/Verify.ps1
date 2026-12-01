@@ -14,8 +14,9 @@ function Get-AtlasPowerPlanValue {
 
 function Test-AtlasPowerPlanDrift {
     param([string]$StateName)
-    # The Atlas plan's fixed GUID and, below, its three AC settings must match what
-    # Set-AtlasPowerSavingState (Atlas.Hardware) applies.
+    # The imported Synez Public Power plan's fixed GUID and, below, three AC
+    # settings Health still checks must match what Set-AtlasPowerSavingState
+    # (Atlas.Hardware) leaves active.
     $root = 'HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes'
     $atlas = '11111111-1111-1111-1111-111111111111'
     $issue = {

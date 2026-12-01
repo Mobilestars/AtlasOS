@@ -1,4 +1,4 @@
-# Companion for the PowerSaving toggle: applies the Atlas power settings or restores the
+# Companion for the PowerSaving toggle: imports the Synez Public Power plan or restores the
 # earlier power plan, and sets device power saving to match. Invoke-AtlasPowerSavingToggle
 # runs as Administrator when you run a launcher, when the install applies your power-saving
 # choice and when an update replays the recorded state.
@@ -9,11 +9,11 @@ function Invoke-AtlasPowerSavingToggle {
     switch -CaseSensitive ([string]$Toggle.State) {
         'Disable' {
             $mode = 'Atlas'
-            $message = "The Atlas AC power policy is active, and Windows can't turn off devices to save power."
+            $message = "The Synez Public Power plan is active, and Windows can't turn off devices to save power."
         }
         'Enable' {
             $mode = 'Default'
-            $message = 'The previous power plan, or Balanced when none was saved, is active, the Atlas plan was removed and Windows can turn off devices to save power again.'
+            $message = 'The previous power plan, or Balanced when none was saved, is active, the Synez Public Power plan was removed and Windows can turn off devices to save power again.'
         }
         default { throw "PowerSaving: unsupported state '$($Toggle.State)'." }
     }
