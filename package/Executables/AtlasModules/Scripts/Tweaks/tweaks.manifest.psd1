@@ -13,6 +13,7 @@
             ParentModes = @('Fresh', 'Upgrade')
             Tweaks      = @(
                 'atlas-network-settings'
+                'set-tcp-autotuning-normal'
                 'shares/restrict-anonymous-access'
                 'shares/restrict-anonymous-enumeration'
                 'shares/disable-smb-bandwidth-throttling'

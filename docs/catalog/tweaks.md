@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 184
+- Category tweaks: 185
 - Standalone tweaks: 3
 - Disabled definitions: 5
 
@@ -33,6 +33,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | Tweak | Description | Conditions | Work |
 | --- | --- | --- | --- |
 | `atlas-network-settings`<br>Apply Atlas Network Settings | Applies the Atlas network adapter defaults through the DefaultAtlasNetwork toggle. It turns off adapter power-saving features such as Green Ethernet and DMA coalescing for steadier latency, which slightly raises idle power use on laptops. | | Toggle [DefaultAtlasNetwork](toggles.md#defaultatlasnetwork) Enable |
+| `set-tcp-autotuning-normal`<br>Set TCP Auto-Tuning to Normal | Sets the TCP receive window auto-tuning level to normal with `netsh int tcp set global autotuninglevel=normal`, which is the Windows default and keeps upload and download throughput steady across typical networks. | | Run 1 |
 | `shares/restrict-anonymous-access`<br>Restrict Anonymous Access | Blocks anonymous access to named pipes and shares, so users who haven't signed in can't reach them. | | Registry 1 |
 | `shares/restrict-anonymous-enumeration`<br>Restrict Anonymous Enumeration of Shares | Stops anonymous users listing the shares on this PC. | | Registry 1 |
 | `shares/disable-smb-bandwidth-throttling`<br>Disable SMB Bandwidth Throttling | Turns off SMB client bandwidth throttling, the same setting as `Set-SmbClientConfiguration -EnableBandwidthThrottling 0`. It mainly speeds up file shares over high-latency links, where the redirector throttles by design, and has little effect on a local network. | | Registry 1 |
