@@ -28,6 +28,7 @@
                 'config-automatic-maintenance'
                 'disable-background-apps'
                 'disable-fth'
+                'disable-game-bar'
                 'disable-power-throttling'
                 'disable-sleep-study'
                 'respect-power-modes-search'
@@ -271,8 +272,6 @@
         # LLMNR handles single-label \\PCNAME lookups where router DNS has no record;
         # mDNS's .local names don't replace that behaviour.
         @{ Slug = 'networking/disable-llmnr'; Reason = 'Preserves single-label home-LAN name resolution where router DNS doesn''t register clients.' }
-        # Users who want Game Bar removed can use the FSOGameBar toggle.
-        @{ Slug = 'performance/disable-game-bar'; Reason = 'Game Bar capture and overlays remain supported, including Xbox app dependencies.' }
         @{ Slug = 'qol/explorer/disable-folders-this-pc'; Reason = 'Kept for reference; Atlas leaves the user folders in This PC.' }
         @{ Slug = 'qol/startup-shutdown/enable-verbose-messages'; Reason = 'Kept for reference; the Verbose Status Messages launcher turns these messages on.' }
         @{ Slug = 'qol/startup-shutdown/force-end-shutdown-apps'; Reason = 'Closing apps without a prompt can lose unsaved work.' }

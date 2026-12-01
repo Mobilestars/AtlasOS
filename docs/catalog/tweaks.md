@@ -6,9 +6,9 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 185
+- Category tweaks: 186
 - Standalone tweaks: 3
-- Disabled definitions: 5
+- Disabled definitions: 4
 
 ## How to read this page
 
@@ -49,6 +49,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `config-automatic-maintenance`<br>Configure Automatic Maintenance | Stops Automatic Maintenance waking the PC. Maintenance itself stays on, because it runs drive optimisation (defragmentation and TRIM) and other upkeep. | | Registry 1 |
 | `disable-background-apps`<br>Disable Background Apps | Turns off background activity for Store apps, which saves memory and CPU time. Their background tasks stop too, such as Mail and Calendar notifications and Phone Link. Windows 11 Settings only allows apps again one at a time; the Background Apps launcher turns them all back on. | | Registry 2 |
 | `disable-fth`<br>Disable Fault Tolerant Heap (FTH) | Turns off Fault Tolerant Heap, which applies mitigations to programs that crash repeatedly and slows them down while it's active. | | Registry 1, Run 1, RemovePaths 1 |
+| `disable-game-bar`<br>Disable FSO and Game Bar | Turns off fullscreen optimisations, Xbox Game Bar and game recording through the FSOGameBar toggle, and records that choice so updates keep Game Bar removed. The install also removes the Xbox Game Bar and related Xbox AppX packages. | | Toggle [FSOGameBar](toggles.md#fsogamebar) Disable |
 | `disable-power-throttling`<br>Disable Power Throttling | Turns off Windows power throttling for foreground apps, which can improve responsiveness at the cost of higher power use. | | Registry 1 |
 | `disable-sleep-study`<br>Disable Modern Standby SleepStudy | Turns off the Sleep Study diagnostic logs and the Power Efficiency Diagnostics task, which record standby and power activity in the background. | | ScheduledTasks 1, Run 3 |
 | `respect-power-modes-search`<br>Respect Power Modes Windows Search Indexing | Makes Windows Search indexing follow the current power mode, so it backs off in power-saving modes instead of draining the battery. | | Registry 1 |
@@ -283,7 +284,6 @@ Each stays in the folder for reference, with the reason it's disabled.
 | Tweak | Reason |
 | --- | --- |
 | `networking/disable-llmnr` | Preserves single-label home-LAN name resolution where router DNS doesn't register clients. |
-| `performance/disable-game-bar` | Game Bar capture and overlays remain supported, including Xbox app dependencies. |
 | `qol/explorer/disable-folders-this-pc` | Kept for reference; Atlas leaves the user folders in This PC. |
 | `qol/startup-shutdown/enable-verbose-messages` | Kept for reference; the Verbose Status Messages launcher turns these messages on. |
 | `qol/startup-shutdown/force-end-shutdown-apps` | Closing apps without a prompt can lose unsaved work. |

@@ -42,6 +42,12 @@ function Get-AtlasAppxRemovalDefinition {
         [pscustomobject]@{ Name = 'SpotifyAB.SpotifyMusic*';                      Option = $null;                 IgnoreErrors = $false }
         [pscustomobject]@{ Name = 'Microsoft.549981C3F5F10*';                     Option = $null;                 IgnoreErrors = $false; AllowMissingProvisioningFiles = $true }
         [pscustomobject]@{ Name = 'Microsoft.XboxApp*';                           Option = $null;                 IgnoreErrors = $false }
+        # Xbox Game Bar and related gaming packages (Uninstall Xbox Gamebar.bat).
+        [pscustomobject]@{ Name = 'Microsoft.XboxGamingOverlay*';                 Option = $null;                 IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.XboxIdentityProvider*';              Option = $null;                 IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.Xbox.TCUI*';                         Option = $null;                 IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.GamingApp*';                         Option = $null;                 IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.GamingServices*';                    Option = $null;                 IgnoreErrors = $true }
         [pscustomobject]@{ Name = 'microsoft.windowscommunicationsapps*';          Option = $null;                 IgnoreErrors = $false }
         [pscustomobject]@{ Name = 'Microsoft.MSPaint*';                           Option = $null;                 IgnoreErrors = $false }
         [pscustomobject]@{ Name = 'Microsoft.Paint*';                             Option = $null;                 IgnoreErrors = $false }
