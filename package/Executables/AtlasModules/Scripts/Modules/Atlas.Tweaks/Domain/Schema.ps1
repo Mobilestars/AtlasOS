@@ -13,7 +13,10 @@ $script:AtlasKnownOptions = @(
     'install-another-browser', 'install-toolbox', 'install-eclean',
     'keyboard-shortcuts', 'keyboard-selector', 'keyboard-single',
     'mitigations-default', 'mitigations-disable',
-    'remove-snipping-tool', 'uninstall-edge'
+    'remove-snipping-tool', 'uninstall-edge',
+    'svchost-ram-skip', 'svchost-ram-4gb', 'svchost-ram-6gb', 'svchost-ram-8gb',
+    'svchost-ram-12gb', 'svchost-ram-16gb', 'svchost-ram-24gb', 'svchost-ram-32gb',
+    'svchost-ram-48gb', 'svchost-ram-64gb', 'svchost-ram-96gb', 'svchost-ram-128gb'
 )
 
 $script:AtlasRegistryValueTypes = @('String', 'ExpandString', 'Binary', 'DWord', 'MultiString', 'QWord', 'None')

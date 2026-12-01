@@ -81,6 +81,62 @@
       ]
     },
     {
+      "id": "svchost-ram",
+      "kind": "single",
+      "default": "svchost-ram-skip",
+      "description": "Optionally set the service host split threshold for a listed RAM size. Choose the amount that matches this PC. Atlas never detects RAM automatically. For any other amount, leave the Windows default so nothing changes.",
+      "options": [
+        {
+          "id": "svchost-ram-skip",
+          "label": "Don't change (Windows default)"
+        },
+        {
+          "id": "svchost-ram-4gb",
+          "label": "4 GB"
+        },
+        {
+          "id": "svchost-ram-6gb",
+          "label": "6 GB"
+        },
+        {
+          "id": "svchost-ram-8gb",
+          "label": "8 GB"
+        },
+        {
+          "id": "svchost-ram-12gb",
+          "label": "12 GB"
+        },
+        {
+          "id": "svchost-ram-16gb",
+          "label": "16 GB"
+        },
+        {
+          "id": "svchost-ram-24gb",
+          "label": "24 GB"
+        },
+        {
+          "id": "svchost-ram-32gb",
+          "label": "32 GB"
+        },
+        {
+          "id": "svchost-ram-48gb",
+          "label": "48 GB"
+        },
+        {
+          "id": "svchost-ram-64gb",
+          "label": "64 GB"
+        },
+        {
+          "id": "svchost-ram-96gb",
+          "label": "96 GB"
+        },
+        {
+          "id": "svchost-ram-128gb",
+          "label": "128 GB"
+        }
+      ]
+    },
+    {
       "id": "system",
       "kind": "multiple",
       "learnMore": "https://atlasos.net/docs/atlas-configuration/settings/",

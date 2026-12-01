@@ -37,6 +37,7 @@
                 'respect-power-modes-search'
                 'system/optimize-ntfs'
                 'system/disable-service-host-split'
+                'system/set-svchost-split-threshold'
                 'system/win32-priority-separation'
             )
         }

@@ -110,8 +110,9 @@ The machine pass applies the action keys in this order: `Registry`, `Services`, 
 
 ### Options
 
-`Option` takes one of these values: `auto-updates-default`, `auto-updates-disable`, `browser-brave`, `browser-chrome`, `browser-firefox`, `browser-librewolf`, `defender-disable`, `defender-enable`, `disable-core-isolation`, `disable-hibernation`, `disable-power-saving`, `install-another-browser`, `install-toolbox`, `install-eclean`, `keyboard-shortcuts`, `keyboard-selector`, `keyboard-single`, `mitigations-default`, `mitigations-disable`, `remove-snipping-tool` or `uninstall-edge`.
+`Option` takes one of these values: `auto-updates-default`, `auto-updates-disable`, `browser-brave`, `browser-chrome`, `browser-firefox`, `browser-librewolf`, `defender-disable`, `defender-enable`, `disable-core-isolation`, `disable-hibernation`, `disable-power-saving`, `install-another-browser`, `install-toolbox`, `install-eclean`, `keyboard-shortcuts`, `keyboard-selector`, `keyboard-single`, `mitigations-default`, `mitigations-disable`, `remove-snipping-tool`, `uninstall-edge`, `svchost-ram-skip`, `svchost-ram-4gb`, `svchost-ram-6gb`, `svchost-ram-8gb`, `svchost-ram-12gb`, `svchost-ram-16gb`, `svchost-ram-24gb`, `svchost-ram-32gb`, `svchost-ram-48gb`, `svchost-ram-64gb`, `svchost-ram-96gb` or `svchost-ram-128gb`.
 A cleared check box or a default answer has no tweak of its own.
+`svchost-ram-skip` leaves `SvcHostSplitThresholdInKB` alone; the listed GB answers set it through `performance/system/set-svchost-split-threshold`.
 `defender-disable` (Windows Security = No) also turns off Core Isolation through `scripts/disable-core-isolation.ps1` and applies `security/disable-security-maintenance-toasts`.
 When an update chooses again, the Choices step applies it and undoes Atlas's earlier Disable where Atlas recorded one; see [Choose again](../../../../../docs/upgrading.md#choose-again).
 

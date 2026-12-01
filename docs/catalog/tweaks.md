@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 194
+- Category tweaks: 195
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -58,6 +58,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `respect-power-modes-search`<br>Respect Power Modes Windows Search Indexing | Makes Windows Search indexing follow the current power mode, so it backs off in power-saving modes instead of draining the battery. | | Registry 1 |
 | `system/optimize-ntfs`<br>Optimize NTFS | Stops NTFS recording last-access times and creating short 8.3 file names, which saves disk writes. Backup or storage software that relies on last-access times can be affected. | | Run 2 |
 | `system/disable-service-host-split`<br>Disable Service Host Splitting | Groups services into fewer service host processes, cutting about 70 svchost processes to about 20 and saving some memory. Xbox services stay separate so Game Bar keeps working. Microsoft notes that services sharing a host lose their isolation, so one crashing service can stop the others in its host. | | Script `disable-service-host-split.ps1` |
+| `system/set-svchost-split-threshold`<br>Set Service Host Split Threshold by RAM | Sets SvcHostSplitThresholdInKB when you pick a listed RAM size in Your choices. Atlas never detects RAM. Choosing do not change, or any amount outside the list, leaves the Windows default alone. | | Script `set-svchost-split-threshold.ps1` |
 | `system/win32-priority-separation`<br>Prioritize Foreground Applications | Sets Win32PrioritySeparation to 0x26: short, variable time slices with a triple boost for the app in the foreground. This matches the Programs setting in Performance Options and the Windows default, so it only changes PCs where other tools set server-style or invalid values. | | Registry 1 |
 
 ## privacy
