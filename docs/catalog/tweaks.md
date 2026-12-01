@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 193
+- Category tweaks: 194
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -145,6 +145,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `disable-auto-app-archival`<br>Disable Automatic Store App Archiving | Stops Microsoft Store archiving apps you rarely use, so they don't disappear and need downloading again. | | Toggle [AppStoreArchiving](toggles.md#appstorearchiving) Disable |
 | `add-sharing-settings-shortcut`<br>Add Network Sharing Shortcut | Adds a shortcut to the network sharing settings in the File Sharing folder in AtlasDesktop. | | Script `add-sharing-settings-shortcut.ps1` |
 | `add-startup-folder-shortcut`<br>Add Startup Folder Shortcut | Adds a shortcut in Additional Tools that opens the current user Startup folder with `explorer.exe shell:startup`. | | Script `add-startup-folder-shortcut.ps1` |
+| `add-device-manager-shortcut`<br>Add Device Manager Shortcut | Adds a Device Manager shortcut in Windows Settings that opens `devmgmt.msc`. | | Script `add-device-manager-shortcut.ps1` |
 | `appearance/atlas-theme`<br>Add Theme | Sets the lock screen policy on fresh installs. The dark theme and lock screen image need a real user session, so Initialize-NewUser applies them: for the install user during the install, and for each new account at its first sign-in. | Fresh installs only | Registry 1, Script `atlas-theme.ps1` |
 | `appearance/disallow-theme-changes`<br>Disallow Themes to Change Certain Personalized Features | Stops themes changing your mouse pointers and desktop icons, so a theme changes only its wallpaper, colours and sounds. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 2 |
 | `windows-update/disable-nagging`<br>Disable WU Nagging | Hides the Windows Update link that offers the Media Creation Tool for a newer Windows release. | | Registry 1 |
