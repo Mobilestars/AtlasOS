@@ -14,6 +14,7 @@
             Tweaks      = @(
                 'atlas-network-settings'
                 'set-tcp-autotuning-normal'
+                'disable-udp-receive-offload'
                 'shares/restrict-anonymous-access'
                 'shares/restrict-anonymous-enumeration'
                 'shares/disable-smb-bandwidth-throttling'
