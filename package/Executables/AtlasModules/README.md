@@ -64,6 +64,20 @@ Third-party components keep their own licences, listed with each entry.
 - Licence: [CC0 1.0 Universal](https://github.com/TheyCreeper/StoreFixer/blob/main/LICENSE)
 - Used by: the `FixMSStoreIssues` troubleshooting toggle
 
+## Autoruns and PowerRun
+
+| Path | SHA-256 |
+| --- | --- |
+| `AtlasDesktop/8. Additional Tools/Autoruns/Autoruns64.exe` | `F59056339DE56820E57C961D6DDD9032BD78AF9F2333797944F4EE57B77EE2CA` |
+| `AtlasDesktop/8. Additional Tools/Autoruns/PowerRun.exe` | `33CA26855C2732F0E807E1D1F11FE704EFB9FBE95E67D113492CC6958986038C` |
+
+- Autoruns: Sysinternals Autoruns (x64), from [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns).
+  Licence: Sysinternals Software License Terms (shown by the program).
+- PowerRun: v1.7 from [Sordum PowerRun](https://www.sordum.org/9410/powerrun-v1-7/).
+  Licence: freeware from Sordum; copyright 2016-2024 www.sordum.org.
+- Used by: the Additional Tools Autoruns folder.
+  `Open Autoruns.cmd` starts Autoruns through PowerRun as TrustedInstaller so startup entries can be changed without Access Denied errors.
+
 ## CBS component packages
 
 | Path | SHA-256 |
