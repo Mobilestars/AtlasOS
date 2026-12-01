@@ -15,6 +15,7 @@
                 'atlas-network-settings'
                 'set-tcp-autotuning-normal'
                 'disable-udp-receive-offload'
+                'apply-network-optimizations'
                 'shares/restrict-anonymous-access'
                 'shares/restrict-anonymous-enumeration'
                 'shares/disable-smb-bandwidth-throttling'
