@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 191
+- Category tweaks: 192
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -119,7 +119,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `bcdedit-tweaks`<br>Configure Boot Configuration | Uses the legacy boot menu, which appears before Windows starts loading, and sets its timeout to 10 seconds. | | Run 2 |
 | `best-wallpaper-quality`<br>Disable Wallpaper Compression | Stops Windows compressing JPEG wallpapers, so they show at full quality. | | Registry 1 |
 | `disable-mouse-accel`<br>Disable Mouse Acceleration | Turns off mouse acceleration (Enhance pointer precision), so the pointer moves the same distance for the same mouse movement at any speed. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 3 |
-| `apply-mouse-fix-curves`<br>Apply 1:1 Mouse Pointer Curves | Sets mouse sensitivity to 10 (6 of 11) and applies SmoothMouse X/Y curves so pointer movement stays 1:1 when Enhance pointer precision is off. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 3 |
+| `apply-mouse-fix-curves`<br>Apply 1:1 Mouse Pointer Curves | Sets mouse sensitivity to 10 (6 of 11) and applies flat SmoothMouse X/Y curves (all zeros) for 1:1 input with Enhance pointer precision off, matching flick-fire style mouse fixes. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 3 |
 | `set-keyboard-switching`<br>Set Keyboard Language Switching | Applies the keyboard language switching method chosen in Atlas Manager through the KeyboardShortcuts toggle. | | Script `set-keyboard-switching.ps1` |
 | `disable-settings-tips`<br>Disable Settings Tips | Turns off online tips in Settings. | | Registry 1 |
 | `disable-spell-checking`<br>Disable Spell Checking | Turns off spell checking, autocorrection, text suggestions and double-tap space for the touch keyboard. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 5 |
@@ -144,6 +144,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `disable-dynamic-lighting`<br>Disable Dynamic Lighting | Turns off Dynamic Lighting, which lets Windows control the RGB lighting on compatible devices. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 1 |
 | `disable-auto-app-archival`<br>Disable Automatic Store App Archiving | Stops Microsoft Store archiving apps you rarely use, so they don't disappear and need downloading again. | | Toggle [AppStoreArchiving](toggles.md#appstorearchiving) Disable |
 | `add-sharing-settings-shortcut`<br>Add Network Sharing Shortcut | Adds a shortcut to the network sharing settings in the File Sharing folder in AtlasDesktop. | | Script `add-sharing-settings-shortcut.ps1` |
+| `add-startup-folder-shortcut`<br>Add Startup Folder Shortcut | Adds a shortcut in Additional Tools that opens the current user Startup folder with `explorer.exe shell:startup`. | | Script `add-startup-folder-shortcut.ps1` |
 | `appearance/atlas-theme`<br>Add Theme | Sets the lock screen policy on fresh installs. The dark theme and lock screen image need a real user session, so Initialize-NewUser applies them: for the install user during the install, and for each new account at its first sign-in. | Fresh installs only | Registry 1, Script `atlas-theme.ps1` |
 | `appearance/disallow-theme-changes`<br>Disallow Themes to Change Certain Personalized Features | Stops themes changing your mouse pointers and desktop icons, so a theme changes only its wallpaper, colours and sounds. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 2 |
 | `windows-update/disable-nagging`<br>Disable WU Nagging | Hides the Windows Update link that offers the Media Creation Tool for a newer Windows release. | | Registry 1 |

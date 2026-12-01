@@ -125,6 +125,7 @@
                 'disable-dynamic-lighting'
                 'disable-auto-app-archival'
                 'add-sharing-settings-shortcut'
+                'add-startup-folder-shortcut'
                 # atlas-theme sets lock-screen policy; the theme itself is applied by
                 # Initialize-NewUser at first sign-in (interactive shell COM).
                 'appearance/atlas-theme'
