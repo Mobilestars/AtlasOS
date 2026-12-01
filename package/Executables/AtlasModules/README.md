@@ -68,10 +68,11 @@ Third-party components keep their own licences, listed with each entry.
 
 | Path | SHA-256 |
 | --- | --- |
-| `AtlasModules/Other/SynezPublicPower.pow` | `431B915E5BC26C0269624EED6F94D1163BEEA1E3352F24D03471FC212898E6C4` |
+| `AtlasModules/Other/SynezPublicPower.pow` | `1002321C1A8413BFC6AB26A6608D123FAA028531EA46C40447638954AA10AC44` |
 
-- Source: Synez Public Power (`.pow`), FriendlyName **Synez Power Plan**, scheme GUID `11111111-1111-1111-1111-111111111111`
-- Used by: the `PowerSaving` toggle Disable state and the install choice **Turn off power saving**, which import this plan with `powercfg /import` under that fixed GUID ([power-saving policy](../../../docs/power-saving-policy.md))
+- Source: [Synez_Public_Power.pow](https://github.com/synez-os/power-synez/raw/refs/heads/main/Synez_Public_Power.pow) from [synez-os/power-synez](https://github.com/synez-os/power-synez), FriendlyName **Synez Power Plan**
+- Used by: the `PowerSaving` toggle Disable state and the install choice **Turn off power saving**, which import this plan with `powercfg /import` under the fixed Atlas GUID `11111111-1111-1111-1111-111111111111`, replacing any earlier plan under that GUID ([power-saving policy](../../../docs/power-saving-policy.md))
+- Atlas does not delete Windows Balanced, Power Saver, High Performance or Ultimate Performance schemes (unlike some community import scripts), because Balanced remains the PowerSaving rollback fallback.
 
 ## Autoruns and PowerRun
 

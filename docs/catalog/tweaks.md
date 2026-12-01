@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 189
+- Category tweaks: 190
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -229,6 +229,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `disable-automatic-restart-signon`<br>Disable Automatic Restart Sign-On | Stops Windows using your saved credentials to sign in after a restart and restore your apps behind the lock screen; you sign in yourself instead. | | Registry 1 |
 | `disable-remote-assistance`<br>Disable Remote Assistance | Turns off Remote Assistance and its firewall rules, removing a rarely used way to reach the PC remotely. | | Registry 2, Run 1 |
 | `disable-security-maintenance-toasts`<br>Disable Security and Maintenance Toasts | Turns off Security and Maintenance toast notifications. Applied only when Windows Security is not kept, because those toasts include Defender and maintenance alerts. | Only with option `defender-disable`; Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 1 |
+| `disable-dma-remapping`<br>Disable DMA Remapping | Sets DmaRemappingCompatible to 0 on every service key that already has it, so Windows stops treating those drivers as DMA-remapping compatible. Applied only when Windows Security is not kept, because this weakens Kernel DMA Protection. Needs a reboot to take effect. | Only with option `defender-disable`; Once: fresh installs, and updates from Atlas versions before 0.6.2 | Script `disable-dma-remapping.ps1` |
 
 ## debloat
 

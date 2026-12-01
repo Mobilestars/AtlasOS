@@ -214,6 +214,7 @@
                 # Security-risk registry from community tweak packs: only when Windows
                 # Security (Microsoft Defender) is not kept.
                 'disable-security-maintenance-toasts'
+                'disable-dma-remapping'
             )
         }
         @{

@@ -127,6 +127,8 @@ No compatibility switch restores the old per-device changes.
   An existing value is kept, so a rerun never replaces the original target.
   A value that isn't a `REG_SZ` GUID stops the run.
 - **Disable** deletes any existing plan under the fixed Atlas GUID, imports `Other\SynezPublicPower.pow` with that GUID (`powercfg /import`), and activates it.
+  That replaces any earlier Atlas/Synez plan under the same GUID when settings in the bundled `.pow` change.
+  Windows stock schemes (Balanced, Power Saver, High Performance, Ultimate Performance) are left installed.
 - **Default** activates the saved plan if it's installed and isn't the Atlas GUID, otherwise Balanced, then deletes the Synez/Atlas plan.
 - **Per-plan choices:** CPU idle and sleep settings belong to each plan, so after either state the toggle applies the recorded CpuIdle and Sleep choices to the plan it left active.
   A recorded choice that doesn't apply on this PC, such as disabling CPU idle with SMT on, is skipped.
