@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 187
+- Category tweaks: 189
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -46,6 +46,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | Tweak | Description | Conditions | Work |
 | --- | --- | --- | --- |
 | `config-mmcss`<br>Configure the Multimedia Class Scheduler Service | Lets the Multimedia Class Scheduler Service give games, audio and video playback up to 90% of CPU time, reserving 10% for background tasks instead of 20%. It also sets the Games MMCSS task so it isn't treated as background-only. | | Registry 3 |
+| `configure-boot-timers`<br>Configure Boot Timers | Disables dynamic tick and clears platform clock and platform tick BCD values, so the kernel uses a steady timer configuration that some gaming and low-latency setups prefer. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Run 3 |
 | `disable-auto-folder-discovery`<br>Disable Automatic Folder Discovery | Stops File Explorer working out a folder type, such as Pictures, from each folder's contents, so large folders open without that scan. | | Registry 2 |
 | `config-automatic-maintenance`<br>Configure Automatic Maintenance | Stops Automatic Maintenance waking the PC. Maintenance itself stays on, because it runs drive optimisation (defragmentation and TRIM) and other upkeep. | | Registry 1 |
 | `disable-background-apps`<br>Disable Background Apps | Turns off background activity for Store apps, which saves memory and CPU time. Their background tasks stop too, such as Mail and Calendar notifications and Phone Link. Windows 11 Settings only allows apps again one at a time; the Background Apps launcher turns them all back on. | | Registry 2 |
@@ -117,6 +118,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `bcdedit-tweaks`<br>Configure Boot Configuration | Uses the legacy boot menu, which appears before Windows starts loading, and sets its timeout to 10 seconds. | | Run 2 |
 | `best-wallpaper-quality`<br>Disable Wallpaper Compression | Stops Windows compressing JPEG wallpapers, so they show at full quality. | | Registry 1 |
 | `disable-mouse-accel`<br>Disable Mouse Acceleration | Turns off mouse acceleration (Enhance pointer precision), so the pointer moves the same distance for the same mouse movement at any speed. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 3 |
+| `apply-mouse-fix-curves`<br>Apply 1:1 Mouse Pointer Curves | Sets mouse sensitivity to 10 (6 of 11) and applies SmoothMouse X/Y curves so pointer movement stays 1:1 when Enhance pointer precision is off. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 3 |
 | `set-keyboard-switching`<br>Set Keyboard Language Switching | Applies the keyboard language switching method chosen in Atlas Manager through the KeyboardShortcuts toggle. | | Script `set-keyboard-switching.ps1` |
 | `disable-settings-tips`<br>Disable Settings Tips | Turns off online tips in Settings. | | Registry 1 |
 | `disable-spell-checking`<br>Disable Spell Checking | Turns off spell checking, autocorrection, text suggestions and double-tap space for the touch keyboard. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 5 |

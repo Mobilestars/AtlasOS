@@ -25,6 +25,7 @@
             ParentModes = @('Fresh', 'Upgrade')
             Tweaks      = @(
                 'config-mmcss'
+                'configure-boot-timers'
                 'disable-auto-folder-discovery'
                 'config-automatic-maintenance'
                 'disable-background-apps'
@@ -96,6 +97,7 @@
                 'bcdedit-tweaks'
                 'best-wallpaper-quality'
                 'disable-mouse-accel'
+                'apply-mouse-fix-curves'
                 'set-keyboard-switching'
                 'disable-settings-tips'
                 'disable-spell-checking'
