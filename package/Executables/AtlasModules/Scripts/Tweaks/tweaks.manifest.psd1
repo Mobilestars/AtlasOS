@@ -237,6 +237,7 @@
                 'set-file-associations'
                 'disable-core-isolation'
                 'disable-mitigations'
+                'disable-bcd-mitigations'
                 'disable-pnp'
                 'set-profile-pictures'
                 'backup-services'

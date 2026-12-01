@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 192
+- Category tweaks: 193
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -47,7 +47,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | Tweak | Description | Conditions | Work |
 | --- | --- | --- | --- |
 | `config-mmcss`<br>Configure the Multimedia Class Scheduler Service | Lets the Multimedia Class Scheduler Service give games, audio and video playback up to 90% of CPU time, reserving 10% for background tasks instead of 20%. It also sets the Games MMCSS task so it isn't treated as background-only. | | Registry 3 |
-| `configure-boot-timers`<br>Configure Boot Timers | Disables dynamic tick and clears platform clock and platform tick BCD values, so the kernel uses a steady timer configuration that some gaming and low-latency setups prefer. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Run 3 |
+| `configure-boot-timers`<br>Configure Boot Timers | Disables dynamic tick, clears platform clock and platform tick BCD values, turns off firmware PCI settings for the boot entry, and sets TSC sync policy to Enhanced, so the kernel uses a steady timer configuration that some gaming and low-latency setups prefer. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Run 5 |
 | `disable-auto-folder-discovery`<br>Disable Automatic Folder Discovery | Stops File Explorer working out a folder type, such as Pictures, from each folder's contents, so large folders open without that scan. | | Registry 2 |
 | `config-automatic-maintenance`<br>Configure Automatic Maintenance | Stops Automatic Maintenance waking the PC. Maintenance itself stays on, because it runs drive optimisation (defragmentation and TRIM) and other upkeep. | | Registry 1 |
 | `disable-background-apps`<br>Disable Background Apps | Turns off background activity for Store apps, which saves memory and CPU time. Their background tasks stop too, such as Mail and Calendar notifications and Phone Link. Windows 11 Settings only allows apps again one at a time; the Background Apps launcher turns them all back on. | | Registry 2 |
@@ -254,6 +254,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `set-file-associations`<br>Set File Associations | Registers the Atlas file handlers for the install user; which apps open each file type stays your choice. | Fresh installs only | Script `set-file-associations.ps1` as the install user |
 | `disable-core-isolation`<br>Disable Virtualization-Based Security | Turns off Virtualisation-Based Security and Memory Integrity through Microsoft's documented registry controls when you decline Windows Security or tick the VBS check box. Credential Guard, LSA protection, kernel stack protection and optional Windows features stay as they are. | | Script `disable-core-isolation.ps1` |
 | `disable-mitigations`<br>Disable Mitigations | Turns off Windows exploit protection mitigations through the Mitigations toggle when you choose that in Atlas Manager. | Only with option `mitigations-disable` | Toggle [Mitigations](toggles.md#mitigations) Disable |
+| `disable-bcd-mitigations`<br>Disable BCD Spectre and Mitigations | Turns off BCD Spectre mitigations and the BCD mitigations element when you choose to disable mitigations in Atlas Manager. Does not set nx AlwaysOff, which would disable DEP and fight the Mitigations toggle. | Only with option `mitigations-disable`; Once: fresh installs, and updates from Atlas versions before 0.6.2 | Run 2 |
 | `disable-pnp`<br>Disable Devices | Turns off the LLDP network adapter binding and devices most PCs don't use, to reduce background work. The File Sharing toggle manages the SMB and discovery bindings. | Fresh and Rebase installs only | Script `disable-pnp.ps1` |
 | `set-profile-pictures`<br>Set Profile Pictures | Sets the default Atlas profile pictures. | Fresh and Rebase installs only | Script `set-profile-pictures.ps1` |
 | `backup-services`<br>Backup Atlas Services and Drivers | Backs up the startup settings of the Atlas services and drivers after the other tweaks, so their defaults can be restored later. | Fresh and Rebase installs only | Script `backup-services.ps1` |
