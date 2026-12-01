@@ -26,23 +26,6 @@
   "estimatedMinutes": 15,
   "choices": [
     {
-      "id": "defender",
-      "kind": "single",
-      "default": "defender-enable",
-      "description": "Microsoft Defender is the antivirus built into Windows. Remove it only if you understand the risks and plan to use another antivirus app. Whichever you choose, Atlas turns off Smart App Control, Enhanced Phishing Protection and Find my device.",
-      "learnMore": "https://atlasos.net/docs/atlas-configuration/security/#defender",
-      "options": [
-        {
-          "id": "defender-enable",
-          "label": "Keep Microsoft Defender (recommended)"
-        },
-        {
-          "id": "defender-disable",
-          "label": "Remove Microsoft Defender"
-        }
-      ]
-    },
-    {
       "id": "mitigations",
       "kind": "single",
       "default": "mitigations-default",
@@ -113,8 +96,7 @@
         },
         {
           "id": "disable-core-isolation",
-          "label": "Turn off virtualisation-based security (VBS)",
-          "default": true
+          "label": "Turn off virtualisation-based security (VBS)"
         }
       ]
     },
@@ -179,6 +161,23 @@
           "id": "browser-chrome",
           "label": "Chrome",
           "image": "chrome"
+        }
+      ]
+    },
+    {
+      "id": "defender",
+      "kind": "single",
+      "default": "defender-enable",
+      "description": "Enable Windows Security after setup? Yes keeps Microsoft Defender. No removes it and also applies the security-reducing tweaks that hide Security and Maintenance alerts. Whichever you choose, Atlas turns off Smart App Control, Enhanced Phishing Protection and Find my device.",
+      "learnMore": "https://atlasos.net/docs/atlas-configuration/security/#defender",
+      "options": [
+        {
+          "id": "defender-enable",
+          "label": "Yes (recommended)"
+        },
+        {
+          "id": "defender-disable",
+          "label": "No"
         }
       ]
     }

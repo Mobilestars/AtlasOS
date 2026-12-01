@@ -1400,11 +1400,11 @@ mod tests {
             use ScreenKind::{Defender, Extras, Keyboard, Mitigations, Updates};
             shown("options-first-install", &|m| {
                 assert!(m.update_choices().is_none() && m.rebase_choices().is_none());
-                assert_eq!(asked(m), [Defender, Mitigations, Updates, Keyboard, Extras]);
+                assert_eq!(asked(m), [Mitigations, Updates, Keyboard, Defender, Extras]);
                 assert!(m.extras_shown);
             });
             shown("options-one-layout", &|m| {
-                assert_eq!(asked(m), [Defender, Mitigations, Updates, Extras]);
+                assert_eq!(asked(m), [Mitigations, Updates, Defender, Extras]);
                 assert!(m.effective_options().iter().any(|o| o == "keyboard-single"));
             });
             shown("options-extras-folded", &|m| assert!(!m.extras_shown && asked(m).contains(&Extras)));

@@ -574,7 +574,7 @@ options-extras-show = Show
 options-extras-hide = Hide
 # Under each question's title, one sentence at most. What every Defender answer turns off
 # is in the Install step's details (summary-turned-off).
-question-defender-description = Microsoft Defender is the antivirus built into Windows.
+question-defender-description = Yes keeps Microsoft Defender. No removes it and applies the security-reducing tweaks.
 question-mitigations-description = These protections, also called security mitigations, defend against processor flaws, such as Spectre and Meltdown, and attacks that exploit bugs in apps.
 question-auto-updates-description = Either way, Atlas keeps Windows on its current version and turns off automatic updates for Microsoft Store apps.
 question-browser-description = Atlas won't change your browser settings.
@@ -597,8 +597,8 @@ extra-uninstall-edge = Your Edge bookmarks, history and saved passwords on this 
 extra-install-toolbox = Helps you manage your Atlas settings, though some features may be unfinished while it's in beta.
 extra-install-eclean = A tool from the team behind AtlasOS for reviewing junk files and startup apps, which needs an account and an internet connection.
 # Short names for each decision (summary rows) and the question each screen asks.
-screen-defender-title = Microsoft Defender
-screen-defender-question = Keep Microsoft Defender?
+screen-defender-title = Windows Security
+screen-defender-question = Enable Windows Security?
 screen-mitigations-title = Processor protections
 screen-mitigations-question = Keep Windows' processor protections?
 screen-updates-title = Windows Update
@@ -614,7 +614,7 @@ screen-extras-title = Optional extras
 # the language does mid-sentence: in English, product names keep their capitals and other names
 # are lower case.
 screen-update-path-name = how Atlas updates
-screen-defender-name = Microsoft Defender
+screen-defender-name = Windows Security
 screen-mitigations-name = processor protections
 screen-updates-name = Windows Update
 screen-keyboard-name = keyboard languages
@@ -706,9 +706,9 @@ browser-also = { $installed } stays installed, and Atlas installs { $browser } a
 ## without the recommendation, for the Install step's summary, Home and the
 ## records, where the choice is already made.
 
-package-option-defender-enable = Keep Microsoft Defender (recommended)
-package-option-defender-enable-short = Keep Microsoft Defender
-package-option-defender-disable = Remove Microsoft Defender
+package-option-defender-enable = Yes (recommended)
+package-option-defender-enable-short = Yes
+package-option-defender-disable = No
 package-option-mitigations-default = Keep processor protections (recommended)
 package-option-mitigations-default-short = Keep processor protections
 package-option-mitigations-disable = Turn off processor protections
@@ -726,7 +726,7 @@ package-option-browser-brave = Brave
 package-option-browser-librewolf = LibreWolf
 package-option-browser-firefox = Firefox
 package-option-browser-chrome = Chrome
-package-choice-defender-description = Microsoft Defender is the antivirus built into Windows. Remove it only if you understand the risks and plan to use another antivirus app. Whichever you choose, Atlas turns off Smart App Control, Enhanced Phishing Protection and Find my device.
+package-choice-defender-description = Enable Windows Security after setup? Yes keeps Microsoft Defender. No removes it and also applies the security-reducing tweaks that hide Security and Maintenance alerts. Remove Defender only if you understand the risks and plan to use another antivirus app. Whichever you choose, Atlas turns off Smart App Control, Enhanced Phishing Protection and Find my device.
 package-choice-mitigations-description = These protections, also called security mitigations, help defend against processor flaws, such as Spectre and Meltdown, and against attacks that exploit bugs in apps. Keeping the Windows defaults is recommended.
 package-choice-auto-updates-description = Windows updates include security fixes. You can have Windows install them automatically or install them yourself. Either way, Atlas keeps Windows on its current version, which gets security fixes only until Microsoft ends support for it. Atlas also turns off automatic updates for Microsoft Store apps, so update them in Microsoft Store.
 package-choice-browser-description = Choose a browser to install. Atlas won't change your browser settings.

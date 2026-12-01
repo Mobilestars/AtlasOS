@@ -5,8 +5,8 @@
     Atlas Manager runs this script elevated. To run it directly when testing, use an
     elevated Windows PowerShell 5.1 prompt inside the extracted package:
 
-        .\AtlasModules\Scripts\Entry\Install-Atlas.ps1 -Option defender-enable,
-            mitigations-default, auto-updates-disable, keyboard-shortcuts [-Option ...] [-Unattended]
+        .\AtlasModules\Scripts\Entry\Install-Atlas.ps1 -Option mitigations-default,
+            auto-updates-disable, keyboard-shortcuts, defender-enable [-Option ...] [-Unattended]
             [-ChooseAgain]
             [-Restart]
             [-RestartComment <text>]
@@ -22,10 +22,10 @@
     before the install plan starts.
 .PARAMETER Option
     Option ids from the choices in atlas.json. Every single choice that's asked
-    (Defender, mitigations, automatic updates, keyboard language switching, and the
-    browser when install-another-browser is given) needs exactly one option, and an
-    option of a choice that isn't asked is refused; Get-AtlasPackageChoice in the
-    Atlas.InstallState module lists each choice's options.
+    (mitigations, automatic updates, keyboard language switching, Windows Security,
+    and the browser when install-another-browser is given) needs exactly one option,
+    and an option of a choice that isn't asked is refused; Get-AtlasPackageChoice in
+    the Atlas.InstallState module lists each choice's options.
 .PARAMETER Unattended
     Never prompts; blocking requirements still apply.
 .PARAMETER WindowsSecurityConfirmed

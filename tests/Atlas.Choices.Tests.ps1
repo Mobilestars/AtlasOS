@@ -315,6 +315,11 @@ Describe 'Get-AtlasChoiceToggleTarget' {
             Expected = @('VbsState=Disable*')
         }
         @{
+            Case = 'declining Windows Security also turns VBS off'
+            Options = @('defender-disable'); Records = @{}; CoreIsolationOff = $false
+            Expected = @('VbsState=Disable')
+        }
+        @{
             Case = 'clearing Turn off VBS changes nothing without a record while VBS is on or unread'
             Options = @(); Records = @{}; CoreIsolationOff = $null
             Expected = @()

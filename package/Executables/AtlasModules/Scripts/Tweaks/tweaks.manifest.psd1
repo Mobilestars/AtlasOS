@@ -27,6 +27,7 @@
                 'config-automatic-maintenance'
                 'disable-background-apps'
                 'disable-fth'
+                'disable-power-throttling'
                 'disable-sleep-study'
                 'respect-power-modes-search'
                 'system/optimize-ntfs'
@@ -45,7 +46,9 @@
                 'disable-lockscreen-camera'
                 # AllowExperimentation is an obsolete MDM policy. The PolicyManager\current
                 # variant can block Known Issue Rollback fixes.
+                'disable-mfu-tracking'
                 'disable-online-speech-recognition'
+                'disable-voice-activation'
                 'disable-pca'
                 'disable-perf-track'
                 'disable-privacy-experience'
@@ -105,6 +108,11 @@
                 'hide-disabled-disconnected-sounds'
                 'show-all-tasks-control-panel'
                 'visual-effects'
+                'disable-transparency'
+                'disable-toast-notifications'
+                'disable-cloud-push-notifications'
+                'disable-smart-clipboard'
+                'enable-auto-game-mode'
                 'disable-tips'
                 'disable-win11-settings-banner'
                 'disable-screen-capture-hotkey'
@@ -198,6 +206,9 @@
                 'block-anonymous-enum-sam'
                 'disable-automatic-restart-signon'
                 'disable-remote-assistance'
+                # Security-risk registry from community tweak packs: only when Windows
+                # Security (Microsoft Defender) is not kept.
+                'disable-security-maintenance-toasts'
             )
         }
         @{

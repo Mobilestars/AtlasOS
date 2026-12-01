@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 175
+- Category tweaks: 184
 - Standalone tweaks: 3
 - Disabled definitions: 5
 
@@ -43,11 +43,12 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 
 | Tweak | Description | Conditions | Work |
 | --- | --- | --- | --- |
-| `config-mmcss`<br>Configure the Multimedia Class Scheduler Service | Lets the Multimedia Class Scheduler Service give games, audio and video playback up to 90% of CPU time, reserving 10% for background tasks instead of 20%. | | Registry 1 |
+| `config-mmcss`<br>Configure the Multimedia Class Scheduler Service | Lets the Multimedia Class Scheduler Service give games, audio and video playback up to 90% of CPU time, reserving 10% for background tasks instead of 20%. It also sets the Games MMCSS task so it isn't treated as background-only. | | Registry 3 |
 | `disable-auto-folder-discovery`<br>Disable Automatic Folder Discovery | Stops File Explorer working out a folder type, such as Pictures, from each folder's contents, so large folders open without that scan. | | Registry 2 |
 | `config-automatic-maintenance`<br>Configure Automatic Maintenance | Stops Automatic Maintenance waking the PC. Maintenance itself stays on, because it runs drive optimisation (defragmentation and TRIM) and other upkeep. | | Registry 1 |
 | `disable-background-apps`<br>Disable Background Apps | Turns off background activity for Store apps, which saves memory and CPU time. Their background tasks stop too, such as Mail and Calendar notifications and Phone Link. Windows 11 Settings only allows apps again one at a time; the Background Apps launcher turns them all back on. | | Registry 2 |
 | `disable-fth`<br>Disable Fault Tolerant Heap (FTH) | Turns off Fault Tolerant Heap, which applies mitigations to programs that crash repeatedly and slows them down while it's active. | | Registry 1, Run 1, RemovePaths 1 |
+| `disable-power-throttling`<br>Disable Power Throttling | Turns off Windows power throttling for foreground apps, which can improve responsiveness at the cost of higher power use. | | Registry 1 |
 | `disable-sleep-study`<br>Disable Modern Standby SleepStudy | Turns off the Sleep Study diagnostic logs and the Power Efficiency Diagnostics task, which record standby and power activity in the background. | | ScheduledTasks 1, Run 3 |
 | `respect-power-modes-search`<br>Respect Power Modes Windows Search Indexing | Makes Windows Search indexing follow the current power mode, so it backs off in power-saving modes instead of draining the battery. | | Registry 1 |
 | `system/optimize-ntfs`<br>Optimize NTFS | Stops NTFS recording last-access times and creating short 8.3 file names, which saves disk writes. Backup or storage software that relies on last-access times can be affected. | | Run 2 |
@@ -60,12 +61,14 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 
 | Tweak | Description | Conditions | Work |
 | --- | --- | --- | --- |
-| `config-app-permissions`<br>Configure App Permissions | Denies apps access to your location, account information, app diagnostics and generative AI by default. You can still allow each app in Settings. | | Registry 4 |
+| `config-app-permissions`<br>Configure App Permissions | Denies apps access to location, notifications, contacts, calendar, phone, messaging, radios, libraries, the file system and other sensitive capabilities by default. Camera, microphone and programmatic screenshots stay at the Windows default so apps can still ask. You can allow each app in Settings. | | Registry 21 |
 | `config-windows-media-player`<br>Configure Windows Media Player | Turns off the Windows Media Player first-run wizard and usage tracking, and stops Windows Media DRM going online. | | Registry 3 |
 | `disable-activity-feed`<br>Disable Activity Feed | Turns off the activity feed, so Windows doesn't keep a timeline of the apps and files you used. | | Registry 1 |
 | `disable-app-launch-tracking`<br>Disable App Launch Tracking | Stops Windows tracking which apps you start, which it uses to rank Start and search results. | | Registry 1 |
 | `disable-lockscreen-camera`<br>Disable Lockscreen Camera | Turns off the camera on the lock screen. | | Registry 1 |
+| `disable-mfu-tracking`<br>Disable Most Frequently Used Tracking | Stops Windows tracking which apps you use most often for Start and search ranking through the EdgeUI MFU policy. | | Registry 2 |
 | `disable-online-speech-recognition`<br>Disable Online Speech Recognition | Turns off online speech recognition, so your voice isn't sent to Microsoft's speech service. You can turn it back on in Settings. | | Registry 1 |
+| `disable-voice-activation`<br>Disable Voice Activation | Turns off voice activation for apps, so they can't listen for their wake words in the background. | | Registry 2 |
 | `disable-pca`<br>Disable Program Compatibility Assistant (PCA) | Turns off the Program Compatibility Assistant and the application compatibility engine, with their service, app inventory and compatibility database task. | | Registry 5, Services 2, ScheduledTasks 1 |
 | `disable-perf-track`<br>Disable Performance Track | Turns off PerfTrack, which records responsiveness events for Microsoft's diagnostics. | | Registry 1 |
 | `disable-privacy-experience`<br>Disable OOBE Privacy Experience | Stops Windows showing its privacy settings screen after an update, so that screen can't change the settings Atlas applied. | | Registry 1 |
@@ -95,7 +98,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `cloud/disallow-message-cloud-sync`<br>Disallow Message Service Cloud Sync | Stops Windows backing up text messages to the cloud. | | Registry 1 |
 | `cloud/disallow-clipboard-sync`<br>Disallow Clipboard Cloud Sync | Stops the clipboard syncing across devices through your Microsoft account. Local clipboard history (Windows+V) still works. | | Registry 1 |
 | `telemetry/disable-activation-telemetry`<br>Disable Key Management System Telemetry | Stops this PC sending KMS client activation data to Microsoft by turning off online AVS validation. | | Registry 1 |
-| `telemetry/disable-ceip`<br>Disable Customer Experience Improvement Program | Turns off the Customer Experience Improvement Program for Windows and App-V, which sends usage data to Microsoft. | | Registry 2 |
+| `telemetry/disable-ceip`<br>Disable Customer Experience Improvement Program | Turns off the Customer Experience Improvement Program for Windows, App-V and Visual Studio SQM, which send usage data to Microsoft. | | Registry 4 |
 | `telemetry/disable-diagnostic-tracing`<br>Disable Diagnostic Tracing | Turns off performance diagnostic tracing, which records system activity, events and errors. | | Registry 1 |
 | `telemetry/disable-dotnet-cli-telemetry`<br>Disable .NET CLI Telemetry | Turns off .NET CLI telemetry for every user by setting DOTNET_CLI_TELEMETRY_OPTOUT. | | Registry 1 |
 | `telemetry/disable-input-telemetry`<br>Disable Input Telemetry | Stops Windows collecting typing, inking and handwriting data, including typing insights and handwriting error reports. | | Registry 9 |
@@ -124,6 +127,11 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `hide-disabled-disconnected-sounds`<br>Hide Disabled and Disconnected Devices in Sounds Panel | Hides disabled and disconnected devices in the Sound control panel (mmsys.cpl). | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 2 |
 | `show-all-tasks-control-panel`<br>Show All Tasks in Control Panel | Adds All Tasks, also called God Mode, to Control Panel: one list of every Control Panel setting. | | Registry 6 |
 | `visual-effects`<br>Configure Visual Effects | Applies the Atlas visual effects: window and taskbar animations and Aero Peek are off, while font smoothing, thumbnails, window contents while dragging and selection effects stay on. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 11 |
+| `disable-transparency`<br>Disable Transparency | Turns off transparency effects in Windows, including the taskbar and Start menu acrylic effect. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 1 |
+| `disable-toast-notifications`<br>Disable Toast Notifications | Turns off toast notifications and several common Windows toast categories, so the Action Centre stays quieter. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 4 |
+| `disable-cloud-push-notifications`<br>Disable Cloud Push Notifications | Stops Windows using the network for cloud application push notifications. | | Registry 1 |
+| `disable-smart-clipboard`<br>Disable Smart Clipboard | Turns off Smart Clipboard suggested actions, so Windows doesn't offer actions based on what you copy. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 1 |
+| `enable-auto-game-mode`<br>Enable Auto Game Mode | Turns on Game Mode automatically when you play a game, so Windows prioritises the game. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 1 |
 | `disable-tips`<br>Disable Tips | Turns off Windows tips through the CloudContent policy, which Enterprise and Education editions enforce. | | Registry 1 |
 | `disable-win11-settings-banner`<br>Disable Windows 11 Settings Banner | Hides the banner at the top of Settings, which shows offers such as Microsoft 365 on editions other than Enterprise. | | Registry 1 |
 | `disable-screen-capture-hotkey`<br>Disable Screen Capture Hotkey | Stops the Print Screen key opening screen capture once Snipping Tool is removed. | Only with option `remove-snipping-tool`; Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 1 |
@@ -215,6 +223,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `block-anonymous-enum-sam`<br>Block Anonymous Enumeration of SAM Accounts | Stops anonymous users listing the accounts on this PC (SAM accounts), which would show attackers what to target. | | Registry 1 |
 | `disable-automatic-restart-signon`<br>Disable Automatic Restart Sign-On | Stops Windows using your saved credentials to sign in after a restart and restore your apps behind the lock screen; you sign in yourself instead. | | Registry 1 |
 | `disable-remote-assistance`<br>Disable Remote Assistance | Turns off Remote Assistance and its firewall rules, removing a rarely used way to reach the PC remotely. | | Registry 2, Run 1 |
+| `disable-security-maintenance-toasts`<br>Disable Security and Maintenance Toasts | Turns off Security and Maintenance toast notifications. Applied only when Windows Security is not kept, because those toasts include Defender and maintenance alerts. | Only with option `defender-disable`; Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 1 |
 
 ## debloat
 
@@ -235,7 +244,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | Tweak | Description | Conditions | Work |
 | --- | --- | --- | --- |
 | `set-file-associations`<br>Set File Associations | Registers the Atlas file handlers for the install user; which apps open each file type stays your choice. | Fresh installs only | Script `set-file-associations.ps1` as the install user |
-| `disable-core-isolation`<br>Disable Virtualization-Based Security | Turns off Virtualisation-Based Security and Memory Integrity through Microsoft's documented registry controls. Credential Guard, LSA protection, kernel stack protection and optional Windows features stay as they are. | Only with option `disable-core-isolation` | Script `disable-core-isolation.ps1` |
+| `disable-core-isolation`<br>Disable Virtualization-Based Security | Turns off Virtualisation-Based Security and Memory Integrity through Microsoft's documented registry controls when you decline Windows Security or tick the VBS check box. Credential Guard, LSA protection, kernel stack protection and optional Windows features stay as they are. | | Script `disable-core-isolation.ps1` |
 | `disable-mitigations`<br>Disable Mitigations | Turns off Windows exploit protection mitigations through the Mitigations toggle when you choose that in Atlas Manager. | Only with option `mitigations-disable` | Toggle [Mitigations](toggles.md#mitigations) Disable |
 | `disable-pnp`<br>Disable Devices | Turns off the LLDP network adapter binding and devices most PCs don't use, to reduce background work. The File Sharing toggle manages the SMB and discovery bindings. | Fresh and Rebase installs only | Script `disable-pnp.ps1` |
 | `set-profile-pictures`<br>Set Profile Pictures | Sets the default Atlas profile pictures. | Fresh and Rebase installs only | Script `set-profile-pictures.ps1` |

@@ -736,7 +736,7 @@ mod tests {
             };
             let model = installed_model(&mut cx, &temp, Some(&["defender-enable"]), pc);
             model.update(&mut cx, |m, _| {
-                let choices = [Defender, Mitigations, Updates, Keyboard, Extras];
+                let choices = [Mitigations, Updates, Keyboard, Defender, Extras];
                 assert!(m.update_choices().unwrap().complete());
                 let with = |change: bool| -> Vec<(ScreenKind, bool)> {
                     std::iter::once((ScreenKind::UpdatePath, true))

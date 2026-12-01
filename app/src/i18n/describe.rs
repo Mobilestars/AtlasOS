@@ -725,7 +725,7 @@ impl ScreenKind {
         }
     }
 
-    /// The decision as a question ("Keep Microsoft Defender?").
+    /// The decision as a question ("Enable Windows Security?").
     pub fn question(self) -> String {
         match self {
             ScreenKind::Defender => t!("screen-defender-question"),

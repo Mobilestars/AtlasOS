@@ -35,7 +35,7 @@ fn a_first_install_asks_every_question_on_one_screen() {
         act(&mut cx, &model, |m, cx| m.start_flow_at(Step::Options, cx));
         read(&cx, &model, |m| {
             assert_eq!(m.option_screens().len(), 1);
-            assert_eq!(asked(m), [Defender, Mitigations, Updates, Keyboard, Extras]);
+            assert_eq!(asked(m), [Mitigations, Updates, Keyboard, Defender, Extras]);
             assert_eq!(m.choices_screen(), Some(0));
             assert!(m.extras_shown, "the extras start unfolded");
             let groups = m.option_screens()[0].groups().to_vec();
