@@ -359,6 +359,18 @@ New-AtlasShortcut -Source $atlasDesktop `
     -Destination (Join-Path $desktopPath 'Atlas.lnk') `
     -Icon "$atlasFolderIcon,0"
 
+# SetTimerResolution in shell:startup (same target as enable-timer-resolution for Default User).
+$setTimerExe = Join-Path $atlasModules 'Tools\SetTimerResolution.exe'
+$userStartup = [Environment]::GetFolderPath('Startup')
+if ((Test-Path -LiteralPath $setTimerExe -PathType Leaf) -and
+    -not [string]::IsNullOrWhiteSpace($userStartup) -and
+    (Test-Path -LiteralPath $userStartup -PathType Container)) {
+    New-AtlasShortcut -Source $setTimerExe `
+        -Destination (Join-Path $userStartup 'SetTimerResolution.lnk') `
+        -Arguments '--resolution 5060 --no-console' `
+        -WorkingDir (Split-Path -Path $setTimerExe -Parent)
+}
+
 function Invoke-AtlasDesktopCommand {
     param([Parameter(Mandatory)][string]$RelativePath)
 

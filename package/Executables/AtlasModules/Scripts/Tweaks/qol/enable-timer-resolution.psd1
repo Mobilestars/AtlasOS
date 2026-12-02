@@ -1,9 +1,10 @@
 @{
     Name        = 'Enable Timer Resolution at Logon'
-    Description = 'Turns on the TimerResolution toggle so SetTimerResolution runs at every logon through the Force Timer Resolution scheduled task, matching a Startup-folder shortcut to SetTimerResolution.exe. Atlas keeps the tool under AtlasModules and uses that task instead of a shell:startup link.'
+    Description = 'Sets GlobalTimerResolutionRequests and places a SetTimerResolution shortcut in the Default User Startup folder (shell:startup), so the patched Atlas tool runs at logon with `--resolution 5060 --no-console`. Initialize-NewUser adds the same shortcut for the installing user and later accounts. Does not register the Force Timer Resolution scheduled task, to avoid starting the tool twice.'
     OnUpgrade   = 'Once'
     Since       = '0.6.2'
-    Toggle      = @(
-        @{ Name = 'TimerResolution'; State = 'Enable' }
+    Registry    = @(
+        @{ Path = 'HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'; Name = 'GlobalTimerResolutionRequests'; Type = 'DWord'; Data = 1 }
     )
+    Script      = 'enable-timer-resolution.ps1'
 }
