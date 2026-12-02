@@ -323,7 +323,7 @@ Describe 'Resolve-AtlasInstallMode' {
 
 Describe 'Install request validation' {
     It 'accepts a complete option set and rejects unknown, repeated and incomplete sets' {
-        $good = @('defender-enable', 'mitigations-default', 'auto-updates-disable', 'keyboard-shortcuts', 'svchost-ram-skip', 'install-another-browser', 'browser-brave')
+        $good = @('defender-enable', 'mitigations-default', 'auto-updates-disable', 'keyboard-shortcuts', 'cpu-amd-6-cores', 'svchost-ram-skip', 'install-another-browser', 'browser-brave')
         @(Assert-AtlasInstallOptionSet -Options $good -Groups $script:Groups) | Should -Be $good
 
         { Assert-AtlasInstallOptionSet -Options ($good + 'not-an-option') -Groups $script:Groups } | Should -Throw '*not declared*'
@@ -332,11 +332,13 @@ Describe 'Install request validation' {
             Should -Throw '*Exactly one of*'
         { Assert-AtlasInstallOptionSet -Options @('defender-enable', 'mitigations-default') -Groups $script:Groups } |
             Should -Throw '*Exactly one of auto-updates*'
-        { Assert-AtlasInstallOptionSet -Options @('defender-enable', 'mitigations-default', 'auto-updates-disable', 'keyboard-shortcuts', 'svchost-ram-skip', 'browser-brave') -Groups $script:Groups } |
+        { Assert-AtlasInstallOptionSet -Options @('defender-enable', 'mitigations-default', 'auto-updates-disable', 'keyboard-shortcuts', 'cpu-amd-6-cores', 'svchost-ram-skip', 'browser-brave') -Groups $script:Groups } |
             Should -Throw "*require 'install-another-browser'*"
         { Assert-AtlasInstallOptionSet -Options @('defender-enable', 'mitigations-default', 'auto-updates-disable') -Groups $script:Groups } |
             Should -Throw '*Exactly one of keyboard-*'
         { Assert-AtlasInstallOptionSet -Options @('defender-enable', 'mitigations-default', 'auto-updates-disable', 'keyboard-shortcuts') -Groups $script:Groups } |
+            Should -Throw '*Exactly one of cpu-*'
+        { Assert-AtlasInstallOptionSet -Options @('defender-enable', 'mitigations-default', 'auto-updates-disable', 'keyboard-shortcuts', 'cpu-amd-6-cores') -Groups $script:Groups } |
             Should -Throw '*Exactly one of svchost-ram-*'
         { Assert-AtlasInstallOptionSet -Options ($good + 'keyboard-single') -Groups $script:Groups } |
             Should -Throw '*Exactly one of keyboard-*'

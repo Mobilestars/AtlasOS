@@ -1856,3 +1856,23 @@ consequence-keyboard-selector = Menonaktifkan Alt+Shift dan Ctrl+Shift agar tida
 package-choice-keyboard-description = Pilih cara mengganti bahasa keyboard.
 # Written out rather than referencing consequence-keyboard-selector, with the same text.
 consequence-keyboard-single = Menonaktifkan Alt+Shift dan Ctrl+Shift agar tidak berganti tanpa sengaja saat bermain game.
+
+package-option-cpu-amd-6-cores = AMD 6 inti
+package-option-cpu-amd-x3d = AMD X3D
+package-option-cpu-amd-dual-ccd = AMD CCD ganda (seperti 9950X3D)
+package-option-cpu-intel = Prosesor Intel
+package-option-cpu-laptop = Laptop
+package-choice-cpu-description = Pilih CPU yang cocok dengan PC ini. Laptop melewatkan penyesuaian mouse khusus desktop yang sering bentrok dengan touchpad. Jawaban AMD dan Intel saat ini menerapkan pengaturan yang sama; jawaban tersebut dicatat untuk penyesuaian khusus CPU di kemudian hari.
+package-option-svchost-ram-skip = Jangan ubah (default Windows)
+package-option-svchost-ram-4gb = RAM 4 GB
+package-option-svchost-ram-6gb = RAM 6 GB
+package-option-svchost-ram-8gb = RAM 8 GB
+package-option-svchost-ram-12gb = RAM 12 GB
+package-option-svchost-ram-16gb = RAM 16 GB
+package-option-svchost-ram-24gb = RAM 24 GB
+package-option-svchost-ram-32gb = RAM 32 GB
+package-option-svchost-ram-48gb = RAM 48 GB
+package-option-svchost-ram-64gb = RAM 64 GB
+package-option-svchost-ram-96gb = RAM 96 GB
+package-option-svchost-ram-128gb = RAM 128 GB
+package-choice-svchost-ram-description = Secara opsional atur ambang pemisahan service host untuk ukuran RAM yang terdaftar. Pilih jumlah yang cocok dengan PC ini. Atlas tidak pernah mendeteksi RAM secara otomatis. Untuk jumlah lain, biarkan default Windows agar tidak ada yang berubah.

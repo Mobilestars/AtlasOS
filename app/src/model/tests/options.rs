@@ -131,7 +131,7 @@ fn keeping_the_choices_keeps_a_recorded_keyboard_answer() {
         *machine.layouts.lock().unwrap() = Some(1);
         *machine.identity.lock().unwrap() = Some(InstallIdentity::Installed("0.6.0".into()));
         let answers = ["defender-enable", "mitigations-default", "auto-updates-disable"];
-        let with_keyboard = [&answers[..], &["keyboard-shortcuts", "svchost-ram-skip"]].concat();
+        let with_keyboard = [&answers[..], &["keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"]].concat();
         *machine.state.lock().unwrap() = Some(recorded("0.6.0", &with_keyboard));
         let model = new_model(&mut cx, env);
         wait_for(&cx, &model, "startup recovery", |m| !m.recovering).await;
@@ -174,7 +174,7 @@ fn a_rebuilt_windows_asks_only_what_its_record_lacks() {
             m.install_identity = Ok(InstallIdentity::Installed("0.5.0".into()));
             m.atlas = Ok(None);
             m.update_access =
-                Some(rebuilt(&["defender-disable", "auto-updates-disable", "keyboard-shortcuts", "svchost-ram-skip"]));
+                Some(rebuilt(&["defender-disable", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"]));
             m.start_flow_at(Step::Options, cx);
             assert_eq!(asked(m), [ScreenKind::Mitigations]);
             assert_eq!(m.fixed_option("defender-enable"), Some(FixedChoice::Kept));

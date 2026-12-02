@@ -19,41 +19,29 @@ function ConvertTo-AtlasTweakVersion {
     return [version]::new([int]$match.Groups[1].Value, [int]$match.Groups[2].Value, [int]$match.Groups[3].Value)
 }
 
-function Test-AtlasLaptopFormFactor {
+function Test-AtlasLaptopChoice {
     <#
     .SYNOPSIS
-        Returns whether this PC looks like a laptop, notebook, convertible or other
-        portable chassis. Desktops, towers and unknown form factors return $false.
-        Used by SkipOnLaptop tweak gates; detection failure leaves the tweak enabled.
+        Returns whether Your choices selected Laptop (cpu-laptop). Used by SkipOnLaptop
+        tweak gates; no automatic chassis detection.
     #>
-    try {
-        $computer = Get-CimInstance -ClassName Win32_ComputerSystem -Property PCSystemType -ErrorAction Stop
-        # 2 = Mobile (laptop / notebook).
-        if ([int]$computer.PCSystemType -eq 2) {
-            return $true
-        }
+    param(
+        [psobject]$Context
+    )
+
+    $context = if ($PSBoundParameters.ContainsKey('Context')) {
+        $Context
     }
-    catch {
-        # Fall through to chassis types when PCSystemType cannot be read.
+    else {
+        Get-AtlasContext
     }
 
-    try {
-        # SMBIOS portable chassis types: Portable, Laptop, Notebook, Hand Held,
-        # Docking Station, Sub Notebook, Lunch Box, convertible / detachable / tablet.
-        $portableChassis = @(8, 9, 10, 11, 12, 14, 18, 21, 30, 31, 32)
-        foreach ($enclosure in @(Get-CimInstance -ClassName Win32_SystemEnclosure -Property ChassisTypes -ErrorAction Stop)) {
-            foreach ($type in @($enclosure.ChassisTypes)) {
-                if ($portableChassis -contains [int]$type) {
-                    return $true
-                }
-            }
-        }
-    }
-    catch {
-        return $false
+    if ($null -ne $context.PSObject.Properties['IsInstallStateBacked'] -and
+        [bool]$context.IsInstallStateBacked) {
+        return @($context.Options) -ccontains 'cpu-laptop'
     }
 
-    return $false
+    return Test-AtlasOption -Name 'cpu-laptop'
 }
 
 function Get-AtlasTweakSkipReason {
@@ -100,8 +88,8 @@ function Get-AtlasTweakSkipReason {
         }
     }
 
-    if ($Tweak.ContainsKey('SkipOnLaptop') -and [bool]$Tweak['SkipOnLaptop'] -and (Test-AtlasLaptopFormFactor)) {
-        return 'skipped on laptop and other portable PCs'
+    if ($Tweak.ContainsKey('SkipOnLaptop') -and [bool]$Tweak['SkipOnLaptop'] -and (Test-AtlasLaptopChoice -Context $context)) {
+        return 'skipped when Your choices selects Laptop'
     }
 
     $onUpgrade = 'Both'

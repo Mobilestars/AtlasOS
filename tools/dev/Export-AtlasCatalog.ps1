@@ -380,7 +380,7 @@ function Get-TweakCondition {
         'ARM64' { $conditions.Add('ARM64 only') }
         'X64' { $conditions.Add('x64 only') }
     }
-    if ($Tweak.skipOnLaptop) { $conditions.Add('Desktops only (skipped on laptops)') }
+    if ($Tweak.skipOnLaptop) { $conditions.Add('Desktops only (skipped when Laptop is chosen)') }
 
     $allowed = switch -CaseSensitive ($Tweak.onUpgrade) {
         'Skip' {
@@ -530,7 +530,7 @@ function ConvertTo-TweakMarkdown {
     $lines.Add('  "Not on fresh installs" comes from `OnUpgrade = ''Only''`.')
     $lines.Add('  "Once" comes from `OnUpgrade = ''Once''` and `Since`: a preference that applies on fresh installs and on the update that first includes it, then stays the user''s.')
     $lines.Add('  "ARM64 only" and "x64 only" come from `Arch`, and the Windows build conditions from `MinBuild` and `MaxBuild`.')
-    $lines.Add('  "Desktops only (skipped on laptops)" comes from `SkipOnLaptop`.')
+    $lines.Add('  "Desktops only (skipped when Laptop is chosen)" comes from `SkipOnLaptop`.')
     $lines.Add('- **Work** lists the keys the definition declares, in the order the install applies them.')
     $lines.Add('  A number counts entries, so `Registry 3` is three registry entries, and `Toggle` names the toggle state the tweak applies and records.')
     $lines.Add('')

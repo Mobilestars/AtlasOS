@@ -1,6 +1,6 @@
 @{
     Name         = 'Apply 1:1 Mouse Pointer Curves'
-    Description  = 'Sets mouse sensitivity to 10 (6 of 11) and applies flat SmoothMouse X/Y curves (all zeros) for 1:1 input with Enhance pointer precision off, matching flick-fire style mouse fixes. Skipped on laptops and other portable PCs, where touchpads often need the Windows curves.'
+    Description  = 'Sets mouse sensitivity to 10 (6 of 11) and applies flat SmoothMouse X/Y curves (all zeros) for 1:1 input with Enhance pointer precision off, matching flick-fire style mouse fixes. Skipped when Your choices selects Laptop, where touchpads often need the Windows curves.'
     SkipOnLaptop = $true
     OnUpgrade    = 'Once'
     Since        = '0.6.2'

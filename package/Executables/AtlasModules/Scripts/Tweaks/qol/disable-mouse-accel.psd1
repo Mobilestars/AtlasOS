@@ -1,6 +1,6 @@
 @{
     Name          = 'Disable Mouse Acceleration'
-    Description   = 'Turns off mouse acceleration (Enhance pointer precision), so the pointer moves the same distance for the same mouse movement at any speed. Skipped on laptops and other portable PCs, where touchpads often need the Windows curves.'
+    Description   = 'Turns off mouse acceleration (Enhance pointer precision), so the pointer moves the same distance for the same mouse movement at any speed. Skipped when Your choices selects Laptop, where touchpads often need the Windows curves.'
     SkipOnLaptop  = $true
     OnUpgrade     = 'Once'
     Since         = '0.4.1'

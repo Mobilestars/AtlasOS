@@ -81,6 +81,34 @@
       ]
     },
     {
+      "id": "cpu",
+      "kind": "single",
+      "default": "cpu-amd-6-cores",
+      "description": "Choose the CPU that matches this PC. Laptop skips desktop-only mouse tweaks that often fight touchpads. The AMD and Intel answers currently apply the same settings; they are recorded for later CPU-specific tweaks.",
+      "options": [
+        {
+          "id": "cpu-amd-6-cores",
+          "label": "AMD 6 cores"
+        },
+        {
+          "id": "cpu-amd-x3d",
+          "label": "AMD X3D"
+        },
+        {
+          "id": "cpu-amd-dual-ccd",
+          "label": "AMD dual CCD (like 9950X3D)"
+        },
+        {
+          "id": "cpu-intel",
+          "label": "Intel"
+        },
+        {
+          "id": "cpu-laptop",
+          "label": "Laptop"
+        }
+      ]
+    },
+    {
       "id": "svchost-ram",
       "kind": "single",
       "default": "svchost-ram-skip",

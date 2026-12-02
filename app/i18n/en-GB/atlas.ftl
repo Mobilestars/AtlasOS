@@ -730,6 +730,25 @@ package-choice-defender-description = Enable Windows Security after setup? Yes k
 package-choice-mitigations-description = These protections, also called security mitigations, help defend against processor flaws, such as Spectre and Meltdown, and against attacks that exploit bugs in apps. Keeping the Windows defaults is recommended.
 package-choice-auto-updates-description = Windows updates include security fixes. You can have Windows install them automatically or install them yourself. Either way, Atlas keeps Windows on its current version, which gets security fixes only until Microsoft ends support for it. Atlas also turns off automatic updates for Microsoft Store apps, so update them in Microsoft Store.
 package-choice-browser-description = Choose a browser to install. Atlas won't change your browser settings.
+package-option-cpu-amd-6-cores = AMD 6 cores
+package-option-cpu-amd-x3d = AMD X3D
+package-option-cpu-amd-dual-ccd = AMD dual CCD (like 9950X3D)
+package-option-cpu-intel = Intel
+package-option-cpu-laptop = Laptop
+package-choice-cpu-description = Choose the CPU that matches this PC. Laptop skips desktop-only mouse tweaks that often fight touchpads. The AMD and Intel answers currently apply the same settings; they are recorded for later CPU-specific tweaks.
+package-option-svchost-ram-skip = Don't change (Windows default)
+package-option-svchost-ram-4gb = 4 GB
+package-option-svchost-ram-6gb = 6 GB
+package-option-svchost-ram-8gb = 8 GB
+package-option-svchost-ram-12gb = 12 GB
+package-option-svchost-ram-16gb = 16 GB
+package-option-svchost-ram-24gb = 24 GB
+package-option-svchost-ram-32gb = 32 GB
+package-option-svchost-ram-48gb = 48 GB
+package-option-svchost-ram-64gb = 64 GB
+package-option-svchost-ram-96gb = 96 GB
+package-option-svchost-ram-128gb = 128 GB
+package-choice-svchost-ram-description = Optionally set the service host split threshold for a listed RAM size. Choose the amount that matches this PC. Atlas never detects RAM automatically. For any other amount, leave the Windows default so nothing changes.
 
 ## Step 3: Windows Security
 

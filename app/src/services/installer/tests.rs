@@ -97,6 +97,7 @@ fn multiple_options_reach_windows_powershell_as_an_array() {
             "defender-enable".into(),
             "mitigations-default".into(),
             "auto-updates-disable".into(),
+            "cpu-amd-6-cores".into(),
             "svchost-ram-skip".into(),
         ],
         restart: true,
@@ -108,8 +109,9 @@ fn multiple_options_reach_windows_powershell_as_an_array() {
     assert!(lines.contains(&"OPTION=defender-enable".to_owned()), "{lines:?}");
     assert!(lines.contains(&"OPTION=mitigations-default".to_owned()), "{lines:?}");
     assert!(lines.contains(&"OPTION=auto-updates-disable".to_owned()), "{lines:?}");
+    assert!(lines.contains(&"OPTION=cpu-amd-6-cores".to_owned()), "{lines:?}");
     assert!(lines.contains(&"OPTION=svchost-ram-skip".to_owned()), "{lines:?}");
-    assert!(lines.contains(&"COUNT=4".to_owned()), "{lines:?}");
+    assert!(lines.contains(&"COUNT=5".to_owned()), "{lines:?}");
     assert!(lines.contains(&"UNATTENDED=True RESTART=False".to_owned()), "{lines:?}");
     assert!(lines.iter().any(|l| l.starts_with("CWD=") && l.ends_with("0.6.0")), "{lines:?}");
     // The session record points at the log and the exit code was written.

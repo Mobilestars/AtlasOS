@@ -82,7 +82,7 @@
 .EXAMPLE
     pwsh tools/lab/Invoke-AtlasLabRun.ps1 -VMName AtlasLab -CheckpointName clean `
         -Credential $credential -ExtractedRoot $extracted -Option defender-enable,
-        mitigations-default, auto-updates-disable, keyboard-single, svchost-ram-skip -Keep
+        mitigations-default, auto-updates-disable, keyboard-single, cpu-amd-6-cores, svchost-ram-skip -Keep
 
     Installs an extracted package with other options and leaves the VM running.
 .NOTES
@@ -121,7 +121,7 @@ param(
     [string]$ExtractedRoot,
 
     [ValidatePattern('^[a-z0-9-]+$')]
-    [string[]]$Option = @('defender-enable', 'mitigations-default', 'auto-updates-default', 'keyboard-shortcuts', 'svchost-ram-skip'),
+    [string[]]$Option = @('defender-enable', 'mitigations-default', 'auto-updates-default', 'keyboard-shortcuts', 'cpu-amd-6-cores', 'svchost-ram-skip'),
 
     [string]$OutputPath,
 
