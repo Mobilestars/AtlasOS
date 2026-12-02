@@ -335,11 +335,12 @@ That launcher anchors to the protected command host and cleans the environment w
 It checks `/silent`, `/quiet`, `/justcontext` and `/noaction` before Windows PowerShell starts, then runs `Entry\Invoke-Toggle.ps1`.
 The generator's `-Validate` run rejects any other hand-written `.cmd`, so a new one must be added to the list in that script and described here.
 
-Three launchers are hand-written because no toggle describes them.
-They call the same environment helper and reuse the `Ui.ps1` sentences for what they print.
+Four launchers are hand-written because no toggle describes them.
+They call the same environment helper and reuse the `Ui.ps1` sentences for what they print, except Open Autoruns, which starts a bundled tool.
 
 - `Install AtlasOS Toolbox.cmd` and `4. Interface Tweaks\Start Menu\Install Open-Shell.cmd` start their own elevated installer.
   Install Open-Shell then restarts File Explorer in the caller's session.
+- `8. Additional Tools\Autoruns\Open Autoruns.cmd` starts Sysinternals Autoruns through PowerRun as TrustedInstaller.
 - `9. Troubleshooting\Set services to defaults.cmd` forwards to `Entry\Invoke-AtlasResetServices.ps1`.
 
 The toggle engine and the console vocabulary in `Atlas.Core\Domain\Ui.ps1` own what a run prints (see [Console presentation](console-presentation.md)).

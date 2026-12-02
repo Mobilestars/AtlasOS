@@ -1,8 +1,7 @@
 @{
-    Name        = 'Prioritize Foreground Applications'
-    Description = 'Sets Win32PrioritySeparation to 0x26: short, variable time slices with a triple boost for the app in the foreground. This matches the Programs setting in Performance Options and the Windows default, so it only changes PCs where other tools set server-style or invalid values.'
-    Registry    = @(
-        # Keep the client value: 0x28 and 0x18-style values have server semantics.
-        @{ Path = 'HKLM\SYSTEM\CurrentControlSet\Control\PriorityControl'; Name = 'Win32PrioritySeparation'; Type = 'DWord'; Data = 38 }
+    Name        = 'CPU Scheduler (SYNEZ Short)'
+    Description = 'Sets Win32PrioritySeparation to 0x24 through the Win32PrioritySeparation toggle: short, variable time slices with 1:1 foreground and background quantums (SYNEZ-OS recommended). AtlasDesktop CPU Scheduler also offers 0x26 foreground boost, 0x28 short fixed, and the Windows 0x02 default for A/B testing.'
+    Toggle      = @(
+        @{ Name = 'Win32PrioritySeparation'; State = 'SynezShort' }
     )
 }
