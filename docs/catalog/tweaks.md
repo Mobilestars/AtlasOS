@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 199
+- Category tweaks: 200
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -49,6 +49,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | --- | --- | --- | --- |
 | `config-mmcss`<br>Configure the Multimedia Class Scheduler Service | Lets the Multimedia Class Scheduler Service give games, audio and video playback up to 90% of CPU time, reserving 10% for background tasks instead of 20%. It sets the Games MMCSS task for high CPU and GPU priority with low latency, and raises Audio, Pro Audio and Capture task priorities so audio threads are less likely to drop under load. | | Registry 34 |
 | `configure-boot-timers`<br>Configure Boot Timers | Disables dynamic tick, clears platform clock and platform tick BCD values, turns off firmware PCI settings for the boot entry, and sets TSC sync policy to Enhanced, so the kernel uses a steady timer configuration that some gaming and low-latency setups prefer. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Run 5 |
+| `configure-scheduler-timers`<br>Configure Scheduler Timers | Sets DistributeTimers so timer interrupts can spread across cores, and clears CoalescingTimerInterval so Windows does not batch timer wakes for power saving. GlobalTimerResolutionRequests, Win32PrioritySeparation and SystemResponsiveness stay on their existing tweaks. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 2 |
 | `disable-auto-folder-discovery`<br>Disable Automatic Folder Discovery | Stops File Explorer working out a folder type, such as Pictures, from each folder's contents, so large folders open without that scan. | | Registry 2 |
 | `config-automatic-maintenance`<br>Configure Automatic Maintenance | Stops Automatic Maintenance waking the PC. Maintenance itself stays on, because it runs drive optimisation (defragmentation and TRIM) and other upkeep. | | Registry 1 |
 | `disable-background-apps`<br>Disable Background Apps | Turns off background activity for Store apps, which saves memory and CPU time. Their background tasks stop too, such as Mail and Calendar notifications and Phone Link. Windows 11 Settings only allows apps again one at a time; the Background Apps launcher turns them all back on. | | Registry 2 |

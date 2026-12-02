@@ -27,6 +27,7 @@
             Tweaks      = @(
                 'config-mmcss'
                 'configure-boot-timers'
+                'configure-scheduler-timers'
                 'disable-auto-folder-discovery'
                 'config-automatic-maintenance'
                 'disable-background-apps'
