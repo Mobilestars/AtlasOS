@@ -12,11 +12,17 @@
             Reboot        = 'None'
             Registry      = @(
                 @{ Path = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'; Name = 'NoConnectedUser'; Type = 'DWord'; Data = 1 }
+                # Phone-PC linking policy (Connectivity/AllowPhonePCLinking). Needs a reboot.
+                # https://learn.microsoft.com/windows/client-management/mdm/policy-csp-connectivity#allowphonepclinking
+                @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableMmx'; Type = 'DWord'; Data = 0 }
                 @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration'; Name = 'IsResumeAllowed'; Type = 'DWord'; Data = 0 }
                 # Windows 11 25H2 exposes the OneDrive provider through the taskbar Resume
                 # switch separately from the original cross-device master value.
                 @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration'; Name = 'IsOneDriveResumeAllowed'; Type = 'DWord'; Data = 0 }
                 @{ Path = 'HKCU:\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\DisableCrossDeviceResume'; Name = 'Value'; Type = 'DWord'; Data = 1 }
+                @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Mobility'; Name = 'CrossDeviceEnabled'; Type = 'DWord'; Data = 0 }
+                @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Mobility'; Name = 'OptedIn'; Type = 'DWord'; Data = 0 }
+                @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe'; Name = 'IsEnabled'; Type = 'DWord'; Data = 0 }
                 @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CDP'; Name = 'NearShareChannelUserAuthzPolicy'; Type = 'DWord'; Data = 0 }
                 @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CDP'; Name = 'CdpSessionUserAuthzPolicy'; Type = 'DWord'; Data = 1 }
                 @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CDP\SettingsPage'; Name = 'BluetoothLastDisabledNearShare'; Type = 'DWord'; Data = 0 }
@@ -35,11 +41,15 @@
             Launcher      = '3. General Configuration\Mobile Devices (Phone Link)\Enable Mobile Device Settings.cmd'
             Reboot        = 'None'
             Registry      = @(
+                @{ Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name = 'EnableMmx'; Operation = 'Delete' }
                 @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration'; Name = 'IsResumeAllowed'; Type = 'DWord'; Data = 1 }
                 # Windows 11 25H2 exposes the OneDrive provider through the taskbar Resume
                 # switch separately from the original cross-device master value.
                 @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CrossDeviceResume\Configuration'; Name = 'IsOneDriveResumeAllowed'; Type = 'DWord'; Data = 1 }
                 @{ Path = 'HKCU:\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\DisableCrossDeviceResume'; Name = 'Value'; Type = 'DWord'; Data = 0 }
+                @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Mobility'; Name = 'CrossDeviceEnabled'; Type = 'DWord'; Data = 1 }
+                @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Mobility'; Name = 'OptedIn'; Type = 'DWord'; Data = 1 }
+                @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe'; Name = 'IsEnabled'; Type = 'DWord'; Data = 1 }
             )
             Services      = @(
                 @{ Name = 'CDPSvc'; StartupType = 3 }

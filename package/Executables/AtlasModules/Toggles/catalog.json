@@ -1168,7 +1168,7 @@
           "launcher": "3. General Configuration\\Mobile Devices (Phone Link)\\Disable Mobile Device Settings (default).cmd",
           "reboot": "None",
           "work": {
-            "registry": 7,
+            "registry": 11,
             "services": 1,
             "scheduledTasks": 0,
             "machineAction": "Disable-AtlasPhoneLinkMachine",
@@ -1183,7 +1183,7 @@
           "launcher": "3. General Configuration\\Mobile Devices (Phone Link)\\Enable Mobile Device Settings.cmd",
           "reboot": "None",
           "work": {
-            "registry": 3,
+            "registry": 7,
             "services": 1,
             "scheduledTasks": 0,
             "machineAction": "Enable-AtlasPhoneLinkMachine",

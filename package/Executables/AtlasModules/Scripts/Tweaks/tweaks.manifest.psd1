@@ -70,6 +70,7 @@
                 'disable-rsop-logging'
                 'disable-speech-auto-updates'
                 'disable-tailored-experiences'
+                'disable-windows-consumer-features'
                 'disable-user-tracking'
                 'disable-web-lang-list-access'
                 'disable-win-error-reporting'

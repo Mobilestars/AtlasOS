@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 203
+- Category tweaks: 204
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -91,6 +91,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `disable-rsop-logging`<br>Disable Resultant Set of Policy (RSoP) Logging | Turns off Resultant Set of Policy logging, which records the Group Policy settings applied to the PC and its users. | | Registry 1 |
 | `disable-speech-auto-updates`<br>Disable Automatic Updates Of Speech Data | Stops Windows downloading speech model updates in the background. | | Registry 1 |
 | `disable-tailored-experiences`<br>Do Not Use Diagnostic Data For Tailored Experiences | Stops Microsoft using your diagnostic data for tailored tips, adverts and recommendations, the "Tailored experiences" setting in Settings. | | Registry 2 |
+| `disable-windows-consumer-features`<br>Disable Windows Consumer Features | Turns off Microsoft consumer experiences and cloud consumer account state content through CloudContent policy. Enterprise and Education editions enforce these; other editions still rely on Content Delivery Manager values for suggested apps and tips. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 2 |
 | `disable-user-tracking`<br>Disable Most Frequently Used Applications | Stops Windows tracking how often you use programs, so Start doesn't list your most used apps. | | Registry 1 |
 | `disable-web-lang-list-access`<br>Disable Website Access to Language List | Stops websites reading your Windows language list, which sites can use to fingerprint you. | | Registry 1 |
 | `disable-win-error-reporting`<br>Disable Windows Error Reporting | Turns off Windows Error Reporting, so crash and error reports aren't sent to Microsoft. | | Registry 2 |

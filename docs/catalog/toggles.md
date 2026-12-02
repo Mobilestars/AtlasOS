@@ -366,8 +366,8 @@ Enable then opens the Mobile devices page in Settings.
 
 | State | Value | Launcher | Restart | Work |
 | --- | --- | --- | --- | --- |
-| Disable | 0 | `3. General Configuration\Mobile Devices (Phone Link)\Disable Mobile Device Settings (default).cmd` | None | Registry 7, Services 1, MachineAction `Disable-AtlasPhoneLinkMachine` |
-| Enable | 1 | `3. General Configuration\Mobile Devices (Phone Link)\Enable Mobile Device Settings.cmd` | None | Registry 3, Services 1, MachineAction `Enable-AtlasPhoneLinkMachine`, UserAction `Enable-AtlasPhoneLinkUser` |
+| Disable | 0 | `3. General Configuration\Mobile Devices (Phone Link)\Disable Mobile Device Settings (default).cmd` | None | Registry 11, Services 1, MachineAction `Disable-AtlasPhoneLinkMachine` |
+| Enable | 1 | `3. General Configuration\Mobile Devices (Phone Link)\Enable Mobile Device Settings.cmd` | None | Registry 7, Services 1, MachineAction `Enable-AtlasPhoneLinkMachine`, UserAction `Enable-AtlasPhoneLinkUser` |
 
 ### PowerSaving
 
