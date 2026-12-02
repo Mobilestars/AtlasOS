@@ -255,8 +255,8 @@ Turns Delivery Optimization peer-to-peer downloads on or off through the DODownl
 
 | State | Value | Launcher | Restart | Work |
 | --- | --- | --- | --- | --- |
-| Disable | 0 | `3. General Configuration\Delivery Optimization\Disable Delivery Optimization (default).cmd` | None | Registry 1 |
-| Enable | 1 | `3. General Configuration\Delivery Optimization\Enable Delivery Optimization.cmd` | None | Registry 1 |
+| Disable | 0 | `3. General Configuration\Delivery Optimization\Disable Delivery Optimization (default).cmd` | None | Registry 2 |
+| Enable | 1 | `3. General Configuration\Delivery Optimization\Enable Delivery Optimization.cmd` | None | Registry 2 |
 
 ### FileSharing
 

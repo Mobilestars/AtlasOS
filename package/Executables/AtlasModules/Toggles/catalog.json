@@ -775,7 +775,7 @@
           "launcher": "3. General Configuration\\Delivery Optimization\\Disable Delivery Optimization (default).cmd",
           "reboot": "None",
           "work": {
-            "registry": 1,
+            "registry": 2,
             "services": 0,
             "scheduledTasks": 0,
             "machineAction": null,
@@ -790,7 +790,7 @@
           "launcher": "3. General Configuration\\Delivery Optimization\\Enable Delivery Optimization.cmd",
           "reboot": "None",
           "work": {
-            "registry": 1,
+            "registry": 2,
             "services": 0,
             "scheduledTasks": 0,
             "machineAction": null,

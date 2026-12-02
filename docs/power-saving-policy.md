@@ -96,13 +96,14 @@ Atlas leaves them out because it has no safe, exactly reversible way to apply th
 The Power Saving toggle doesn't touch network adapters.
 A separate install step, `atlas-network-settings`, and the `9. Troubleshooting\Network\Reset Network to Atlas Default.cmd` launcher set these properties to `0`, with or without a `*` prefix, on PCI network adapters whose driver exposes them:
 
-- `AutoDisableGigabit`
-- `ApCompatMode`
-- `SipsEnabled`
-- `ReduceSpeedOnPowerDown`
-- `DMACoalescing`
+- `AdvancedEEE`, `EEE`, `EnableGreenEthernet`, `GigaLite`, `PowerSavingMode`
+- `AutoDisableGigabit`, `ApCompatMode`, `SipsEnabled`, `ReduceSpeedOnPowerDown`, `DMACoalescing`, `ULPMode`, `EnablePME`, `ITR`
+- `DeviceSleepOnDisconnect`, `SelectiveSuspend`
+- `FlowControl`, `InterruptModeration`
+- `LsoV2IPv4`, `LsoV2IPv6`, `RscIPv4`, `RscIPv6`
+- `WakeOnMagicPacket`, `WakeOnPattern`, `ModernStandbyWoLMagicPacket`, `PMARPOffload`, `PMNSOffload`, `S5WakeOnLan`
 
-These writes keep no record of the earlier values.
+These writes keep no record of the earlier values. Non-zero targets from community scripts (RSS on, receive/transmit buffer caps, Jumbo Packet minimum, `PnPCapabilities=24`) stay out of this list.
 To go back to the driver's settings, run `9. Troubleshooting\Network\Reset Network to Windows Default.cmd`, which resets the network stack and reinstalls every present network adapter.
 
 ### PCs updated from older Atlas versions

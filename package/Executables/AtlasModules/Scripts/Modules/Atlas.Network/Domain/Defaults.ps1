@@ -1,17 +1,43 @@
 # Atlas.Network domain: Atlas adapter defaults and the Windows network stack reset.
 #
-# Atlas mode zeroes the adapter power-saving properties that Atlas manages on every
-# PCI network adapter class key. Windows mode resets the IP, TCP and Winsock stacks
-# and reinstalls every present network device.
+# Atlas mode zeroes the managed adapter properties on every PCI network adapter class
+# key (plain or starred names). The list matches the EXACT 0 settings from community
+# network tweak scripts (including Synez Network Tweaks): power-saving, EEE/Green
+# Ethernet, RSC/LSO offloads, selective suspend and Wake-on-LAN. Values that need a
+# non-zero target (RSS on, buffer caps, Jumbo min) stay out — this writer only stores
+# '0'. Windows mode resets the IP, TCP and Winsock stacks and reinstalls every present
+# network device.
 
 # The Net device setup class (GUID_DEVCLASS_NET), which holds every network adapter's driver key.
 $script:AtlasNetworkClassGuid = '{4d36e972-e325-11ce-bfc1-08002be10318}'
 $script:AtlasNetworkSettingNames = @(
-    'AutoDisableGigabit'
+    'AdvancedEEE'
     'ApCompatMode'
-    'SipsEnabled'
-    'ReduceSpeedOnPowerDown'
+    'AutoDisableGigabit'
+    'DeviceSleepOnDisconnect'
     'DMACoalescing'
+    'EEE'
+    'EnableGreenEthernet'
+    'EnablePME'
+    'FlowControl'
+    'GigaLite'
+    'InterruptModeration'
+    'ITR'
+    'LsoV2IPv4'
+    'LsoV2IPv6'
+    'ModernStandbyWoLMagicPacket'
+    'PMARPOffload'
+    'PMNSOffload'
+    'PowerSavingMode'
+    'ReduceSpeedOnPowerDown'
+    'RscIPv4'
+    'RscIPv6'
+    'S5WakeOnLan'
+    'SelectiveSuspend'
+    'SipsEnabled'
+    'ULPMode'
+    'WakeOnMagicPacket'
+    'WakeOnPattern'
 )
 
 function Get-AtlasNetworkAdapter {
@@ -163,8 +189,8 @@ function Get-AtlasPciNetworkClassKey {
 function Invoke-AtlasNetworkAdapterDefault {
     <#
     .SYNOPSIS
-        Writes '0' to every managed power-saving property (plain or starred name) that
-        a PCI adapter class key exposes.
+        Writes '0' to every managed adapter property (plain or starred name) that a
+        PCI adapter class key exposes.
     #>
     $classKeys = @(Get-AtlasPciNetworkClassKey)
     $managedNames = New-Object 'System.Collections.Generic.HashSet[string]' (
