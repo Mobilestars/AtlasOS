@@ -23,6 +23,7 @@ Standalone tweaks run at their own positions in [the install plan](../architectu
   "Not on fresh installs" comes from `OnUpgrade = 'Only'`.
   "Once" comes from `OnUpgrade = 'Once'` and `Since`: a preference that applies on fresh installs and on the update that first includes it, then stays the user's.
   "ARM64 only" and "x64 only" come from `Arch`, and the Windows build conditions from `MinBuild` and `MaxBuild`.
+  "Desktops only (skipped on laptops)" comes from `SkipOnLaptop`.
 - **Work** lists the keys the definition declares, in the order the install applies them.
   A number counts entries, so `Registry 3` is three registry entries, and `Toggle` names the toggle state the tweak applies and records.
 
@@ -119,8 +120,8 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | --- | --- | --- | --- |
 | `bcdedit-tweaks`<br>Configure Boot Configuration | Uses the legacy boot menu, which appears before Windows starts loading, and sets its timeout to 10 seconds. | | Run 2 |
 | `best-wallpaper-quality`<br>Disable Wallpaper Compression | Stops Windows compressing JPEG wallpapers, so they show at full quality. | | Registry 1 |
-| `disable-mouse-accel`<br>Disable Mouse Acceleration | Turns off mouse acceleration (Enhance pointer precision), so the pointer moves the same distance for the same mouse movement at any speed. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 3 |
-| `apply-mouse-fix-curves`<br>Apply 1:1 Mouse Pointer Curves | Sets mouse sensitivity to 10 (6 of 11) and applies flat SmoothMouse X/Y curves (all zeros) for 1:1 input with Enhance pointer precision off, matching flick-fire style mouse fixes. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 3 |
+| `disable-mouse-accel`<br>Disable Mouse Acceleration | Turns off mouse acceleration (Enhance pointer precision), so the pointer moves the same distance for the same mouse movement at any speed. Skipped on laptops and other portable PCs, where touchpads often need the Windows curves. | Desktops only (skipped on laptops); Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 3 |
+| `apply-mouse-fix-curves`<br>Apply 1:1 Mouse Pointer Curves | Sets mouse sensitivity to 10 (6 of 11) and applies flat SmoothMouse X/Y curves (all zeros) for 1:1 input with Enhance pointer precision off, matching flick-fire style mouse fixes. Skipped on laptops and other portable PCs, where touchpads often need the Windows curves. | Desktops only (skipped on laptops); Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 3 |
 | `set-keyboard-repeat`<br>Set Fast Keyboard Repeat | Sets the keyboard repeat delay to the shortest value and the repeat rate to the fastest value Windows offers, so held keys repeat with less lag. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 2 |
 | `set-keyboard-switching`<br>Set Keyboard Language Switching | Applies the keyboard language switching method chosen in Atlas Manager through the KeyboardShortcuts toggle. | | Script `set-keyboard-switching.ps1` |
 | `disable-settings-tips`<br>Disable Settings Tips | Turns off online tips in Settings. | | Registry 1 |

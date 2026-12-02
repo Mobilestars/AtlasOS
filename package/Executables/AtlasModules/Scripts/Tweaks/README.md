@@ -94,6 +94,7 @@ The machine pass applies the action keys in this order: `Registry`, `Services`, 
 | `Description` | string | What the tweak does, in full sentences. |
 | `Option` | string | Apply only when the user chose this option; see [Options](#options). |
 | `Arch` | `'X64'` or `'ARM64'` | Apply only on this architecture. |
+| `SkipOnLaptop` | `$true` | Skip on laptops and other portable PCs (chassis / `PCSystemType` Mobile). |
 | `MinBuild` / `MaxBuild` | integer | Apply only within this Windows build range, inclusive. |
 | `OnUpgrade` | `'Both'` (default), `'Skip'`, `'Only'` or `'Once'` | The install modes that run the tweak; see [Install modes](#install-modes). |
 | `OnRebase` | `'Run'` | With `OnUpgrade = 'Skip'`, also run on Rebase installs. |

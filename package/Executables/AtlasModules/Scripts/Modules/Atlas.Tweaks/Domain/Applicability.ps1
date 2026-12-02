@@ -1,4 +1,5 @@
-# Atlas.Tweaks domain: tweak gating (Option / Arch / OnUpgrade / OnRebase / Since / MinBuild / MaxBuild).
+# Atlas.Tweaks domain: tweak gating (Option / Arch / SkipOnLaptop / OnUpgrade /
+# OnRebase / Since / MinBuild / MaxBuild).
 
 function ConvertTo-AtlasTweakVersion {
     <#
@@ -16,6 +17,43 @@ function ConvertTo-AtlasTweakVersion {
         return $null
     }
     return [version]::new([int]$match.Groups[1].Value, [int]$match.Groups[2].Value, [int]$match.Groups[3].Value)
+}
+
+function Test-AtlasLaptopFormFactor {
+    <#
+    .SYNOPSIS
+        Returns whether this PC looks like a laptop, notebook, convertible or other
+        portable chassis. Desktops, towers and unknown form factors return $false.
+        Used by SkipOnLaptop tweak gates; detection failure leaves the tweak enabled.
+    #>
+    try {
+        $computer = Get-CimInstance -ClassName Win32_ComputerSystem -Property PCSystemType -ErrorAction Stop
+        # 2 = Mobile (laptop / notebook).
+        if ([int]$computer.PCSystemType -eq 2) {
+            return $true
+        }
+    }
+    catch {
+        # Fall through to chassis types when PCSystemType cannot be read.
+    }
+
+    try {
+        # SMBIOS portable chassis types: Portable, Laptop, Notebook, Hand Held,
+        # Docking Station, Sub Notebook, Lunch Box, convertible / detachable / tablet.
+        $portableChassis = @(8, 9, 10, 11, 12, 14, 18, 21, 30, 31, 32)
+        foreach ($enclosure in @(Get-CimInstance -ClassName Win32_SystemEnclosure -Property ChassisTypes -ErrorAction Stop)) {
+            foreach ($type in @($enclosure.ChassisTypes)) {
+                if ($portableChassis -contains [int]$type) {
+                    return $true
+                }
+            }
+        }
+    }
+    catch {
+        return $false
+    }
+
+    return $false
 }
 
 function Get-AtlasTweakSkipReason {
@@ -60,6 +98,10 @@ function Get-AtlasTweakSkipReason {
         if ($arch -eq 'X64' -and $context.IsArm64) {
             return 'requires an x64 machine'
         }
+    }
+
+    if ($Tweak.ContainsKey('SkipOnLaptop') -and [bool]$Tweak['SkipOnLaptop'] -and (Test-AtlasLaptopFormFactor)) {
+        return 'skipped on laptop and other portable PCs'
     }
 
     $onUpgrade = 'Both'
@@ -112,7 +154,7 @@ function Test-AtlasTweakApplicable {
     <#
     .SYNOPSIS
         Returns whether a tweak (loaded from its .psd1) applies to the current install
-        context, evaluating its Option, Arch, OnUpgrade/OnRebase/Since and MinBuild/MaxBuild gates.
+        context, evaluating its Option, Arch, SkipOnLaptop, OnUpgrade/OnRebase/Since and MinBuild/MaxBuild gates.
     #>
     param(
         [Parameter(Mandatory = $true)]

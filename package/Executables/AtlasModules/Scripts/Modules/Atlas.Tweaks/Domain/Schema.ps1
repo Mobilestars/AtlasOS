@@ -1,7 +1,7 @@
 # Atlas.Tweaks domain: tweak schema validation (used by CI and locally before builds).
 
 $script:AtlasTweakTopLevelKeys = @(
-    'Name', 'Description', 'Option', 'Arch', 'OnUpgrade', 'OnRebase', 'Since', 'RunAs', 'MinBuild', 'MaxBuild',
+    'Name', 'Description', 'Option', 'Arch', 'SkipOnLaptop', 'OnUpgrade', 'OnRebase', 'Since', 'RunAs', 'MinBuild', 'MaxBuild',
     'Registry', 'PostUserRegistryRefresh', 'Services', 'ScheduledTasks', 'Toggle', 'Run', 'RemovePaths', 'Script'
 )
 
@@ -119,6 +119,10 @@ function Test-AtlasTweakFileSchema {
 
     if ($tweak.ContainsKey('Arch') -and $tweak['Arch'] -notin @('X64', 'ARM64')) {
         Add-Problem -Problem "'Arch' must be 'X64' or 'ARM64', got '$($tweak['Arch'])'."
+    }
+
+    if ($tweak.ContainsKey('SkipOnLaptop') -and $tweak['SkipOnLaptop'] -isnot [bool]) {
+        Add-Problem -Problem "'SkipOnLaptop' must be a boolean, got '$($tweak['SkipOnLaptop'])'."
     }
 
     if ($tweak.ContainsKey('OnUpgrade') -and $tweak['OnUpgrade'] -notin @('Skip', 'Only', 'Both', 'Once')) {
