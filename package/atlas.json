@@ -84,7 +84,7 @@
       "id": "cpu",
       "kind": "single",
       "default": "cpu-amd-6-cores",
-      "description": "Choose the CPU that matches this PC. Laptop skips desktop-only mouse tweaks that often fight touchpads. AMD X3D runs a health check after install (EXPO, BIOS, chipset, power plan, dual-CCD items) and applies what Atlas can fix; anything left opens as a fix list on first boot. AMD dual CCD keeps Xbox Game Bar, turns Game Mode on with recording left off, and imports the Synez dual-CCD Balanced power plan. Other AMD and Intel answers currently apply the same settings and are recorded for later CPU-specific tweaks.",
+      "description": "Choose the CPU that matches this PC. Laptop skips desktop-only mouse tweaks that often fight touchpads. AMD 6 cores, AMD X3D, AMD dual CCD and Intel each pin GPU, USB, network and audio interrupts to a matching core layout (SYNEZ Interrupt Affinity). AMD X3D also runs a health check after install (EXPO, BIOS, chipset, power plan, dual-CCD items) and applies what Atlas can fix; anything left opens as a fix list on first boot. AMD dual CCD also keeps Xbox Game Bar, turns Game Mode on with recording left off, and imports the Synez dual-CCD Balanced power plan.",
       "options": [
         {
           "id": "cpu-amd-6-cores",

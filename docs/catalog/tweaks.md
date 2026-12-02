@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 205
+- Category tweaks: 209
 - Standalone tweaks: 5
 - Disabled definitions: 4
 
@@ -58,6 +58,10 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `disable-fth`<br>Disable Fault Tolerant Heap (FTH) | Turns off Fault Tolerant Heap, which applies mitigations to programs that crash repeatedly and slows them down while it's active. | | Registry 1, Run 1, RemovePaths 1 |
 | `disable-game-bar`<br>Disable FSO and Game Bar | Turns off fullscreen optimisations, Xbox Game Bar and game recording through the FSOGameBar toggle, and records that choice so updates keep Game Bar removed. Skipped when Your choices selects AMD dual CCD, which needs Game Bar installed for AMD game detection. The install also removes the Xbox Game Bar and related Xbox AppX packages except on dual CCD. | | Script `disable-game-bar.ps1` |
 | `dual-ccd-fix-user`<br>Dual CCD X3D Fix (user) | Installing-user half of the dual CCD fix: Game Mode on, Game DVR recording off, Game Bar policy cleared, and Xbox Game Bar installed for this account when missing. | Only with option `cpu-amd-dual-ccd` | Registry 5, Script `dual-ccd-fix-user.ps1` as the install user |
+| `interrupt-affinity-6-core`<br>Interrupt Affinity (AMD 6 cores) | When Your choices selects AMD 6 cores, pins GPU, USB, network and audio interrupts away from core 0 (GPU 2, USB 3, network and audio 4) and aligns network RSS. Matches SYNEZ Interrupt Affinity Apply-6-Core.cmd. Skips when the PC has fewer cores than the layout needs. | Only with option `cpu-amd-6-cores` | Script `interrupt-affinity-6-core.ps1` |
+| `interrupt-affinity-x3d`<br>Interrupt Affinity (AMD X3D) | When Your choices selects AMD X3D, pins GPU, USB, network and audio interrupts away from core 0 on single-CCD 8-core layouts (GPU 2, USB 3, network 4, audio 5) and aligns network RSS. Matches SYNEZ Interrupt Affinity Apply-X3D.cmd. Skips when the PC has fewer cores than the layout needs. | Only with option `cpu-amd-x3d` | Script `interrupt-affinity-x3d.ps1` |
+| `interrupt-affinity-dual-ccd`<br>Interrupt Affinity (AMD dual CCD) | When Your choices selects AMD dual CCD, pins GPU, USB, network and audio interrupts to cores 8-11 so CCD0 stays freer for games, and aligns network RSS. Matches SYNEZ Interrupt Affinity Apply-Dual-CCD.cmd. Skips when the PC has fewer cores than the layout needs. | Only with option `cpu-amd-dual-ccd` | Script `interrupt-affinity-dual-ccd.ps1` |
+| `interrupt-affinity-intel`<br>Interrupt Affinity (Intel) | When Your choices selects Intel, pins GPU, USB, network and audio interrupts to P-cores 2-5 away from core 0 and aligns network RSS. Matches SYNEZ Interrupt Affinity Apply-Intel.cmd. Skips when the PC has fewer cores than the layout needs. | Only with option `cpu-intel` | Script `interrupt-affinity-intel.ps1` |
 | `disable-power-throttling`<br>Disable Power Throttling | Turns off Windows power throttling for foreground apps, which can improve responsiveness at the cost of higher power use. | | Registry 1 |
 | `disable-sleep-study`<br>Disable Modern Standby SleepStudy | Turns off the Sleep Study diagnostic logs and the Power Efficiency Diagnostics task, which record standby and power activity in the background. | | ScheduledTasks 1, Run 3 |
 | `respect-power-modes-search`<br>Respect Power Modes Windows Search Indexing | Makes Windows Search indexing follow the current power mode, so it backs off in power-saving modes instead of draining the battery. | | Registry 1 |
