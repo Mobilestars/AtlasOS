@@ -91,7 +91,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `disable-win-error-reporting`<br>Disable Windows Error Reporting | Turns off Windows Error Reporting, so crash and error reports aren't sent to Microsoft. | | Registry 2 |
 | `disallow-ms-accounts`<br>Block Adding Microsoft Accounts | Stops users adding Microsoft accounts to Windows or switching a local account to one in Settings. Signing in to individual apps, such as Microsoft Store and Xbox, still works. | | Registry 1 |
 | `disallow-user-activity-upload`<br>Disallow Upload and Publish of User Activities | Stops Windows publishing your activity history and uploading it to Microsoft. | | Registry 2 |
-| `search-settings`<br>Configure Windows Search Privacy | Turns off web and cloud results, search history, location use and search highlights in Windows Search. | | Registry 8 |
+| `search-settings`<br>Configure Windows Search Privacy | Turns off web and cloud results, search history, location use, Cortana and search highlights in Windows Search. | | Registry 10 |
 | `apply-privacy-toggle-defaults`<br>Apply Privacy Toggle Defaults | Turns off Phone Link, recent-item tracking and web search through their toggles, and records each choice so updates and new accounts keep it. | | Toggle [PhoneLink](toggles.md#phonelink) Disable, Toggle [RecentItems](toggles.md#recentitems) Disable, Toggle [WebSearch](toggles.md#websearch) Disable |
 | `apps/disable-nvidia-telemetry`<br>Disable NVIDIA Control Panel Telemetry | Opts out of NVIDIA Control Panel telemetry. | | Registry 1 |
 | `apps/disable-office-telemetry`<br>Disable Office Telemetry | Turns off Microsoft Office telemetry and customer data collection. | | Registry 3 |
@@ -104,12 +104,12 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `cloud/disallow-message-cloud-sync`<br>Disallow Message Service Cloud Sync | Stops Windows backing up text messages to the cloud. | | Registry 1 |
 | `cloud/disallow-clipboard-sync`<br>Disallow Clipboard Cloud Sync | Stops the clipboard syncing across devices through your Microsoft account. Local clipboard history (Windows+V) still works. | | Registry 1 |
 | `telemetry/disable-activation-telemetry`<br>Disable Key Management System Telemetry | Stops this PC sending KMS client activation data to Microsoft by turning off online AVS validation. | | Registry 1 |
-| `telemetry/disable-ceip`<br>Disable Customer Experience Improvement Program | Turns off the Customer Experience Improvement Program for Windows, App-V and Visual Studio SQM, which send usage data to Microsoft. | | Registry 4 |
+| `telemetry/disable-ceip`<br>Disable Customer Experience Improvement Program | Turns off the Customer Experience Improvement Program for Windows, App-V and Visual Studio SQM, which send usage data to Microsoft. | | Registry 5 |
 | `telemetry/disable-diagnostic-tracing`<br>Disable Diagnostic Tracing | Turns off performance diagnostic tracing, which records system activity, events and errors. | | Registry 1 |
 | `telemetry/disable-dotnet-cli-telemetry`<br>Disable .NET CLI Telemetry | Turns off .NET CLI telemetry for every user by setting DOTNET_CLI_TELEMETRY_OPTOUT. | | Registry 1 |
 | `telemetry/disable-input-telemetry`<br>Disable Input Telemetry | Stops Windows collecting typing, inking and handwriting data, including typing insights and handwriting error reports. | | Registry 9 |
 | `telemetry/disable-phishing-protection`<br>Disable Enhanced Phishing Protection | Turns off Enhanced Phishing Protection in SmartScreen. By default it runs in audit mode, reports unsafe password entry to Microsoft, and can capture screen content and app memory when triggered. Windows then doesn't warn you when you type your sign-in password into a known phishing site. | | Registry 2 |
-| `telemetry/disallow-data-collection`<br>Disallow Telemetry and Data Collection | Disables and stops Connected User Experiences and Telemetry (DiagTrack), sets diagnostic data to the lowest level your Windows edition allows, and limits diagnostic logs and crash dumps. | | Registry 3, Services 2, Script `disallow-data-collection.ps1` |
+| `telemetry/disallow-data-collection`<br>Disallow Telemetry and Data Collection | Disables and stops Connected User Experiences and Telemetry (DiagTrack), sets diagnostic data to the lowest level your Windows edition allows, caps MaxTelemetryAllowed at that floor, and limits diagnostic logs and crash dumps. | | Registry 6, Services 2, Script `disallow-data-collection.ps1` |
 
 ## qol
 
