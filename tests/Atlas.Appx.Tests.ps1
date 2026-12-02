@@ -652,6 +652,7 @@ Describe 'AppX removal policy' {
             'Microsoft.MicrosoftEdge_8wekyb3d8bbwe'
             'Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe'
             'Microsoft.Edge.GameAssist*'
+            'Microsoft.GamingServices*'
             'MicrosoftWindows.Client.WebExperience*'
             'Microsoft.WidgetsPlatformRuntime*'
             'Ink.Handwriting.Main.Store*'

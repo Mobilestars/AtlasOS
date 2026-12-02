@@ -156,6 +156,33 @@ function Get-AtlasInstallPlan {
             Replay = 'Once'
         }
         [pscustomobject][ordered]@{
+            # After set-power-settings on Fresh (and after Tweaks/scripts on every mode),
+            # so cpu-amd-x3d sees the Synez plan and VBS choices already applied.
+            Key = 'Tweak/performance/x3d-checkup'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
+            # After set-power-settings (and x3d-checkup) so cpu-amd-dual-ccd's Balanced
+            # plan becomes active even when Turn off power saving imported Synez Public Power.
+            Key = 'Tweak/performance/dual-ccd-fix'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
+            # After set-power-settings / dual-ccd-fix so AMD 6-core and X3D activate
+            # SYNEZ CPU Scheduler (parking off). Dual CCD skips via Option.
+            Key = 'Tweak/performance/synez-cpu-plan-6-core'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
+            Key = 'Tweak/performance/synez-cpu-plan-x3d'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
+            # After set-power-settings so Intel Prefer P-cores lands on the active plan.
+            Key = 'Tweak/performance/intel-prefer-p-cores'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
             # After Defaults has replayed the user's choices and Tweaks/qol has
             # written the pin, so only what nothing else owns is put back.
             Key = 'Checkpoint/WindowsTransition'; Modes = $allModes

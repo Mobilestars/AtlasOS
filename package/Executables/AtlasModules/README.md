@@ -64,6 +64,45 @@ Third-party components keep their own licences, listed with each entry.
 - Licence: [CC0 1.0 Universal](https://github.com/TheyCreeper/StoreFixer/blob/main/LICENSE)
 - Used by: the `FixMSStoreIssues` troubleshooting toggle
 
+## Synez Public Power plan
+
+| Path | SHA-256 |
+| --- | --- |
+| `AtlasModules/Other/SynezPublicPower.pow` | `1002321C1A8413BFC6AB26A6608D123FAA028531EA46C40447638954AA10AC44` |
+
+- Source: [Synez_Public_Power.pow](https://github.com/synez-os/power-synez/raw/refs/heads/main/Synez_Public_Power.pow) from [synez-os/power-synez](https://github.com/synez-os/power-synez), FriendlyName **Synez Power Plan**
+- Used by: the `PowerSaving` toggle Disable state and the install choice **Turn off power saving**, which import this plan with `powercfg /import` under the fixed Atlas GUID `11111111-1111-1111-1111-111111111111`, replacing any earlier plan under that GUID ([power-saving policy](../../../docs/power-saving-policy.md))
+- Atlas does not delete Windows Balanced, Power Saver, High Performance or Ultimate Performance schemes (unlike some community import scripts), because Balanced remains the PowerSaving rollback fallback.
+
+## Synez dual-CCD Balanced power plan
+
+| Path | SHA-256 |
+| --- | --- |
+| `AtlasModules/Other/SynezDualCcdBalanced.pow` | `58338F90542B196F4D5BB45EDAE83A3029C2C8B8D8C23730ECE82F5D0DEDE8EE` |
+
+- Source: [Balanced.pow](https://github.com/synez-os/balanced-power/raw/refs/heads/main/Balanced.pow) from [synez-os/balanced-power](https://github.com/synez-os/balanced-power)
+- Used by: the install choice **AMD dual CCD** (`cpu-amd-dual-ccd`), which imports this plan under the fixed GUID `7a3b5c1d-9e2f-4a6b-8c0d-1f2e3a4b5c6d` after power settings so it becomes active even when Synez Public Power was also imported
+- Keeps core parking available so AMD V-Cache game affinity can park the non-cache CCD
+
+## SYNEZ CPU Scheduler and Intel Prefer P-cores
+
+- **AMD 6 cores / AMD X3D** (`cpu-amd-6-cores`, `cpu-amd-x3d`): after power settings, Atlas creates and activates the SYNEZ CPU Scheduler plan under GUID `5e2e7a17-c9a0-4c0d-8e1f-000000002026` (core parking off, energy preference 0, Aggressive boost, throttle states off). Matches Apply-SYNEZ-CPU-Plan.cmd. Dual CCD does not use this plan so parking stays available.
+- **Intel** (`cpu-intel`): after power settings, prefers performant processors (P-cores) for long- and short-running threads on the active plan. Matches 2-Intel-Hybrid-Prefer-P-Cores.cmd.
+
+## Autoruns and PowerRun
+
+| Path | SHA-256 |
+| --- | --- |
+| `AtlasDesktop/8. Additional Tools/Autoruns/Autoruns64.exe` | `F59056339DE56820E57C961D6DDD9032BD78AF9F2333797944F4EE57B77EE2CA` |
+| `AtlasDesktop/8. Additional Tools/Autoruns/PowerRun.exe` | `33CA26855C2732F0E807E1D1F11FE704EFB9FBE95E67D113492CC6958986038C` |
+
+- Autoruns: Sysinternals Autoruns (x64), from [Microsoft Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns).
+  Licence: Sysinternals Software License Terms (shown by the program).
+- PowerRun: v1.7 from [Sordum PowerRun](https://www.sordum.org/9410/powerrun-v1-7/).
+  Licence: freeware from Sordum; copyright 2016-2024 www.sordum.org.
+- Used by: the Additional Tools Autoruns folder.
+  `Open Autoruns.cmd` starts Autoruns through PowerRun as TrustedInstaller so startup entries can be changed without Access Denied errors.
+
 ## CBS component packages
 
 | Path | SHA-256 |

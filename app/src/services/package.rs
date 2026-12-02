@@ -1002,15 +1002,23 @@ mod tests {
         );
         assert!(!manifest.supported_builds.is_empty() && !manifest.updatable_from.is_empty());
         assert!(!manifest.requirements.is_empty());
-        let defender = &manifest.choices[0];
+        let defender = manifest.choices.iter().find(|choice| choice.id == "defender").unwrap();
         assert_eq!((defender.id.as_str(), defender.kind), ("defender", ChoiceKind::Single));
         assert!(!defender.description.is_empty());
         assert!(defender.learn_more.as_deref().is_some_and(|url| url.starts_with("https://")));
-        assert_eq!(manifest.default_options().first().map(String::as_str), Some("defender-enable"));
+        assert!(
+            manifest.default_options().iter().any(|option| option == "defender-enable"),
+            "a new install still defaults to keeping Windows Security"
+        );
+        assert_eq!(
+            manifest.choices.iter().position(|choice| choice.id == "defender"),
+            Some(manifest.choices.len() - 1),
+            "Windows Security is asked last"
+        );
         let browser = manifest.choices.iter().find(|choice| choice.id == "browser").unwrap();
         assert_eq!(browser.depends_on.as_deref(), Some("install-another-browser"));
-        // A new install starts with power saving and VBS off, as Atlas 0.5 did,
-        // and every other check box clear.
+        // A new install starts with power saving off. VBS stays on unless the user
+        // declines Windows Security or ticks the VBS check box.
         let ticked: Vec<&str> = manifest
             .choices
             .iter()
@@ -1018,7 +1026,7 @@ mod tests {
             .flat_map(|choice| choice.options.iter().filter(|option| option.default))
             .map(|option| option.id.as_str())
             .collect();
-        assert_eq!(ticked, ["disable-power-saving", "disable-core-isolation"]);
+        assert_eq!(ticked, ["disable-power-saving"]);
     }
 
     #[test]

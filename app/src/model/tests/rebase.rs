@@ -33,6 +33,7 @@ const KEPT: &[&str] = &[
     "mitigations-default",
     "auto-updates-disable",
     "keyboard-shortcuts",
+    "cpu-amd-6-cores", "svchost-ram-skip",
     "disable-hibernation",
     "uninstall-edge",
 ];
@@ -128,7 +129,7 @@ fn a_rebase_asks_the_mitigations_choice_an_old_toolbox_record_gave() {
         let model = new_model(&mut cx, env);
         wait_for(&cx, &model, "startup recovery", |m| !m.recovering).await;
         let carried =
-            ["defender-disable", "mitigations-disable", "auto-updates-disable", "keyboard-shortcuts"];
+            ["defender-disable", "mitigations-disable", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"];
         let record = |version: &str, path: Option<&str>| {
             let mut access = rebuilt(&carried, true);
             let carry = access.journal.as_mut().unwrap().carry.as_mut().unwrap();
@@ -144,7 +145,7 @@ fn a_rebase_asks_the_mitigations_choice_an_old_toolbox_record_gave() {
         read(&cx, &model, |m| {
             let choices = m.rebase_choices().unwrap();
             assert_eq!(choices.missing, [ScreenKind::Mitigations]);
-            assert_eq!(choices.options, ["defender-disable", "auto-updates-disable", "keyboard-shortcuts"]);
+            assert_eq!(choices.options, ["defender-disable", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"]);
             assert!(m.locked_options().is_none(), "the user makes it");
             assert!(!m.effective_options().iter().any(|o| o == "mitigations-disable"));
         });
@@ -264,7 +265,7 @@ fn an_update_from_0_5_0_starts_from_the_extras_the_pc_shows() {
             assert!(choices.complete() && choices.differs.is_empty(), "{choices:?}");
             let locked = m.locked_options().expect("keeping them changes none");
             for option in extras.iter().chain(
-                ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-selector"]
+                ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-selector", "cpu-amd-6-cores", "svchost-ram-skip"]
                     .iter(),
             ) {
                 assert!(locked.iter().any(|chosen| chosen == option), "{option} is kept");
@@ -578,7 +579,7 @@ fn keeping_the_choices_asks_only_what_the_pc_cannot_show() {
         *machine.identity.lock().unwrap() = Some(InstallIdentity::Installed("0.6.0".into()));
         *machine.state.lock().unwrap() = Some(recorded(
             "0.6.0",
-            &["defender-enable", "mitigations-disable", "auto-updates-disable", "keyboard-shortcuts"],
+            &["defender-enable", "mitigations-disable", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"],
         ));
         act(&mut cx, &model, |m, _| m.refresh_atlas_state());
         read(&cx, &model, |m| {

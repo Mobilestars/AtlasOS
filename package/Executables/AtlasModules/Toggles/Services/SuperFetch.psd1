@@ -8,7 +8,7 @@
         @{
             Name            = 'Disable'
             StateValue      = 0
-            Launcher        = '6. Advanced Configuration\Services\Superfetch\Disable SuperFetch.cmd'
+            Launcher        = '6. Advanced Configuration\Services\Superfetch\Disable SuperFetch (default).cmd'
             ToolboxLauncher = 'Scripts\SuperFetch\DisableSuperFetch.cmd'
             Reboot          = 'Recommend'
             MachineAction   = 'Set-AtlasSuperFetchMachineState'
@@ -16,7 +16,7 @@
         @{
             Name            = 'Enable'
             StateValue      = 1
-            Launcher        = '6. Advanced Configuration\Services\Superfetch\Enable SuperFetch (default).cmd'
+            Launcher        = '6. Advanced Configuration\Services\Superfetch\Enable SuperFetch.cmd'
             Reboot          = 'Recommend'
             MachineAction   = 'Set-AtlasSuperFetchMachineState'
         }

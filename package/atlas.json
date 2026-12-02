@@ -26,23 +26,6 @@
   "estimatedMinutes": 15,
   "choices": [
     {
-      "id": "defender",
-      "kind": "single",
-      "default": "defender-enable",
-      "description": "Microsoft Defender is the antivirus built into Windows. Remove it only if you understand the risks and plan to use another antivirus app. Whichever you choose, Atlas turns off Smart App Control, Enhanced Phishing Protection and Find my device.",
-      "learnMore": "https://atlasos.net/docs/atlas-configuration/security/#defender",
-      "options": [
-        {
-          "id": "defender-enable",
-          "label": "Keep Microsoft Defender (recommended)"
-        },
-        {
-          "id": "defender-disable",
-          "label": "Remove Microsoft Defender"
-        }
-      ]
-    },
-    {
       "id": "mitigations",
       "kind": "single",
       "default": "mitigations-default",
@@ -98,6 +81,90 @@
       ]
     },
     {
+      "id": "cpu",
+      "kind": "single",
+      "default": "cpu-amd-6-cores",
+      "description": "Choose the CPU that matches this PC. Laptop skips desktop-only mouse tweaks that often fight touchpads. AMD 6 cores, AMD X3D, AMD dual CCD and Intel each pin GPU, USB, network and audio interrupts to a matching core layout (SYNEZ Interrupt Affinity). AMD 6 cores and AMD X3D also activate the SYNEZ CPU Scheduler power plan (core parking off). AMD X3D also runs a health check after install (EXPO, BIOS, chipset, power plan, dual-CCD items) and applies what Atlas can fix; anything left opens as a fix list on first boot. AMD dual CCD also keeps Xbox Game Bar, turns Game Mode on with recording left off, and imports the Synez dual-CCD Balanced power plan so core parking stays available for V-Cache. Intel prefers P-cores on the active power plan (hybrid scheduling).",
+      "options": [
+        {
+          "id": "cpu-amd-6-cores",
+          "label": "AMD 6 cores"
+        },
+        {
+          "id": "cpu-amd-x3d",
+          "label": "AMD X3D"
+        },
+        {
+          "id": "cpu-amd-dual-ccd",
+          "label": "AMD dual CCD (like 9950X3D)"
+        },
+        {
+          "id": "cpu-intel",
+          "label": "Intel"
+        },
+        {
+          "id": "cpu-laptop",
+          "label": "Laptop"
+        }
+      ]
+    },
+    {
+      "id": "svchost-ram",
+      "kind": "single",
+      "default": "svchost-ram-skip",
+      "description": "Optionally set the service host split threshold for a listed RAM size. Choose the amount that matches this PC. Atlas never detects RAM automatically. For any other amount, leave the Windows default so nothing changes.",
+      "options": [
+        {
+          "id": "svchost-ram-skip",
+          "label": "Don't change (Windows default)"
+        },
+        {
+          "id": "svchost-ram-4gb",
+          "label": "4 GB"
+        },
+        {
+          "id": "svchost-ram-6gb",
+          "label": "6 GB"
+        },
+        {
+          "id": "svchost-ram-8gb",
+          "label": "8 GB"
+        },
+        {
+          "id": "svchost-ram-12gb",
+          "label": "12 GB"
+        },
+        {
+          "id": "svchost-ram-16gb",
+          "label": "16 GB"
+        },
+        {
+          "id": "svchost-ram-24gb",
+          "label": "24 GB"
+        },
+        {
+          "id": "svchost-ram-32gb",
+          "label": "32 GB"
+        },
+        {
+          "id": "svchost-ram-48gb",
+          "label": "48 GB"
+        },
+        {
+          "id": "svchost-ram-64gb",
+          "label": "64 GB"
+        },
+        {
+          "id": "svchost-ram-96gb",
+          "label": "96 GB"
+        },
+        {
+          "id": "svchost-ram-128gb",
+          "label": "128 GB"
+        }
+      ]
+    },
+    {
       "id": "system",
       "kind": "multiple",
       "learnMore": "https://atlasos.net/docs/atlas-configuration/settings/",
@@ -113,8 +180,7 @@
         },
         {
           "id": "disable-core-isolation",
-          "label": "Turn off virtualisation-based security (VBS)",
-          "default": true
+          "label": "Turn off virtualisation-based security (VBS)"
         }
       ]
     },
@@ -179,6 +245,23 @@
           "id": "browser-chrome",
           "label": "Chrome",
           "image": "chrome"
+        }
+      ]
+    },
+    {
+      "id": "defender",
+      "kind": "single",
+      "default": "defender-enable",
+      "description": "Enable Windows Security after setup? Yes keeps Microsoft Defender. No removes it and also applies the security-reducing tweaks that hide Security and Maintenance alerts. Whichever you choose, Atlas turns off Smart App Control, Enhanced Phishing Protection and Find my device.",
+      "learnMore": "https://atlasos.net/docs/atlas-configuration/security/#defender",
+      "options": [
+        {
+          "id": "defender-enable",
+          "label": "Yes (recommended)"
+        },
+        {
+          "id": "defender-disable",
+          "label": "No"
         }
       ]
     }

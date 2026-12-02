@@ -544,7 +544,7 @@ options-extras-ticked = { $count } ausgewählt
 options-extras-show = Anzeigen
 options-extras-hide = Ausblenden
 # Under each question's title, one sentence at most.
-question-defender-description = Microsoft Defender ist der in Windows integrierte Virenschutz.
+question-defender-description = Ja behält Microsoft Defender. Nein entfernt ihn und wendet die sicherheitsreduzierenden Anpassungen an.
 question-mitigations-description = Diese Schutzfunktionen, auch Mitigationen genannt, schützen vor Prozessorschwachstellen wie Spectre und Meltdown und vor Angriffen, die Fehler in Apps ausnutzen.
 question-auto-updates-description = In beiden Fällen belässt Atlas Windows auf der aktuellen Version und schaltet automatische Updates für Apps aus dem Microsoft Store aus.
 question-browser-description = Atlas ändert Ihre Browsereinstellungen nicht.
@@ -565,8 +565,8 @@ extra-uninstall-edge = Ihre Favoriten, Ihr Verlauf und Ihre gespeicherten Kennw�
 extra-install-toolbox = Hilft Ihnen, Ihre Atlas-Einstellungen zu verwalten; in der Betaphase sind manche Funktionen eventuell noch unfertig.
 extra-install-eclean = Ein Tool vom Team hinter AtlasOS zum Prüfen überflüssiger Dateien und Autostart-Apps. Erfordert ein Konto und eine Internetverbindung.
 # Short names for each decision (summary rows) and the question each screen asks.
-screen-defender-title = Microsoft Defender
-screen-defender-question = Microsoft Defender behalten?
+screen-defender-title = Windows-Sicherheit
+screen-defender-question = Windows-Sicherheit aktivieren?
 screen-mitigations-title = Prozessorschutz
 screen-mitigations-question = Prozessorschutz von Windows beibehalten?
 screen-updates-title = Windows Update
@@ -580,7 +580,7 @@ screen-extras-title = Optionale Extras
 # Each decision's short name in the middle of a sentence, as in summary-change-a11y and
 # update-path-differs. German nouns keep their capitals.
 screen-update-path-name = Art des Updates
-screen-defender-name = Microsoft Defender
+screen-defender-name = Windows-Sicherheit
 screen-mitigations-name = Prozessorschutz
 screen-updates-name = Windows Update
 screen-keyboard-name = Tastatursprachen
@@ -661,9 +661,9 @@ browser-also = { $installed } bleibt installiert, und Atlas installiert zusätzl
 ## An option whose label recommends it has a -short form too, without the
 ## recommendation, for places where the choice is already made.
 
-package-option-defender-enable = Microsoft Defender behalten (empfohlen)
-package-option-defender-enable-short = Microsoft Defender behalten
-package-option-defender-disable = Microsoft Defender entfernen
+package-option-defender-enable = Ja (empfohlen)
+package-option-defender-enable-short = Ja
+package-option-defender-disable = Nein
 package-option-mitigations-default = Prozessorschutz behalten (empfohlen)
 package-option-mitigations-default-short = Prozessorschutz behalten
 package-option-mitigations-disable = Prozessorschutz ausschalten
@@ -681,7 +681,7 @@ package-option-browser-brave = Brave
 package-option-browser-librewolf = LibreWolf
 package-option-browser-firefox = Firefox
 package-option-browser-chrome = Chrome
-package-choice-defender-description = Microsoft Defender ist der in Windows integrierte Virenschutz. Entfernen Sie ihn nur, wenn Sie die Risiken kennen und eine andere Antivirensoftware verwenden möchten. Unabhängig von Ihrer Wahl schaltet Atlas die Intelligente App-Steuerung, den Erweiterten Phishingschutz und „Mein Gerät suchen“ aus.
+package-choice-defender-description = Windows-Sicherheit nach der Einrichtung aktivieren? Ja behält Microsoft Defender. Nein entfernt ihn und wendet auch die sicherheitsreduzierenden Anpassungen an, die Sicherheits- und Wartungsmeldungen ausblenden. Entfernen Sie Defender nur, wenn Sie die Risiken kennen und eine andere Antivirensoftware verwenden möchten. Unabhängig von Ihrer Wahl schaltet Atlas die Intelligente App-Steuerung, den Erweiterten Phishingschutz und „Mein Gerät suchen“ aus.
 package-choice-mitigations-description = Diese Schutzfunktionen, auch Mitigationen genannt, helfen, Ihren PC vor Prozessorschwachstellen wie Spectre und Meltdown und vor Angriffen zu schützen, die Fehler in Apps ausnutzen. Es wird empfohlen, die Standardeinstellungen von Windows beizubehalten.
 package-choice-auto-updates-description = Windows-Updates enthalten Sicherheitskorrekturen. Sie können sie von Windows automatisch installieren lassen oder selbst installieren. In beiden Fällen belässt Atlas Windows auf der aktuellen Version, die nur so lange Sicherheitskorrekturen erhält, bis Microsoft den Support dafür beendet. Atlas schaltet außerdem automatische Updates für Apps aus dem Microsoft Store aus. Aktualisieren Sie diese Apps daher im Microsoft Store.
 package-choice-browser-description = Wählen Sie einen Browser, der installiert werden soll. Atlas ändert Ihre Browsereinstellungen nicht.
@@ -1781,3 +1781,23 @@ consequence-keyboard-shortcuts = Alt+Umschalt wechselt die Sprache, Strg+Umschal
 consequence-keyboard-selector = Schaltet Alt+Umschalt und Strg+Umschalt aus, um versehentliches Wechseln beim Spielen zu vermeiden.
 package-choice-keyboard-description = Wählen Sie, wie Sie die Tastatursprache wechseln.
 consequence-keyboard-single = { consequence-keyboard-selector }
+
+package-option-cpu-amd-6-cores = AMD mit 6 Kernen
+package-option-cpu-amd-x3d = AMD-X3D
+package-option-cpu-amd-dual-ccd = AMD Dual-CCD (wie 9950X3D)
+package-option-cpu-intel = Intel-Prozessor
+package-option-cpu-laptop = Notebook / Laptop
+package-choice-cpu-description = Wählen Sie die CPU, die zu diesem PC passt. Notebook / Laptop überspringt Desktop-Mausanpassungen, die oft mit Touchpads kollidieren. AMD X3D führt nach der Installation einen Health-Check aus (EXPO, BIOS, Chipsatz, Energieplan, Dual-CCD) und setzt um, was Atlas selbst ändern kann; der Rest öffnet sich beim ersten Start als Fix-Liste. Die übrigen AMD- und Intel-Antworten wenden derzeit dieselben Einstellungen an; sie werden für spätere CPU-spezifische Anpassungen gespeichert.
+package-option-svchost-ram-skip = Nicht ändern (Windows-Standard)
+package-option-svchost-ram-4gb = 4 GB Arbeitsspeicher
+package-option-svchost-ram-6gb = 6 GB Arbeitsspeicher
+package-option-svchost-ram-8gb = 8 GB Arbeitsspeicher
+package-option-svchost-ram-12gb = 12 GB Arbeitsspeicher
+package-option-svchost-ram-16gb = 16 GB Arbeitsspeicher
+package-option-svchost-ram-24gb = 24 GB Arbeitsspeicher
+package-option-svchost-ram-32gb = 32 GB Arbeitsspeicher
+package-option-svchost-ram-48gb = 48 GB Arbeitsspeicher
+package-option-svchost-ram-64gb = 64 GB Arbeitsspeicher
+package-option-svchost-ram-96gb = 96 GB Arbeitsspeicher
+package-option-svchost-ram-128gb = 128 GB Arbeitsspeicher
+package-choice-svchost-ram-description = Optional den Schwellenwert für das Aufteilen von Diensthosts für eine gelistete RAM-Größe setzen. Wählen Sie die Menge, die zu diesem PC passt. Atlas erkennt RAM nie automatisch. Für jede andere Menge den Windows-Standard belassen, damit nichts geändert wird.

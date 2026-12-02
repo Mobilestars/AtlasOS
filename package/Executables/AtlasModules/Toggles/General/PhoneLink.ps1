@@ -43,6 +43,7 @@ function Enable-AtlasPhoneLinkMachine {
         }
         if (Read-AtlasYesNo -Question 'Allow Windows consumer features? This can also bring back suggested apps.') {
             Remove-AtlasRegistryValue -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent' -Name DisableWindowsConsumerFeatures
+            Remove-AtlasRegistryValue -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent' -Name DisableConsumerAccountStateContent
         }
         if (Read-AtlasYesNo -Question 'Turn on automatic updates for all Microsoft Store apps?') {
             Set-AtlasRegistryValue -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsStore\WindowsUpdate' -Name AutoDownload -Type DWord -Data 4

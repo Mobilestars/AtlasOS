@@ -1,9 +1,9 @@
 # Power-saving policy
 
 This page explains what Atlas's Power Saving toggle changes, what it leaves alone and why, for contributors, reviewers and users who want the detail.
-The toggle uses documented Windows power-plan operations to switch to an Atlas copy of the Balanced plan with three plugged-in (AC) settings changed, and stops Windows turning off devices to save power; undoing it restores the previous plan and lets Windows turn off every device again.
+The toggle imports the bundled Synez Public Power plan (`AtlasModules\Other\SynezPublicPower.pow`) under a fixed GUID and stops Windows turning off devices to save power; undoing it restores the previous plan and lets Windows turn off every device again.
 
-The toggle isn't a switch for every device or platform power-saving mechanism, and battery (DC) values stay as Balanced has them.
+The toggle isn't a switch for every device or platform power-saving mechanism.
 Power behaviour depends on hardware, firmware and drivers.
 A blanket change can raise energy use and heat without a performance or latency benefit that holds on every PC.
 
@@ -14,8 +14,8 @@ Its launchers are in `3. General Configuration\Power-saving`:
 
 | Launcher | Toggle state | Effect |
 | --- | --- | --- |
-| `Disable Power-saving.cmd` | `Disable` | Applies the Atlas plan and turns off [device power saving](#device-power-saving). |
-| `Default Power-saving (default).cmd` | `Enable` | Restores the previous plan, deletes the Atlas plan and turns device power saving on for every device. |
+| `Disable Power-saving.cmd` | `Disable` | Imports the Synez Public Power plan and turns off [device power saving](#device-power-saving). |
+| `Default Power-saving (default).cmd` | `Enable` | Restores the previous plan, deletes the Synez plan and turns device power saving on for every device. |
 
 A fresh install with **Turn off power saving** (`disable-power-saving`) ticked on Atlas Manager's **Your choices** page applies `Disable`.
 The check box starts ticked on a new install, and updates start from the choice the PC shows.
@@ -26,7 +26,7 @@ It never runs `powercfg /restoredefaultschemes`, which would delete the PC's cur
 
 Check Atlas Health reads the active plan for both states.
 For Disable it also checks the three AC settings below, and reports missing or unreadable settings as drift rather than trusting the toggle record alone.
-It also reports an Atlas plan that still has the 200 ms processor performance time check interval older Atlas versions set (see [Processor scheduling](#processor-scheduling)); running `Disable Power-saving.cmd` again rebuilds the plan without it.
+It also reports a plan that still has the 200 ms processor performance time check interval older Atlas versions set (see [Processor scheduling](#processor-scheduling)); running `Disable Power-saving.cmd` again re-imports the Synez plan.
 
 ### Updates and reinstalls
 
@@ -40,7 +40,8 @@ An install whose steps have already begun keeps the choices it captured when it 
 
 ## AC settings
 
-The Atlas plan ("Atlas Power Scheme", `11111111-1111-1111-1111-111111111111`) changes only these AC values:
+The imported plan keeps FriendlyName **Synez Power Plan** under GUID `11111111-1111-1111-1111-111111111111`.
+Atlas Health still checks these three AC values from the bundled `.pow`:
 
 | Setting (subgroup) | Setting GUID | AC value | Meaning and limits |
 | --- | --- | ---: | --- |
@@ -48,16 +49,14 @@ The Atlas plan ("Atlas Power Scheme", `11111111-1111-1111-1111-111111111111`) ch
 | Allow Throttle States (Processor power management, `54533251-82be-4824-96c1-47b60b740d00`) | `3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb` | `0` | Disabled on AC. Firmware thermal controls still apply. |
 | Turn off display after (Display, `7516b95f-f776-4464-8c53-06167f40cc99`) | `3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e` | `0` | Never. Can increase display energy use. |
 
-Recorded CPU Idle and Sleep choices are applied to this plan too.
+The Synez plan also sets other AC and DC values (processor min/max state, USB power, and related settings) from the `.pow` file.
+Recorded CPU Idle and Sleep choices are applied to this plan too after import.
 
 ### Processor scheduling
 
-Every processor setting keeps the value the PC's Balanced plan has, including those that processor drivers tune for the CPU, such as AMD's for dual-CCD 3D V-Cache processors and Intel's for hybrid processors.
-
-The processor performance time check interval (`4d2b0152-7d5c-498b-88e2-34345392a2c5`) stays at Balanced's value too.
-Windows counts its decisions to raise CPU performance, unpark cores and move work between performance and efficiency cores in these intervals, so a longer interval slows each of them on a Balanced plan.
-Older Atlas versions set it to 200 ms on a copy of Ultimate Performance, a plan that keeps every core unparked at full speed, where the interval barely mattered.
-On a Balanced copy, it made the CPU slower to respond to load than on stock Windows, whose Balanced plan typically uses 15 ms when plugged in.
+The bundled Synez plan sets the processor performance time check interval (`4d2b0152-7d5c-498b-88e2-34345392a2c5`) to 100 ms on AC.
+Windows counts its decisions to raise CPU performance, unpark cores and move work between performance and efficiency cores in these intervals.
+Older Atlas versions set it to 200 ms on a copy of Ultimate Performance; Health still reports 200 ms as drift so a re-run of Disable replaces that older plan with the Synez import.
 
 ## Device power saving
 
@@ -97,13 +96,14 @@ Atlas leaves them out because it has no safe, exactly reversible way to apply th
 The Power Saving toggle doesn't touch network adapters.
 A separate install step, `atlas-network-settings`, and the `9. Troubleshooting\Network\Reset Network to Atlas Default.cmd` launcher set these properties to `0`, with or without a `*` prefix, on PCI network adapters whose driver exposes them:
 
-- `AutoDisableGigabit`
-- `ApCompatMode`
-- `SipsEnabled`
-- `ReduceSpeedOnPowerDown`
-- `DMACoalescing`
+- `AdvancedEEE`, `EEE`, `EnableGreenEthernet`, `GigaLite`, `PowerSavingMode`
+- `AutoDisableGigabit`, `ApCompatMode`, `SipsEnabled`, `ReduceSpeedOnPowerDown`, `DMACoalescing`, `ULPMode`, `EnablePME`, `ITR`
+- `DeviceSleepOnDisconnect`, `SelectiveSuspend`
+- `FlowControl`, `InterruptModeration`
+- `LsoV2IPv4`, `LsoV2IPv6`, `RscIPv4`, `RscIPv6`
+- `WakeOnMagicPacket`, `WakeOnPattern`, `ModernStandbyWoLMagicPacket`, `PMARPOffload`, `PMNSOffload`, `S5WakeOnLan`
 
-These writes keep no record of the earlier values.
+These writes keep no record of the earlier values. Non-zero targets from community scripts (RSS on, receive/transmit buffer caps, Jumbo Packet minimum, `PnPCapabilities=24`) stay out of this list.
 To go back to the driver's settings, run `9. Troubleshooting\Network\Reset Network to Windows Default.cmd`, which resets the network stack and reinstalls every present network adapter.
 
 ### PCs updated from older Atlas versions
@@ -121,14 +121,16 @@ No compatibility switch restores the old per-device changes.
 
 - **Both states** hold the machine-wide `Global\AtlasOS.PowerSaving.Transaction.v1` mutex for the whole transaction, so concurrent launches can't interleave rollback state with plan changes.
   Waiting more than 30 seconds fails without changing anything.
-- **Balanced** (`381b4222-f694-41f0-9685-ff5bb260df2e`) is the base for the Atlas plan and the fallback when the saved plan is unavailable.
+- **Balanced** (`381b4222-f694-41f0-9685-ff5bb260df2e`) is the temporary active plan when Disable must leave the previous Atlas/Synez GUID before deleting it, and the fallback when the saved plan is unavailable.
   If Balanced is missing, Atlas asks Windows to restore that individual plan and checks that it appears before continuing. An existing Balanced plan keeps its settings.
-  If Windows reports an all-zero active plan GUID, Atlas activates and verifies Balanced before creating the Atlas plan.
-- **Rollback value:** before configuring the Atlas plan, Disable saves the active plan's GUID (lowercase, no braces) as a `REG_SZ` at `HKLM\SOFTWARE\AtlasOS\Services\PowerSaving\PreviousPowerSchemeGuid`. Balanced is the rollback target if Atlas is already active or Windows reports no active plan.
+  If Windows reports an all-zero active plan GUID, Atlas activates and verifies Balanced before importing the Synez plan.
+- **Rollback value:** before importing the Synez plan, Disable saves the active plan's GUID (lowercase, no braces) as a `REG_SZ` at `HKLM\SOFTWARE\AtlasOS\Services\PowerSaving\PreviousPowerSchemeGuid`. Balanced is the rollback target if the Synez/Atlas GUID is already active or Windows reports no active plan.
   An existing value is kept, so a rerun never replaces the original target.
   A value that isn't a `REG_SZ` GUID stops the run.
-- **Disable** replaces any existing Atlas plan with a fresh duplicate of Balanced, activating Balanced first if needed, then sets the three AC values and activates it.
-- **Default** activates the saved plan if it's installed and isn't the Atlas plan, otherwise Balanced, then deletes the Atlas plan.
+- **Disable** deletes any existing plan under the fixed Atlas GUID, imports `Other\SynezPublicPower.pow` with that GUID (`powercfg /import`), and activates it.
+  That replaces any earlier Atlas/Synez plan under the same GUID when settings in the bundled `.pow` change.
+  Windows stock schemes (Balanced, Power Saver, High Performance, Ultimate Performance) are left installed.
+- **Default** activates the saved plan if it's installed and isn't the Atlas GUID, otherwise Balanced, then deletes the Synez/Atlas plan.
 - **Per-plan choices:** CPU idle and sleep settings belong to each plan, so after either state the toggle applies the recorded CpuIdle and Sleep choices to the plan it left active.
   A recorded choice that doesn't apply on this PC, such as disabling CPU idle with SMT on, is skipped.
   One that can't be applied is logged as a warning, and an interactive run says to run that choice's launcher again; neither fails the toggle.

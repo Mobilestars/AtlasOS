@@ -1,4 +1,5 @@
-# Atlas.Tweaks domain: tweak gating (Option / Arch / OnUpgrade / OnRebase / Since / MinBuild / MaxBuild).
+# Atlas.Tweaks domain: tweak gating (Option / Arch / SkipOnLaptop / OnUpgrade /
+# OnRebase / Since / MinBuild / MaxBuild).
 
 function ConvertTo-AtlasTweakVersion {
     <#
@@ -16,6 +17,31 @@ function ConvertTo-AtlasTweakVersion {
         return $null
     }
     return [version]::new([int]$match.Groups[1].Value, [int]$match.Groups[2].Value, [int]$match.Groups[3].Value)
+}
+
+function Test-AtlasLaptopChoice {
+    <#
+    .SYNOPSIS
+        Returns whether Your choices selected Laptop (cpu-laptop). Used by SkipOnLaptop
+        tweak gates; no automatic chassis detection.
+    #>
+    param(
+        [psobject]$Context
+    )
+
+    $context = if ($PSBoundParameters.ContainsKey('Context')) {
+        $Context
+    }
+    else {
+        Get-AtlasContext
+    }
+
+    if ($null -ne $context.PSObject.Properties['IsInstallStateBacked'] -and
+        [bool]$context.IsInstallStateBacked) {
+        return @($context.Options) -ccontains 'cpu-laptop'
+    }
+
+    return Test-AtlasOption -Name 'cpu-laptop'
 }
 
 function Get-AtlasTweakSkipReason {
@@ -60,6 +86,10 @@ function Get-AtlasTweakSkipReason {
         if ($arch -eq 'X64' -and $context.IsArm64) {
             return 'requires an x64 machine'
         }
+    }
+
+    if ($Tweak.ContainsKey('SkipOnLaptop') -and [bool]$Tweak['SkipOnLaptop'] -and (Test-AtlasLaptopChoice -Context $context)) {
+        return 'skipped when Your choices selects Laptop'
     }
 
     $onUpgrade = 'Both'
@@ -112,7 +142,7 @@ function Test-AtlasTweakApplicable {
     <#
     .SYNOPSIS
         Returns whether a tweak (loaded from its .psd1) applies to the current install
-        context, evaluating its Option, Arch, OnUpgrade/OnRebase/Since and MinBuild/MaxBuild gates.
+        context, evaluating its Option, Arch, SkipOnLaptop, OnUpgrade/OnRebase/Since and MinBuild/MaxBuild gates.
     #>
     param(
         [Parameter(Mandatory = $true)]

@@ -44,8 +44,12 @@ $toolboxRoot = Join-Path -Path $RepoRoot -ChildPath 'package\Executables\AtlasMo
 $handWrittenLaunchers = @(
     'Install AtlasOS Toolbox.cmd'
     '4. Interface Tweaks\Start Menu\Install Open-Shell.cmd'
+    '8. Additional Tools\Autoruns\Open Autoruns.cmd'
     '9. Troubleshooting\Set services to defaults.cmd'
-) | ForEach-Object { [IO.Path]::GetFullPath((Join-Path -Path $desktopRoot -ChildPath $_)).ToLowerInvariant() }
+) | ForEach-Object {
+    $relative = $_.Replace([char]'\', [IO.Path]::DirectorySeparatorChar)
+    [IO.Path]::GetFullPath((Join-Path -Path $desktopRoot -ChildPath $relative)).ToLowerInvariant()
+}
 
 if (-not (Test-Path -LiteralPath $togglesRoot -PathType Container)) {
     Write-Error "Toggle definitions root '$togglesRoot' does not exist."
@@ -124,7 +128,9 @@ function Resolve-LauncherTargetPath {
 
     $rootFullPath = [IO.Path]::GetFullPath($RootPath).TrimEnd([IO.Path]::DirectorySeparatorChar)
     $rootPrefix = $rootFullPath + [IO.Path]::DirectorySeparatorChar
-    $launcherPath = [IO.Path]::GetFullPath([IO.Path]::Combine($rootFullPath, $relative))
+    # Definitions use Windows '\' separators; normalize so Linux agents resolve the same tree.
+    $relativeForOs = $relative.Replace([char]'\', [IO.Path]::DirectorySeparatorChar)
+    $launcherPath = [IO.Path]::GetFullPath([IO.Path]::Combine($rootFullPath, $relativeForOs))
     if (-not $launcherPath.StartsWith($rootPrefix, [StringComparison]::OrdinalIgnoreCase)) {
         throw "Launcher metadata '$relative' from '$Source' escapes its declared root."
     }

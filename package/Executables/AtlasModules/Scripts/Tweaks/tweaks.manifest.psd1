@@ -13,6 +13,9 @@
             ParentModes = @('Fresh', 'Upgrade')
             Tweaks      = @(
                 'atlas-network-settings'
+                'set-tcp-autotuning-normal'
+                'disable-udp-receive-offload'
+                'apply-network-optimizations'
                 'shares/restrict-anonymous-access'
                 'shares/restrict-anonymous-enumeration'
                 'shares/disable-smb-bandwidth-throttling'
@@ -23,14 +26,27 @@
             ParentModes = @('Fresh', 'Upgrade')
             Tweaks      = @(
                 'config-mmcss'
+                'configure-boot-timers'
+                'configure-scheduler-timers'
+                'disable-superfetch'
+                'enable-disk-write-caching'
                 'disable-auto-folder-discovery'
                 'config-automatic-maintenance'
                 'disable-background-apps'
                 'disable-fth'
+                'disable-game-bar'
+                'dual-ccd-fix-user'
+                'interrupt-affinity-6-core'
+                'interrupt-affinity-x3d'
+                'interrupt-affinity-dual-ccd'
+                'interrupt-affinity-intel'
+                'disable-power-throttling'
                 'disable-sleep-study'
                 'respect-power-modes-search'
                 'system/optimize-ntfs'
+                'system/trim-volumes'
                 'system/disable-service-host-split'
+                'system/set-svchost-split-threshold'
                 'system/win32-priority-separation'
             )
         }
@@ -45,7 +61,9 @@
                 'disable-lockscreen-camera'
                 # AllowExperimentation is an obsolete MDM policy. The PolicyManager\current
                 # variant can block Known Issue Rollback fixes.
+                'disable-mfu-tracking'
                 'disable-online-speech-recognition'
+                'disable-voice-activation'
                 'disable-pca'
                 'disable-perf-track'
                 'disable-privacy-experience'
@@ -57,6 +75,7 @@
                 'disable-rsop-logging'
                 'disable-speech-auto-updates'
                 'disable-tailored-experiences'
+                'disable-windows-consumer-features'
                 'disable-user-tracking'
                 'disable-web-lang-list-access'
                 'disable-win-error-reporting'
@@ -90,6 +109,8 @@
                 'bcdedit-tweaks'
                 'best-wallpaper-quality'
                 'disable-mouse-accel'
+                'apply-mouse-fix-curves'
+                'set-keyboard-repeat'
                 'set-keyboard-switching'
                 'disable-settings-tips'
                 'disable-spell-checking'
@@ -105,12 +126,22 @@
                 'hide-disabled-disconnected-sounds'
                 'show-all-tasks-control-panel'
                 'visual-effects'
+                'disable-transparency'
+                'disable-toast-notifications'
+                'disable-cloud-push-notifications'
+                'disable-smart-clipboard'
+                'enable-auto-game-mode'
                 'disable-tips'
                 'disable-win11-settings-banner'
                 'disable-screen-capture-hotkey'
                 'disable-dynamic-lighting'
                 'disable-auto-app-archival'
                 'add-sharing-settings-shortcut'
+                'add-startup-folder-shortcut'
+                'add-c-drive-shortcut'
+                'enable-timer-resolution'
+                'install-set-timer-resolution-root'
+                'add-device-manager-shortcut'
                 # atlas-theme sets lock-screen policy; the theme itself is applied by
                 # Initialize-NewUser at first sign-in (interactive shell COM).
                 'appearance/atlas-theme'
@@ -198,6 +229,10 @@
                 'block-anonymous-enum-sam'
                 'disable-automatic-restart-signon'
                 'disable-remote-assistance'
+                # Security-risk registry from community tweak packs: only when Windows
+                # Security (Microsoft Defender) is not kept.
+                'disable-security-maintenance-toasts'
+                'disable-dma-remapping'
             )
         }
         @{
@@ -218,11 +253,13 @@
                 'set-file-associations'
                 'disable-core-isolation'
                 'disable-mitigations'
+                'disable-bcd-mitigations'
                 'disable-pnp'
                 'set-profile-pictures'
                 'backup-services'
                 'update-client-cbs'
-                # set-power-settings runs after category tweaks through the install plan.
+                # set-power-settings, x3d-checkup, dual-ccd-fix, synez-cpu-plan-* and
+                # intel-prefer-p-cores run after category tweaks through the install plan.
             )
         }
         @{
@@ -249,6 +286,16 @@
         @{ Slug = 'qol/set-hidden-settings-pages'; ParentModes = @('Fresh') }
         # The install plan applies this on fresh installs only, after every category.
         @{ Slug = 'scripts/set-power-settings'; ParentModes = @('Fresh') }
+        # After power settings on fresh installs (and after Tweaks/scripts otherwise), so the
+        # Synez plan and VBS choices are already applied when cpu-amd-x3d was chosen.
+        @{ Slug = 'performance/x3d-checkup'; ParentModes = @('Fresh', 'Upgrade') }
+        # After set-power-settings so the dual-CCD Balanced plan wins over Windows Balanced or Synez Public Power.
+        @{ Slug = 'performance/dual-ccd-fix'; ParentModes = @('Fresh', 'Upgrade') }
+        # After dual-ccd-fix so AMD 6-core / X3D get SYNEZ CPU Scheduler (parking off); dual CCD skips via Option.
+        @{ Slug = 'performance/synez-cpu-plan-6-core'; ParentModes = @('Fresh', 'Upgrade') }
+        @{ Slug = 'performance/synez-cpu-plan-x3d'; ParentModes = @('Fresh', 'Upgrade') }
+        # After set-power-settings so Intel Prefer P-cores applies on the active plan.
+        @{ Slug = 'performance/intel-prefer-p-cores'; ParentModes = @('Fresh', 'Upgrade') }
         # The install plan applies this on Upgrade and Rebase installs as its own step right after the
         # Defaults phase, while the default-user hive is still loaded.
         @{ Slug = 'qol/appearance/atlas-theme-upgrade'; ParentModes = @('Upgrade') }
@@ -259,8 +306,6 @@
         # LLMNR handles single-label \\PCNAME lookups where router DNS has no record;
         # mDNS's .local names don't replace that behaviour.
         @{ Slug = 'networking/disable-llmnr'; Reason = 'Preserves single-label home-LAN name resolution where router DNS doesn''t register clients.' }
-        # Users who want Game Bar removed can use the FSOGameBar toggle.
-        @{ Slug = 'performance/disable-game-bar'; Reason = 'Game Bar capture and overlays remain supported, including Xbox app dependencies.' }
         @{ Slug = 'qol/explorer/disable-folders-this-pc'; Reason = 'Kept for reference; Atlas leaves the user folders in This PC.' }
         @{ Slug = 'qol/startup-shutdown/enable-verbose-messages'; Reason = 'Kept for reference; the Verbose Status Messages launcher turns these messages on.' }
         @{ Slug = 'qol/startup-shutdown/force-end-shutdown-apps'; Reason = 'Closing apps without a prompt can lose unsaved work.' }

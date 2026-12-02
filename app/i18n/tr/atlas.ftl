@@ -1825,3 +1825,23 @@ consequence-keyboard-selector = Oyun sırasında yanlışlıkla geçiş yapmamak
 package-choice-keyboard-description = Klavye dilini nasıl değiştireceğinizi seçin.
 # The same line as consequence-keyboard-selector, written out.
 consequence-keyboard-single = Oyun sırasında yanlışlıkla geçiş yapmamak için Alt+Shift ve Ctrl+Shift kapatılır.
+
+package-option-cpu-amd-6-cores = 6 çekirdekli AMD
+package-option-cpu-amd-x3d = AMD X3D
+package-option-cpu-amd-dual-ccd = Çift CCD’li AMD (9950X3D gibi)
+package-option-cpu-intel = Intel işlemci
+package-option-cpu-laptop = Dizüstü bilgisayar
+package-choice-cpu-description = Bu bilgisayara uyan CPU’yu seçin. Dizüstü bilgisayar, dokunmatik yüzeylerle sıkça çakışan masaüstü fare ince ayarlarını atlar. AMD X3D kurulumdan sonra bir sağlık kontrolü çalıştırır (EXPO, BIOS, yonga seti, güç planı, çift CCD öğeleri) ve Atlas’ın düzeltebildiklerini uygular; kalanlar ilk açılışta düzeltme listesi olarak açılır. Diğer AMD ve Intel yanıtları şu an aynı ayarları uygular; bunlar sonraki CPU’ya özel ince ayarlar için kaydedilir.
+package-option-svchost-ram-skip = Değiştirme (Windows varsayılanı)
+package-option-svchost-ram-4gb = 4 GB RAM
+package-option-svchost-ram-6gb = 6 GB RAM
+package-option-svchost-ram-8gb = 8 GB RAM
+package-option-svchost-ram-12gb = 12 GB RAM
+package-option-svchost-ram-16gb = 16 GB RAM
+package-option-svchost-ram-24gb = 24 GB RAM
+package-option-svchost-ram-32gb = 32 GB RAM
+package-option-svchost-ram-48gb = 48 GB RAM
+package-option-svchost-ram-64gb = 64 GB RAM
+package-option-svchost-ram-96gb = 96 GB RAM
+package-option-svchost-ram-128gb = 128 GB RAM
+package-choice-svchost-ram-description = İsteğe bağlı olarak listedeki bir RAM boyutu için hizmet ana bilgisayarı bölme eşiğini ayarlayın. Bu bilgisayara uyan miktarı seçin. Atlas RAM’i asla otomatik algılamaz. Başka bir miktar için Windows varsayılanını bırakın ki hiçbir şey değişmesin.

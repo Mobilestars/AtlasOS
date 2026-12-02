@@ -106,7 +106,13 @@ function Get-AtlasChoiceToggleTarget {
         & $add 'AutomaticUpdates' 'Enable' 'auto-updates-default' $true
     }
 
-    if ($chosen -ccontains 'disable-core-isolation') { & $add 'VbsState' 'Disable' 'disable-core-isolation' $true }
+    # Windows Security = No (defender-disable) also turns VBS off: the security-reducing
+    # registry packs treat Core Isolation as part of that answer. The optional check box
+    # still turns VBS off on its own when Windows Security stays enabled.
+    if ($chosen -ccontains 'disable-core-isolation' -or $chosen -ccontains 'defender-disable') {
+        $vbsOption = $(if ($chosen -ccontains 'disable-core-isolation') { 'disable-core-isolation' } else { 'defender-disable' })
+        & $add 'VbsState' 'Disable' $vbsOption $true
+    }
     elseif ((& $isRecorded 'VbsState') -or $true -eq $CoreIsolationOff) {
         & $add 'VbsState' 'Enable' 'disable-core-isolation' $false
     }

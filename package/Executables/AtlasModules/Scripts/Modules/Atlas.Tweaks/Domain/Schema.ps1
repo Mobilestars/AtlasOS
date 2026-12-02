@@ -1,19 +1,23 @@
 # Atlas.Tweaks domain: tweak schema validation (used by CI and locally before builds).
 
 $script:AtlasTweakTopLevelKeys = @(
-    'Name', 'Description', 'Option', 'Arch', 'OnUpgrade', 'OnRebase', 'Since', 'RunAs', 'MinBuild', 'MaxBuild',
+    'Name', 'Description', 'Option', 'Arch', 'SkipOnLaptop', 'OnUpgrade', 'OnRebase', 'Since', 'RunAs', 'MinBuild', 'MaxBuild',
     'Registry', 'PostUserRegistryRefresh', 'Services', 'ScheduledTasks', 'Toggle', 'Run', 'RemovePaths', 'Script'
 )
 
 $script:AtlasKnownOptions = @(
     'auto-updates-default', 'auto-updates-disable',
     'browser-brave', 'browser-chrome', 'browser-firefox', 'browser-librewolf',
+    'cpu-amd-6-cores', 'cpu-amd-dual-ccd', 'cpu-amd-x3d', 'cpu-intel', 'cpu-laptop',
     'defender-disable', 'defender-enable',
     'disable-core-isolation', 'disable-hibernation', 'disable-power-saving',
     'install-another-browser', 'install-toolbox', 'install-eclean',
     'keyboard-shortcuts', 'keyboard-selector', 'keyboard-single',
     'mitigations-default', 'mitigations-disable',
-    'remove-snipping-tool', 'uninstall-edge'
+    'remove-snipping-tool', 'uninstall-edge',
+    'svchost-ram-skip', 'svchost-ram-4gb', 'svchost-ram-6gb', 'svchost-ram-8gb',
+    'svchost-ram-12gb', 'svchost-ram-16gb', 'svchost-ram-24gb', 'svchost-ram-32gb',
+    'svchost-ram-48gb', 'svchost-ram-64gb', 'svchost-ram-96gb', 'svchost-ram-128gb'
 )
 
 $script:AtlasRegistryValueTypes = @('String', 'ExpandString', 'Binary', 'DWord', 'MultiString', 'QWord', 'None')
@@ -116,6 +120,10 @@ function Test-AtlasTweakFileSchema {
 
     if ($tweak.ContainsKey('Arch') -and $tweak['Arch'] -notin @('X64', 'ARM64')) {
         Add-Problem -Problem "'Arch' must be 'X64' or 'ARM64', got '$($tweak['Arch'])'."
+    }
+
+    if ($tweak.ContainsKey('SkipOnLaptop') -and $tweak['SkipOnLaptop'] -isnot [bool]) {
+        Add-Problem -Problem "'SkipOnLaptop' must be a boolean, got '$($tweak['SkipOnLaptop'])'."
     }
 
     if ($tweak.ContainsKey('OnUpgrade') -and $tweak['OnUpgrade'] -notin @('Skip', 'Only', 'Both', 'Once')) {

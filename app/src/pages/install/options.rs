@@ -540,7 +540,7 @@ mod tests {
         run_model_test(|mut cx| async move {
             let temp = TempDir::new("option-notes");
             let record =
-                ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts"];
+                ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"];
             let model = installed_model(&mut cx, &temp, Some(&record), removed_pc());
             let all = |m: &AppModel| (0..m.manifest().choices.len()).collect::<Vec<_>>();
             model.update(&mut cx, |m, cx| {
@@ -597,6 +597,8 @@ mod tests {
                     for recommended in ["defender-enable", "mitigations-default", "keyboard-shortcuts"] {
                         assert_eq!(notes[recommended].consequence, None, "{recommended}");
                     }
+                    assert_eq!(notes["cpu-amd-6-cores"].consequence, None);
+                    assert_eq!(notes["svchost-ram-skip"].consequence, None);
                     assert_eq!(notes["disable-hibernation"].consequence, line("extra-disable-hibernation"));
                 }
             });
@@ -720,7 +722,7 @@ mod tests {
                 m.install_identity = Ok(InstallIdentity::Installed("0.5.0".into()));
                 m.atlas = Ok(None);
                 m.update_access =
-                    Some(rebuilt(&["defender-disable", "auto-updates-disable", "keyboard-shortcuts"]));
+                    Some(rebuilt(&["defender-disable", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"]));
                 assert_eq!(
                     choices_note(m),
                     Some(ChoicesNote::Rebase { previous: "0.5.0".into(), complete: false })

@@ -634,6 +634,8 @@ fn untranslated(locale: &'static Locale, source: &Parsed) -> Vec<String> {
             let args = sample_args(info, 3);
             info.has_words
                 && !id.starts_with("package-option-browser-")
+                && !id.starts_with("package-option-cpu-")
+                && !id.starts_with("package-option-svchost-ram-")
                 && !matches!(id.as_str(), "app-name" | "home-github" | "home-discord" | "list-separator")
                 && own.format(id, &args) == english.format(id, &args)
         })

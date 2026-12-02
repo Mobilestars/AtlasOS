@@ -396,7 +396,7 @@ mod tests {
                     Ok(InstallIdentity::Resume("0.6.0".into(), Unfinished { held, choose_again, mode }))
                 };
                 let kept =
-                    ["defender-enable", "mitigations-default", "auto-updates-default", "keyboard-shortcuts"];
+                    ["defender-enable", "mitigations-default", "auto-updates-default", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"];
                 for mode in [InstallMode::Fresh, InstallMode::Rebase] {
                     m.install_identity = resume(Some(&kept[..]), false, mode);
                     assert_eq!(m.defender_absence(), DefenderAbsence::Restore, "{mode:?}");

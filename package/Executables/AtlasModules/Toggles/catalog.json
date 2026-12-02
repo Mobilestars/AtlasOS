@@ -775,7 +775,7 @@
           "launcher": "3. General Configuration\\Delivery Optimization\\Disable Delivery Optimization (default).cmd",
           "reboot": "None",
           "work": {
-            "registry": 1,
+            "registry": 2,
             "services": 0,
             "scheduledTasks": 0,
             "machineAction": null,
@@ -790,7 +790,7 @@
           "launcher": "3. General Configuration\\Delivery Optimization\\Enable Delivery Optimization.cmd",
           "reboot": "None",
           "work": {
-            "registry": 1,
+            "registry": 2,
             "services": 0,
             "scheduledTasks": 0,
             "machineAction": null,
@@ -1168,7 +1168,7 @@
           "launcher": "3. General Configuration\\Mobile Devices (Phone Link)\\Disable Mobile Device Settings (default).cmd",
           "reboot": "None",
           "work": {
-            "registry": 7,
+            "registry": 11,
             "services": 1,
             "scheduledTasks": 0,
             "machineAction": "Disable-AtlasPhoneLinkMachine",
@@ -1183,7 +1183,7 @@
           "launcher": "3. General Configuration\\Mobile Devices (Phone Link)\\Enable Mobile Device Settings.cmd",
           "reboot": "None",
           "work": {
-            "registry": 3,
+            "registry": 7,
             "services": 1,
             "scheduledTasks": 0,
             "machineAction": "Enable-AtlasPhoneLinkMachine",
@@ -1197,7 +1197,7 @@
     {
       "name": "PowerSaving",
       "group": "General",
-      "description": "Turns power saving on or off. Disable applies the Atlas power settings for when the PC is plugged in and stops Windows turning off any device to save power; Enable restores the earlier power plan, or Balanced when none was saved, and lets Windows turn off every device to save power again.",
+      "description": "Turns power saving on or off. Disable imports the Synez Public Power plan and stops Windows turning off any device to save power; Enable restores the earlier power plan, or Balanced when none was saved, and lets Windows turn off every device to save power again.",
       "elevation": "Admin",
       "noStateRecord": false,
       "menu": false,
@@ -1595,6 +1595,78 @@
             "userAction": "Install-AtlasWidgetsUser",
             "action": null,
             "user": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Win32PrioritySeparation",
+      "group": "General",
+      "description": "Sets Win32PrioritySeparation (CPU scheduler quantum): SYNEZ short 1:1 (0x24), foreground boost 3:1 (0x26), short fixed consistency (0x28), or the Windows default (0x02). A reboot applies the choice. Start with SYNEZ short and compare 1% lows if you try the others.",
+      "elevation": "Admin",
+      "noStateRecord": false,
+      "menu": false,
+      "launcher": null,
+      "warning": null,
+      "states": [
+        {
+          "name": "SynezShort",
+          "stateValue": 0,
+          "launcher": "3. General Configuration\\CPU Scheduler\\SYNEZ Short 0x24 (default).cmd",
+          "reboot": "Recommend",
+          "work": {
+            "registry": 1,
+            "services": 0,
+            "scheduledTasks": 0,
+            "machineAction": null,
+            "userAction": null,
+            "action": null,
+            "user": false
+          }
+        },
+        {
+          "name": "ForegroundBoost",
+          "stateValue": 1,
+          "launcher": "3. General Configuration\\CPU Scheduler\\Foreground Boost 0x26.cmd",
+          "reboot": "Recommend",
+          "work": {
+            "registry": 1,
+            "services": 0,
+            "scheduledTasks": 0,
+            "machineAction": null,
+            "userAction": null,
+            "action": null,
+            "user": false
+          }
+        },
+        {
+          "name": "Consistency",
+          "stateValue": 2,
+          "launcher": "3. General Configuration\\CPU Scheduler\\Consistency 0x28.cmd",
+          "reboot": "Recommend",
+          "work": {
+            "registry": 1,
+            "services": 0,
+            "scheduledTasks": 0,
+            "machineAction": null,
+            "userAction": null,
+            "action": null,
+            "user": false
+          }
+        },
+        {
+          "name": "WindowsDefault",
+          "stateValue": 3,
+          "launcher": "3. General Configuration\\CPU Scheduler\\Windows Default 0x02.cmd",
+          "reboot": "Recommend",
+          "work": {
+            "registry": 1,
+            "services": 0,
+            "scheduledTasks": 0,
+            "machineAction": null,
+            "userAction": null,
+            "action": null,
+            "user": false
           }
         }
       ]
@@ -3323,7 +3395,7 @@
         {
           "name": "Disable",
           "stateValue": 0,
-          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Disable SuperFetch.cmd",
+          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Disable SuperFetch (default).cmd",
           "reboot": "Recommend",
           "toolboxLauncher": "Scripts\\SuperFetch\\DisableSuperFetch.cmd",
           "work": {
@@ -3339,7 +3411,7 @@
         {
           "name": "Enable",
           "stateValue": 1,
-          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Enable SuperFetch (default).cmd",
+          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Enable SuperFetch.cmd",
           "reboot": "Recommend",
           "work": {
             "registry": 0,

@@ -1234,6 +1234,13 @@ function Get-AtlasTransitionChoiceGroup {
         toolbox = @('install-toolbox')
         browser = @('install-another-browser', 'browser-*')
         keyboard = @('keyboard-shortcuts', 'keyboard-selector', 'keyboard-single')
+        # No PC evidence for CPU class or SvcHostSplitThresholdInKB: Keep/Rebase keep the recorded answer.
+        cpu = @('cpu-amd-6-cores', 'cpu-amd-x3d', 'cpu-amd-dual-ccd', 'cpu-intel', 'cpu-laptop')
+        svchostRam = @(
+            'svchost-ram-skip', 'svchost-ram-4gb', 'svchost-ram-6gb', 'svchost-ram-8gb',
+            'svchost-ram-12gb', 'svchost-ram-16gb', 'svchost-ram-24gb', 'svchost-ram-32gb',
+            'svchost-ram-48gb', 'svchost-ram-64gb', 'svchost-ram-96gb', 'svchost-ram-128gb'
+        )
     }
 }
 

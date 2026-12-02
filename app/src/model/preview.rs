@@ -795,7 +795,7 @@ fn apply_defender(model: &mut AppModel, state: &str) {
             model.install_identity = Ok(InstallIdentity::Installed("0.6.0".into()));
             model.atlas = serde_json::from_value(json!({
                 "schemaVersion": 1, "installedVersion": "0.6.0", "installedAt": "2026-10-27T18:00:00+00:00",
-                "mode": "Upgrade", "options": ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts"]
+                "mode": "Upgrade", "options": ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"]
             }))
             .map(Some)
             .map_err(|error| error.to_string());
@@ -979,7 +979,7 @@ fn apply_home(model: &mut AppModel, state: &str) {
     if latest {
         model.atlas = serde_json::from_value(json!({
             "schemaVersion": 1, "installedVersion": "0.6.0", "installedAt": "2026-10-14T12:30:00+00:00",
-            "mode": "Upgrade", "options": ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts", "remove-snipping-tool"],
+            "mode": "Upgrade", "options": ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip", "remove-snipping-tool"],
             "history": [
                 { "version": "0.5.0", "mode": "Fresh", "completedAt": "2026-09-02T10:00:00+00:00" },
                 { "version": "0.6.0", "mode": "Upgrade", "completedAt": "2026-10-14T12:30:00+00:00" }
@@ -1074,7 +1074,7 @@ fn apply_home(model: &mut AppModel, state: &str) {
         model.install_identity = Ok(InstallIdentity::Installed("0.6.0".into()));
         model.atlas = serde_json::from_value(json!({
             "schemaVersion": 1, "installedVersion": "0.6.0", "installedAt": "2026-10-27T18:00:00+00:00",
-            "mode": "Upgrade", "options": ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts"]
+            "mode": "Upgrade", "options": ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"]
         }))
         .map(Some)
         .map_err(|error| error.to_string());
@@ -1127,7 +1127,7 @@ fn apply_installed(model: &mut AppModel) {
 /// says why.
 fn apply_not_applied(model: &mut AppModel) {
     model.system = windows_pc(26300, "26H2", "Professional");
-    let requested = ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts"];
+    let requested = ["defender-enable", "mitigations-default", "auto-updates-disable", "keyboard-shortcuts", "cpu-amd-6-cores", "svchost-ram-skip"];
     model.atlas = serde_json::from_value(json!({
         "schemaVersion": 1, "installedVersion": "0.6.0", "installedAt": "2026-10-31T12:30:00+00:00",
         "mode": "Reapply", "options": requested,
@@ -1400,11 +1400,11 @@ mod tests {
             use ScreenKind::{Defender, Extras, Keyboard, Mitigations, Updates};
             shown("options-first-install", &|m| {
                 assert!(m.update_choices().is_none() && m.rebase_choices().is_none());
-                assert_eq!(asked(m), [Defender, Mitigations, Updates, Keyboard, Extras]);
+                assert_eq!(asked(m), [Mitigations, Updates, Keyboard, Defender, Extras]);
                 assert!(m.extras_shown);
             });
             shown("options-one-layout", &|m| {
-                assert_eq!(asked(m), [Defender, Mitigations, Updates, Extras]);
+                assert_eq!(asked(m), [Mitigations, Updates, Defender, Extras]);
                 assert!(m.effective_options().iter().any(|o| o == "keyboard-single"));
             });
             shown("options-extras-folded", &|m| assert!(!m.extras_shown && asked(m).contains(&Extras)));
