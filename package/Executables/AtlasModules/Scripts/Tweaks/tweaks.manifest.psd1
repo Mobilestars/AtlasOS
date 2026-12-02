@@ -100,6 +100,7 @@
                 'best-wallpaper-quality'
                 'disable-mouse-accel'
                 'apply-mouse-fix-curves'
+                'set-keyboard-repeat'
                 'set-keyboard-switching'
                 'disable-settings-tips'
                 'disable-spell-checking'

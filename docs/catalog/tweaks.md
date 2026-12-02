@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 195
+- Category tweaks: 196
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -121,6 +121,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `best-wallpaper-quality`<br>Disable Wallpaper Compression | Stops Windows compressing JPEG wallpapers, so they show at full quality. | | Registry 1 |
 | `disable-mouse-accel`<br>Disable Mouse Acceleration | Turns off mouse acceleration (Enhance pointer precision), so the pointer moves the same distance for the same mouse movement at any speed. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 3 |
 | `apply-mouse-fix-curves`<br>Apply 1:1 Mouse Pointer Curves | Sets mouse sensitivity to 10 (6 of 11) and applies flat SmoothMouse X/Y curves (all zeros) for 1:1 input with Enhance pointer precision off, matching flick-fire style mouse fixes. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 3 |
+| `set-keyboard-repeat`<br>Set Fast Keyboard Repeat | Sets the keyboard repeat delay to the shortest value and the repeat rate to the fastest value Windows offers, so held keys repeat with less lag. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Registry 2 |
 | `set-keyboard-switching`<br>Set Keyboard Language Switching | Applies the keyboard language switching method chosen in Atlas Manager through the KeyboardShortcuts toggle. | | Script `set-keyboard-switching.ps1` |
 | `disable-settings-tips`<br>Disable Settings Tips | Turns off online tips in Settings. | | Registry 1 |
 | `disable-spell-checking`<br>Disable Spell Checking | Turns off spell checking, autocorrection, text suggestions and double-tap space for the touch keyboard. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 5 |
