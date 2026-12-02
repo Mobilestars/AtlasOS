@@ -253,7 +253,7 @@
                 'set-profile-pictures'
                 'backup-services'
                 'update-client-cbs'
-                # set-power-settings runs after category tweaks through the install plan.
+                # set-power-settings and x3d-checkup run after category tweaks through the install plan.
             )
         }
         @{
@@ -280,6 +280,9 @@
         @{ Slug = 'qol/set-hidden-settings-pages'; ParentModes = @('Fresh') }
         # The install plan applies this on fresh installs only, after every category.
         @{ Slug = 'scripts/set-power-settings'; ParentModes = @('Fresh') }
+        # After power settings on fresh installs (and after Tweaks/scripts otherwise), so the
+        # Synez plan and VBS choices are already applied when cpu-amd-x3d was chosen.
+        @{ Slug = 'performance/x3d-checkup'; ParentModes = @('Fresh', 'Upgrade') }
         # The install plan applies this on Upgrade and Rebase installs as its own step right after the
         # Defaults phase, while the default-user hive is still loaded.
         @{ Slug = 'qol/appearance/atlas-theme-upgrade'; ParentModes = @('Upgrade') }

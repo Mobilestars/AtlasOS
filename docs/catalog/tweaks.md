@@ -7,7 +7,7 @@ The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Twe
 
 - Categories: 8
 - Category tweaks: 204
-- Standalone tweaks: 3
+- Standalone tweaks: 4
 - Disabled definitions: 4
 
 ## How to read this page
@@ -293,6 +293,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | --- | --- | --- | --- | --- |
 | `qol/set-hidden-settings-pages`<br>Set Hidden Pages | Hides Settings pages that don't work on Atlas or that it doesn't use. | Fresh | | Script `set-hidden-settings-pages.ps1` |
 | `scripts/set-power-settings`<br>Configure Power Settings | Turns off Fast Startup and applies your power-saving and hibernation choices. | Fresh | | Registry 1, Script `set-power-settings.ps1` |
+| `performance/x3d-checkup`<br>X3D Health Check | When Your choices selects AMD X3D, scans EXPO, BIOS age, chipset software, WHEA errors, Memory Integrity, the power plan, and dual-CCD items (core parking, V-Cache driver, Game Bar, Game Mode). Applies the fixes Atlas can make itself (Game Mode, dual-CCD core parking, Memory Integrity when VBS is already being turned off, Synez power plan when Turn off power saving was chosen). Remaining issues are written for the first-boot notice after install. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-amd-x3d` | Script `x3d-checkup.ps1` |
 | `qol/appearance/atlas-theme-upgrade`<br>Refresh Theme On Upgrade | Keeps the Atlas theme as the default for new accounts when Atlas updates. The ThemeFile policy applies it at the next sign-in, without needing the user's session during the install. | Upgrade and Rebase | | Registry 1 |
 
 ## Disabled definitions

@@ -267,6 +267,29 @@ if ($FinalizeSearch) {
             Write-Warning "Failed to show the completion toast: $($_.Exception.Message)"
         }
     }
+    # X3D checkup left a fix list when Your choices selected AMD X3D and something
+    # Atlas couldn't change during install still needs attention.
+    try {
+        $x3dPending = Join-Path $windir 'AtlasModules\Other\X3D-Health-Pending.flag'
+        if (Test-Path -LiteralPath $x3dPending -PathType Leaf) {
+            $x3dReport = [string](Get-Content -LiteralPath $x3dPending -Raw -ErrorAction SilentlyContinue).Trim()
+            if (-not $x3dReport -or -not (Test-Path -LiteralPath $x3dReport -PathType Leaf)) {
+                $x3dReport = Join-Path $windir 'AtlasModules\Other\X3D-Health-Report.txt'
+            }
+            if (Test-Path -LiteralPath $x3dReport -PathType Leaf) {
+                & (Join-Path $windir 'AtlasModules\Scripts\Operations\Show-AtlasToast.ps1') `
+                    -Title 'Atlas X3D check' `
+                    -Message 'Some X3D settings still need attention. Opening the fix list.' `
+                    -Persistent
+                Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\notepad.exe') `
+                    -ArgumentList $x3dReport
+            }
+            Remove-Item -LiteralPath $x3dPending -Force -ErrorAction SilentlyContinue
+        }
+    }
+    catch {
+        Write-Warning "Failed to show the X3D health report: $($_.Exception.Message)"
+    }
     return
 }
 

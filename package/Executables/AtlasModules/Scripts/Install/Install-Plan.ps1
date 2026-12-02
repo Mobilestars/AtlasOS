@@ -156,6 +156,12 @@ function Get-AtlasInstallPlan {
             Replay = 'Once'
         }
         [pscustomobject][ordered]@{
+            # After set-power-settings on Fresh (and after Tweaks/scripts on every mode),
+            # so cpu-amd-x3d sees the Synez plan and VBS choices already applied.
+            Key = 'Tweak/performance/x3d-checkup'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
             # After Defaults has replayed the user's choices and Tweaks/qol has
             # written the pin, so only what nothing else owns is put back.
             Key = 'Checkpoint/WindowsTransition'; Modes = $allModes
