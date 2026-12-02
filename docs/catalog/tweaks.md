@@ -47,7 +47,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 
 | Tweak | Description | Conditions | Work |
 | --- | --- | --- | --- |
-| `config-mmcss`<br>Configure the Multimedia Class Scheduler Service | Lets the Multimedia Class Scheduler Service give games, audio and video playback up to 90% of CPU time, reserving 10% for background tasks instead of 20%. It also sets the Games MMCSS task for high CPU and GPU priority, low latency and no background-only scheduling. | | Registry 11 |
+| `config-mmcss`<br>Configure the Multimedia Class Scheduler Service | Lets the Multimedia Class Scheduler Service give games, audio and video playback up to 90% of CPU time, reserving 10% for background tasks instead of 20%. It sets the Games MMCSS task for high CPU and GPU priority with low latency, and raises Audio, Pro Audio and Capture task priorities so audio threads are less likely to drop under load. | | Registry 34 |
 | `configure-boot-timers`<br>Configure Boot Timers | Disables dynamic tick, clears platform clock and platform tick BCD values, turns off firmware PCI settings for the boot entry, and sets TSC sync policy to Enhanced, so the kernel uses a steady timer configuration that some gaming and low-latency setups prefer. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Run 5 |
 | `disable-auto-folder-discovery`<br>Disable Automatic Folder Discovery | Stops File Explorer working out a folder type, such as Pictures, from each folder's contents, so large folders open without that scan. | | Registry 2 |
 | `config-automatic-maintenance`<br>Configure Automatic Maintenance | Stops Automatic Maintenance waking the PC. Maintenance itself stays on, because it runs drive optimisation (defragmentation and TRIM) and other upkeep. | | Registry 1 |
