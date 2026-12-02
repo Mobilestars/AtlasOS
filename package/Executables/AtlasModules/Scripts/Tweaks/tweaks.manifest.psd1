@@ -35,6 +35,7 @@
                 'disable-background-apps'
                 'disable-fth'
                 'disable-game-bar'
+                'dual-ccd-fix-user'
                 'disable-power-throttling'
                 'disable-sleep-study'
                 'respect-power-modes-search'
@@ -253,7 +254,7 @@
                 'set-profile-pictures'
                 'backup-services'
                 'update-client-cbs'
-                # set-power-settings and x3d-checkup run after category tweaks through the install plan.
+                # set-power-settings, x3d-checkup and dual-ccd-fix run after category tweaks through the install plan.
             )
         }
         @{
@@ -283,6 +284,8 @@
         # After power settings on fresh installs (and after Tweaks/scripts otherwise), so the
         # Synez plan and VBS choices are already applied when cpu-amd-x3d was chosen.
         @{ Slug = 'performance/x3d-checkup'; ParentModes = @('Fresh', 'Upgrade') }
+        # After set-power-settings so the dual-CCD Balanced plan wins over Windows Balanced or Synez Public Power.
+        @{ Slug = 'performance/dual-ccd-fix'; ParentModes = @('Fresh', 'Upgrade') }
         # The install plan applies this on Upgrade and Rebase installs as its own step right after the
         # Defaults phase, while the default-user hive is still loaded.
         @{ Slug = 'qol/appearance/atlas-theme-upgrade'; ParentModes = @('Upgrade') }

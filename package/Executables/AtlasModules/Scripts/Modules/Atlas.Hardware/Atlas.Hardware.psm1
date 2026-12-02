@@ -23,5 +23,6 @@ foreach ($domainModule in @(
 }
 
 Export-ModuleMember -Function @(
-    'Set-AtlasPowerSavingState', 'Enable-AtlasBalancedPowerScheme', 'Set-AtlasDevicePowerSaving', 'Set-AtlasDeviceState'
+    'Set-AtlasPowerSavingState', 'Enable-AtlasBalancedPowerScheme', 'Enable-AtlasDualCcdBalancedPowerScheme',
+    'Set-AtlasDevicePowerSaving', 'Set-AtlasDeviceState'
 )

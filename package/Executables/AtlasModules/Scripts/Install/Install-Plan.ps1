@@ -162,6 +162,12 @@ function Get-AtlasInstallPlan {
             Replay = 'Once'
         }
         [pscustomobject][ordered]@{
+            # After set-power-settings (and x3d-checkup) so cpu-amd-dual-ccd's Balanced
+            # plan becomes active even when Turn off power saving imported Synez Public Power.
+            Key = 'Tweak/performance/dual-ccd-fix'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
             # After Defaults has replayed the user's choices and Tweaks/qol has
             # written the pin, so only what nothing else owns is put back.
             Key = 'Checkpoint/WindowsTransition'; Modes = $allModes

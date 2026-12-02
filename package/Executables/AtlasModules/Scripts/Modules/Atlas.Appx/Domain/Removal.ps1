@@ -43,11 +43,12 @@ function Get-AtlasAppxRemovalDefinition {
         [pscustomobject]@{ Name = 'Microsoft.549981C3F5F10*';                     Option = $null;                 IgnoreErrors = $false; AllowMissingProvisioningFiles = $true }
         [pscustomobject]@{ Name = 'Microsoft.XboxApp*';                           Option = $null;                 IgnoreErrors = $false }
         # Xbox Game Bar and related gaming packages (Uninstall Xbox Gamebar.bat).
-        [pscustomobject]@{ Name = 'Microsoft.XboxGamingOverlay*';                 Option = $null;                 IgnoreErrors = $false }
-        [pscustomobject]@{ Name = 'Microsoft.XboxIdentityProvider*';              Option = $null;                 IgnoreErrors = $false }
-        [pscustomobject]@{ Name = 'Microsoft.Xbox.TCUI*';                         Option = $null;                 IgnoreErrors = $false }
-        [pscustomobject]@{ Name = 'Microsoft.GamingApp*';                         Option = $null;                 IgnoreErrors = $false }
-        [pscustomobject]@{ Name = 'Microsoft.GamingServices*';                    Option = $null;                 IgnoreErrors = $true }
+        # Dual CCD X3D keeps these so AMD can detect games (cpu-amd-dual-ccd).
+        [pscustomobject]@{ Name = 'Microsoft.XboxGamingOverlay*';                 Option = $null; SkipOption = 'cpu-amd-dual-ccd'; IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.XboxIdentityProvider*';              Option = $null; SkipOption = 'cpu-amd-dual-ccd'; IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.Xbox.TCUI*';                         Option = $null; SkipOption = 'cpu-amd-dual-ccd'; IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.GamingApp*';                         Option = $null; SkipOption = 'cpu-amd-dual-ccd'; IgnoreErrors = $false }
+        [pscustomobject]@{ Name = 'Microsoft.GamingServices*';                    Option = $null; SkipOption = 'cpu-amd-dual-ccd'; IgnoreErrors = $true }
         [pscustomobject]@{ Name = 'microsoft.windowscommunicationsapps*';          Option = $null;                 IgnoreErrors = $false }
         [pscustomobject]@{ Name = 'Microsoft.MSPaint*';                           Option = $null;                 IgnoreErrors = $false }
         [pscustomobject]@{ Name = 'Microsoft.Paint*';                             Option = $null;                 IgnoreErrors = $false }
@@ -853,8 +854,8 @@ function Invoke-AtlasAppxRemovalPlan {
         whose removal Windows finishes at sign-out, is a warning. Definitions marked
         IgnoreErrors only warn. AllowMissingProvisioningFiles permits a provisioning
         leftover when both attempts return a missing-file or missing-path HRESULT, no
-        account has the app installed, and its install folder is gone. Option gates
-        come from the install context.
+        account has the app installed, and its install folder is gone.         Option gates
+        come from the install context; SkipOption skips a family when that option is selected.
     #>
     param(
         [Parameter()]
@@ -904,6 +905,12 @@ function Invoke-AtlasAppxRemovalPlan {
         if (-not [string]::IsNullOrWhiteSpace([string]$item.Option) -and
             -not (Test-AtlasOption -Name ([string]$item.Option))) {
             Write-AtlasLog -Message "Skipped AppX family '$($item.Name)' because option '$($item.Option)' is not selected."
+            continue
+        }
+        if ($item.PSObject.Properties['SkipOption'] -and
+            -not [string]::IsNullOrWhiteSpace([string]$item.SkipOption) -and
+            (Test-AtlasOption -Name ([string]$item.SkipOption))) {
+            Write-AtlasLog -Message "Skipped AppX family '$($item.Name)' because option '$($item.SkipOption)' is selected."
             continue
         }
 

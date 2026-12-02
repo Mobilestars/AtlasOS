@@ -6,8 +6,8 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 204
-- Standalone tweaks: 4
+- Category tweaks: 205
+- Standalone tweaks: 5
 - Disabled definitions: 4
 
 ## How to read this page
@@ -56,7 +56,8 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `config-automatic-maintenance`<br>Configure Automatic Maintenance | Stops Automatic Maintenance waking the PC. Maintenance itself stays on, because it runs drive optimisation (defragmentation and TRIM) and other upkeep. | | Registry 1 |
 | `disable-background-apps`<br>Disable Background Apps | Turns off background activity for Store apps, which saves memory and CPU time. Their background tasks stop too, such as Mail and Calendar notifications and Phone Link. Windows 11 Settings only allows apps again one at a time; the Background Apps launcher turns them all back on. | | Registry 2 |
 | `disable-fth`<br>Disable Fault Tolerant Heap (FTH) | Turns off Fault Tolerant Heap, which applies mitigations to programs that crash repeatedly and slows them down while it's active. | | Registry 1, Run 1, RemovePaths 1 |
-| `disable-game-bar`<br>Disable FSO and Game Bar | Turns off fullscreen optimisations, Xbox Game Bar and game recording through the FSOGameBar toggle, and records that choice so updates keep Game Bar removed. The install also removes the Xbox Game Bar and related Xbox AppX packages. | | Toggle [FSOGameBar](toggles.md#fsogamebar) Disable |
+| `disable-game-bar`<br>Disable FSO and Game Bar | Turns off fullscreen optimisations, Xbox Game Bar and game recording through the FSOGameBar toggle, and records that choice so updates keep Game Bar removed. Skipped when Your choices selects AMD dual CCD, which needs Game Bar installed for AMD game detection. The install also removes the Xbox Game Bar and related Xbox AppX packages except on dual CCD. | | Script `disable-game-bar.ps1` |
+| `dual-ccd-fix-user`<br>Dual CCD X3D Fix (user) | Installing-user half of the dual CCD fix: Game Mode on, Game DVR recording off, Game Bar policy cleared, and Xbox Game Bar installed for this account when missing. | Only with option `cpu-amd-dual-ccd` | Registry 5, Script `dual-ccd-fix-user.ps1` as the install user |
 | `disable-power-throttling`<br>Disable Power Throttling | Turns off Windows power throttling for foreground apps, which can improve responsiveness at the cost of higher power use. | | Registry 1 |
 | `disable-sleep-study`<br>Disable Modern Standby SleepStudy | Turns off the Sleep Study diagnostic logs and the Power Efficiency Diagnostics task, which record standby and power activity in the background. | | ScheduledTasks 1, Run 3 |
 | `respect-power-modes-search`<br>Respect Power Modes Windows Search Indexing | Makes Windows Search indexing follow the current power mode, so it backs off in power-saving modes instead of draining the battery. | | Registry 1 |
@@ -294,6 +295,7 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `qol/set-hidden-settings-pages`<br>Set Hidden Pages | Hides Settings pages that don't work on Atlas or that it doesn't use. | Fresh | | Script `set-hidden-settings-pages.ps1` |
 | `scripts/set-power-settings`<br>Configure Power Settings | Turns off Fast Startup and applies your power-saving and hibernation choices. | Fresh | | Registry 1, Script `set-power-settings.ps1` |
 | `performance/x3d-checkup`<br>X3D Health Check | When Your choices selects AMD X3D, scans EXPO, BIOS age, chipset software, WHEA errors, Memory Integrity, the power plan, and dual-CCD items (core parking, V-Cache driver, Game Bar, Game Mode). Applies the fixes Atlas can make itself (Game Mode, dual-CCD core parking, Memory Integrity when VBS is already being turned off, Synez power plan when Turn off power saving was chosen). Remaining issues are written for the first-boot notice after install. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-amd-x3d` | Script `x3d-checkup.ps1` |
+| `performance/dual-ccd-fix`<br>Dual CCD X3D Fix | When Your choices selects AMD dual CCD (like 9950X3D), imports the bundled Synez dual-CCD Balanced power plan (core parking friendly) and clears the Game DVR policy that would block Xbox Game Bar. Game Mode and Game Bar install run in the user half. Matches the SYNEZ dual CCD fix pack. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-amd-dual-ccd` | Registry 1, Script `dual-ccd-fix.ps1` |
 | `qol/appearance/atlas-theme-upgrade`<br>Refresh Theme On Upgrade | Keeps the Atlas theme as the default for new accounts when Atlas updates. The ThemeFile policy applies it at the next sign-in, without needing the user's session during the install. | Upgrade and Rebase | | Registry 1 |
 
 ## Disabled definitions

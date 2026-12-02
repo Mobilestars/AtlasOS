@@ -11,7 +11,10 @@
 # 381b4222-f694-41f0-9685-ff5bb260df2e is the Windows Balanced scheme (SCHEME_BALANCED).
 $script:AtlasPowerScheme = '11111111-1111-1111-1111-111111111111'
 $script:BalancedPowerScheme = '381b4222-f694-41f0-9685-ff5bb260df2e'
+# Dual CCD X3D fix pack imports Synez Balanced under this fixed GUID (core parking friendly).
+$script:DualCcdBalancedPowerScheme = '7a3b5c1d-9e2f-4a6b-8c0d-1f2e3a4b5c6d'
 $script:BundledPowerPlanRelativePath = 'Other\SynezPublicPower.pow'
+$script:BundledDualCcdPowerPlanRelativePath = 'Other\SynezDualCcdBalanced.pow'
 $script:PowerStateSubKey = 'SOFTWARE\AtlasOS\Services\PowerSaving'
 $script:PowerStateValue = 'PreviousPowerSchemeGuid'
 $script:PowerTransactionMutexName = 'Global\AtlasOS.PowerSaving.Transaction.v1'
@@ -47,6 +50,41 @@ function Resolve-AtlasBundledPowerPlanPath {
     $path = Get-AtlasBundledPowerPlanPath
     if (-not [IO.File]::Exists($path)) {
         throw "The bundled Synez Public Power plan is missing at '$path'."
+    }
+    return $path
+}
+
+function Get-AtlasBundledDualCcdPowerPlanPath {
+    <#
+    .SYNOPSIS
+        Returns the absolute path of the bundled Synez dual-CCD Balanced .pow file.
+    #>
+    $modulesPath = $null
+    try {
+        $context = Get-AtlasContext
+        if ($null -ne $context -and
+            $null -ne $context.PSObject.Properties['AtlasModulesPath'] -and
+            -not [string]::IsNullOrWhiteSpace([string]$context.AtlasModulesPath)) {
+            $modulesPath = [IO.Path]::GetFullPath([string]$context.AtlasModulesPath)
+        }
+    }
+    catch {
+        $modulesPath = $null
+    }
+    if ([string]::IsNullOrWhiteSpace($modulesPath)) {
+        $modulesPath = [IO.Path]::Combine([Environment]::GetFolderPath('Windows'), 'AtlasModules')
+    }
+    return [IO.Path]::Combine($modulesPath, $script:BundledDualCcdPowerPlanRelativePath)
+}
+
+function Resolve-AtlasBundledDualCcdPowerPlanPath {
+    <#
+    .SYNOPSIS
+        Returns the bundled dual-CCD Balanced .pow path after checking that the file exists.
+    #>
+    $path = Get-AtlasBundledDualCcdPowerPlanPath
+    if (-not [IO.File]::Exists($path)) {
+        throw "The bundled Synez dual-CCD Balanced power plan is missing at '$path'."
     }
     return $path
 }
@@ -360,6 +398,43 @@ function Enable-AtlasBalancedPowerScheme {
         }
     }
     Write-AtlasLog -Message 'Activated the Windows Balanced power scheme.'
+}
+
+function Enable-AtlasDualCcdBalancedPowerScheme {
+    <#
+    .SYNOPSIS
+        Imports the bundled Synez dual-CCD Balanced plan under its fixed GUID and
+        makes it active. Used when Your choices selects AMD dual CCD so core parking
+        stays available for AMD V-Cache game affinity.
+    .DESCRIPTION
+        Matches the SYNEZ dual CCD fix pack import (GUID 7a3b5c1d-...). Replaces any
+        earlier plan under that GUID. Does not delete Windows Balanced or the Atlas
+        Synez Public Power plan; it only becomes the active scheme. Requires
+        Administrator rights; concurrent Atlas power operations are serialised.
+    #>
+    [CmdletBinding()]
+    param()
+
+    Assert-AtlasPrivilege -Administrator
+    $powerCfgPath = Get-AtlasPowerCfgPath
+    $powerPlanPath = Resolve-AtlasBundledDualCcdPowerPlanPath
+    $scheme = $script:DualCcdBalancedPowerScheme
+    Invoke-AtlasPowerTransaction -Operation {
+        $installed = @(Get-AtlasPowerSchemeInventory -PowerCfgPath $powerCfgPath)
+        if ($installed -ccontains $scheme) {
+            [void](Invoke-AtlasPowerCfg -FilePath $powerCfgPath `
+                    -ArgumentList @('/delete', $scheme))
+        }
+        [void](Invoke-AtlasPowerCfg -FilePath $powerCfgPath `
+                -ArgumentList @('/import', $powerPlanPath, $scheme))
+        [void](Invoke-AtlasPowerCfg -FilePath $powerCfgPath `
+                -ArgumentList @('/setactive', $scheme))
+        $active = Get-AtlasActivePowerScheme -PowerCfgPath $powerCfgPath
+        if ($active -cne $scheme) {
+            throw "The dual-CCD Balanced power scheme did not become the active scheme (found '$active')."
+        }
+    }
+    Write-AtlasLog -Message 'Imported and activated the Synez dual-CCD Balanced power scheme.'
 }
 
 function Invoke-AtlasPowerSavingState {

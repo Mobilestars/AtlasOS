@@ -74,6 +74,16 @@ Third-party components keep their own licences, listed with each entry.
 - Used by: the `PowerSaving` toggle Disable state and the install choice **Turn off power saving**, which import this plan with `powercfg /import` under the fixed Atlas GUID `11111111-1111-1111-1111-111111111111`, replacing any earlier plan under that GUID ([power-saving policy](../../../docs/power-saving-policy.md))
 - Atlas does not delete Windows Balanced, Power Saver, High Performance or Ultimate Performance schemes (unlike some community import scripts), because Balanced remains the PowerSaving rollback fallback.
 
+## Synez dual-CCD Balanced power plan
+
+| Path | SHA-256 |
+| --- | --- |
+| `AtlasModules/Other/SynezDualCcdBalanced.pow` | `58338F90542B196F4D5BB45EDAE83A3029C2C8B8D8C23730ECE82F5D0DEDE8EE` |
+
+- Source: [Balanced.pow](https://github.com/synez-os/balanced-power/raw/refs/heads/main/Balanced.pow) from [synez-os/balanced-power](https://github.com/synez-os/balanced-power)
+- Used by: the install choice **AMD dual CCD** (`cpu-amd-dual-ccd`), which imports this plan under the fixed GUID `7a3b5c1d-9e2f-4a6b-8c0d-1f2e3a4b5c6d` after power settings so it becomes active even when Synez Public Power was also imported
+- Keeps core parking available so AMD V-Cache game affinity can park the non-cache CCD
+
 ## Autoruns and PowerRun
 
 | Path | SHA-256 |
