@@ -6,7 +6,7 @@ Don't edit it by hand: edit the source and regenerate.
 The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Tweaks/README.md#tweak-schema) describes every key.
 
 - Categories: 8
-- Category tweaks: 197
+- Category tweaks: 199
 - Standalone tweaks: 3
 - Disabled definitions: 4
 
@@ -148,7 +148,9 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `disable-auto-app-archival`<br>Disable Automatic Store App Archiving | Stops Microsoft Store archiving apps you rarely use, so they don't disappear and need downloading again. | | Toggle [AppStoreArchiving](toggles.md#appstorearchiving) Disable |
 | `add-sharing-settings-shortcut`<br>Add Network Sharing Shortcut | Adds a shortcut to the network sharing settings in the File Sharing folder in AtlasDesktop. | | Script `add-sharing-settings-shortcut.ps1` |
 | `add-startup-folder-shortcut`<br>Add Startup Folder Shortcut | Adds a shortcut in Additional Tools that opens the current user Startup folder with `explorer.exe shell:startup`. | | Script `add-startup-folder-shortcut.ps1` |
+| `add-c-drive-shortcut`<br>Add C Drive Shortcut | Adds a shortcut in Additional Tools that opens the system drive root (typically `C:\`). | | Script `add-c-drive-shortcut.ps1` |
 | `enable-timer-resolution`<br>Enable Timer Resolution at Logon | Turns on the TimerResolution toggle so SetTimerResolution runs at every logon through the Force Timer Resolution scheduled task, matching a Startup-folder shortcut to SetTimerResolution.exe. Atlas keeps the tool under AtlasModules and uses that task instead of a shell:startup link. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Toggle [TimerResolution](toggles.md#timerresolution) Enable |
+| `install-set-timer-resolution-root`<br>Install SetTimerResolution on System Drive | Copies Atlas's verified `AtlasModules\Tools\SetTimerResolution.exe` to the system drive root (typically `C:\SetTimerResolution.exe`), matching packs that place the tool there. The uploaded third-party binary is not used; Atlas keeps its patched build under AtlasModules for the TimerResolution task. | Once: fresh installs, and updates from Atlas versions before 0.6.2 | Script `install-set-timer-resolution-root.ps1` |
 | `add-device-manager-shortcut`<br>Add Device Manager Shortcut | Adds a Device Manager shortcut in Windows Settings that opens `devmgmt.msc`. | | Script `add-device-manager-shortcut.ps1` |
 | `appearance/atlas-theme`<br>Add Theme | Sets the lock screen policy on fresh installs. The dark theme and lock screen image need a real user session, so Initialize-NewUser applies them: for the install user during the install, and for each new account at its first sign-in. | Fresh installs only | Registry 1, Script `atlas-theme.ps1` |
 | `appearance/disallow-theme-changes`<br>Disallow Themes to Change Certain Personalized Features | Stops themes changing your mouse pointers and desktop icons, so a theme changes only its wallpaper, colours and sounds. | Once: fresh installs, and updates from Atlas versions before 0.4.1 | Registry 2 |
