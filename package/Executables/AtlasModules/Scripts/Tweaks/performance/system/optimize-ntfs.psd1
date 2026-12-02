@@ -1,6 +1,6 @@
 @{
     Name        = 'Optimize NTFS'
-    Description = 'Stops NTFS recording last-access times and creating short 8.3 file names, which saves disk writes. Backup or storage software that relies on last-access times can be affected.'
+    Description = 'Stops NTFS recording last-access times and creating short 8.3 file names, which saves disk writes, and raises NTFS paged-pool memory usage for the file-system cache. Backup or storage software that relies on last-access times can be affected; higher memory usage leaves less RAM for other apps.'
     Run         = @(
         # https://learn.microsoft.com/windows-server/administration/windows-commands/fsutil
         # Stop recording last-access times, which saves disk writes.
@@ -8,6 +8,9 @@
         # every volume. Microsoft documents that backup and remote-storage software relying
         # on last-access timestamps can be affected.
         @{ Exe = '{windir}\System32\fsutil.exe'; Args = @('behavior', 'set', 'disablelastaccess', '1') }
+        # Increase NTFS paged pool / lookaside list memory (1 = default, 2 = increased).
+        # https://learn.microsoft.com/windows-server/administration/windows-commands/fsutil-behavior
+        @{ Exe = '{windir}\System32\fsutil.exe'; Args = @('behavior', 'set', 'memoryusage', '2') }
         # Disable the creation of 8.3 character-length file names on FAT- and NTFS-formatted volumes
         # https://learn.microsoft.com/windows-server/administration/windows-commands/fsutil-8dot3name
         @{ Exe = '{windir}\System32\fsutil.exe'; Args = @('8dot3name', 'set', '1') }
