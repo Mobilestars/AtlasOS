@@ -13,6 +13,9 @@ $script:AtlasPowerScheme = '11111111-1111-1111-1111-111111111111'
 $script:BalancedPowerScheme = '381b4222-f694-41f0-9685-ff5bb260df2e'
 # Dual CCD X3D fix pack imports Synez Balanced under this fixed GUID (core parking friendly).
 $script:DualCcdBalancedPowerScheme = '7a3b5c1d-9e2f-4a6b-8c0d-1f2e3a4b5c6d'
+# SYNEZ CPU Scheduler plan (Apply-SYNEZ-CPU-Plan.cmd): core parking off for AMD.
+$script:SynezCpuSchedulerPowerScheme = '5e2e7a17-c9a0-4c0d-8e1f-000000002026'
+$script:ProcessorPowerSubgroup = '54533251-82be-4824-96c1-47b60b740d00'
 $script:BundledPowerPlanRelativePath = 'Other\SynezPublicPower.pow'
 $script:BundledDualCcdPowerPlanRelativePath = 'Other\SynezDualCcdBalanced.pow'
 $script:PowerStateSubKey = 'SOFTWARE\AtlasOS\Services\PowerSaving'
@@ -435,6 +438,166 @@ function Enable-AtlasDualCcdBalancedPowerScheme {
         }
     }
     Write-AtlasLog -Message 'Imported and activated the Synez dual-CCD Balanced power scheme.'
+}
+
+function Invoke-AtlasPowerCfgBestEffort {
+    param(
+        [Parameter(Mandatory = $true)][string]$FilePath,
+        [Parameter(Mandatory = $true)][string[]]$ArgumentList,
+        [Parameter(Mandatory = $true)][string]$Description
+    )
+
+    try {
+        [void](Invoke-AtlasPowerCfg -FilePath $FilePath -ArgumentList $ArgumentList)
+        return $true
+    }
+    catch {
+        Write-AtlasLog -Level Warning -Message "$Description failed: $($_.Exception.Message)"
+        return $false
+    }
+}
+
+function Set-AtlasProcessorPowerSetting {
+    param(
+        [Parameter(Mandatory = $true)][string]$PowerCfgPath,
+        [Parameter(Mandatory = $true)][string]$SchemeGuid,
+        [Parameter(Mandatory = $true)][string]$SettingGuid,
+        [Parameter(Mandatory = $true)][int]$Value,
+        [Parameter(Mandatory = $true)][string]$Description
+    )
+
+    [void](Invoke-AtlasPowerCfgBestEffort -FilePath $PowerCfgPath `
+            -ArgumentList @('/attributes', $script:ProcessorPowerSubgroup, $SettingGuid, '-ATTRIB_HIDE') `
+            -Description "Unhide processor setting '$Description'")
+    $acOk = Invoke-AtlasPowerCfgBestEffort -FilePath $PowerCfgPath `
+        -ArgumentList @('/setacvalueindex', $SchemeGuid, $script:ProcessorPowerSubgroup, $SettingGuid, "$Value") `
+        -Description "Set AC '$Description' to $Value"
+    $dcOk = Invoke-AtlasPowerCfgBestEffort -FilePath $PowerCfgPath `
+        -ArgumentList @('/setdcvalueindex', $SchemeGuid, $script:ProcessorPowerSubgroup, $SettingGuid, "$Value") `
+        -Description "Set DC '$Description' to $Value"
+    if ($acOk -or $dcOk) {
+        Write-AtlasLog -Message "Processor setting '$Description' = $Value."
+    }
+}
+
+function Enable-AtlasSynezCpuSchedulerPlan {
+    <#
+    .SYNOPSIS
+        Creates and activates the SYNEZ CPU Scheduler power plan (core parking off).
+    .DESCRIPTION
+        Matches Apply-SYNEZ-CPU-Plan.cmd: duplicates a stock plan under a fixed GUID,
+        turns core parking off for class 0 and class 1, prefers max performance energy
+        preference, Aggressive boost, full max state and throttle states off. Idle
+        states stay on. Used for AMD 6-core and single-CCD X3D; dual CCD keeps parking
+        via its own Balanced plan instead. Requires Administrator rights.
+    #>
+    [CmdletBinding()]
+    param()
+
+    Assert-AtlasPrivilege -Administrator
+    $powerCfgPath = Get-AtlasPowerCfgPath
+    $scheme = $script:SynezCpuSchedulerPowerScheme
+    $highPerformance = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'
+    $ultimatePerformance = 'e9a42b02-d5df-448d-aa00-03f14749eb61'
+
+    Invoke-AtlasPowerTransaction -Operation {
+        $installed = @(Get-AtlasPowerSchemeInventory -PowerCfgPath $powerCfgPath)
+        if ($installed -cnotcontains $scheme) {
+            $active = Get-AtlasActivePowerScheme -PowerCfgPath $powerCfgPath -AllowUnset
+            $sources = [System.Collections.Generic.List[string]]::new()
+            foreach ($candidate in @($highPerformance, $ultimatePerformance, $script:BalancedPowerScheme, $active)) {
+                if (-not [string]::IsNullOrWhiteSpace($candidate) -and $sources -cnotcontains $candidate) {
+                    $sources.Add($candidate)
+                }
+            }
+            $created = $false
+            foreach ($source in $sources) {
+                if (Invoke-AtlasPowerCfgBestEffort -FilePath $powerCfgPath `
+                        -ArgumentList @('/duplicatescheme', $source, $scheme) `
+                        -Description "Duplicate power scheme '$source' as SYNEZ CPU Scheduler") {
+                    $created = $true
+                    break
+                }
+            }
+            if (-not $created) {
+                throw 'Could not create the SYNEZ CPU Scheduler power plan from any available scheme.'
+            }
+        }
+
+        [void](Invoke-AtlasPowerCfgBestEffort -FilePath $powerCfgPath `
+                -ArgumentList @('/changename', $scheme, 'SYNEZ CPU Scheduler', 'SYNEZ CPU Scheduler 2026 - synez.net') `
+                -Description 'Name the SYNEZ CPU Scheduler plan')
+
+        # Core parking off (class 0 and class 1), energy preference max, Aggressive boost,
+        # max processor state 100, throttle states off — matches Apply-SYNEZ-CPU-Plan.cmd.
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid '0cc5b647-c1df-4637-891a-dec35c318583' -Value 100 `
+            -Description 'Core parking min cores'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid '0cc5b647-c1df-4637-891a-dec35c318584' -Value 100 `
+            -Description 'Core parking min cores (E)'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid 'ea062031-0e34-4ff1-9b6d-eb1059334028' -Value 100 `
+            -Description 'Core parking max cores'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid 'ea062031-0e34-4ff1-9b6d-eb1059334029' -Value 100 `
+            -Description 'Core parking max cores (E)'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid '36687f9e-e3a5-4dbf-b1dc-15eb381c6863' -Value 0 `
+            -Description 'Energy preference'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid '36687f9e-e3a5-4dbf-b1dc-15eb381c6864' -Value 0 `
+            -Description 'Energy preference (E)'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid 'be337238-0d82-4146-a960-4f3749d470c7' -Value 2 `
+            -Description 'Boost mode Aggressive'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid 'bc5038f7-23e0-4960-96da-33abaf5935ec' -Value 100 `
+            -Description 'Max processor state'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $scheme `
+            -SettingGuid '3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb' -Value 0 `
+            -Description 'Throttle states'
+
+        [void](Invoke-AtlasPowerCfg -FilePath $powerCfgPath -ArgumentList @('/setactive', $scheme))
+        $active = Get-AtlasActivePowerScheme -PowerCfgPath $powerCfgPath
+        if ($active -cne $scheme) {
+            throw "The SYNEZ CPU Scheduler plan did not become the active scheme (found '$active')."
+        }
+    }
+    Write-AtlasLog -Message 'Created and activated the SYNEZ CPU Scheduler power plan (core parking off).'
+}
+
+function Set-AtlasIntelPreferPCores {
+    <#
+    .SYNOPSIS
+        Prefers Intel P-cores on the active power plan (hybrid scheduling).
+    .DESCRIPTION
+        Matches the intent of 2-Intel-Hybrid-Prefer-P-Cores.cmd: unhides hetero
+        scheduling settings and sets long- and short-running thread policies to Prefer
+        performant processors (2), with hetero policy 0. Applies to the active plan
+        after Atlas power settings. Requires Administrator rights.
+    #>
+    [CmdletBinding()]
+    param()
+
+    Assert-AtlasPrivilege -Administrator
+    $powerCfgPath = Get-AtlasPowerCfgPath
+    Invoke-AtlasPowerTransaction -Operation {
+        $active = Get-AtlasActivePowerScheme -PowerCfgPath $powerCfgPath
+        # Heterogeneous policy (0), SchedulingPolicy Prefer performant (2),
+        # ShortSchedulingPolicy Prefer performant (2).
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $active `
+            -SettingGuid '7f2f5cfa-f10c-4823-b5e1-e93ae85f46b5' -Value 0 `
+            -Description 'Heterogeneous policy'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $active `
+            -SettingGuid '93b8b6dc-0698-4d1c-9ee4-0644e900c85d' -Value 2 `
+            -Description 'Heterogeneous thread scheduling (prefer P-cores)'
+        Set-AtlasProcessorPowerSetting -PowerCfgPath $powerCfgPath -SchemeGuid $active `
+            -SettingGuid 'bae08b81-2d5e-4688-ad6a-13243356654b' -Value 2 `
+            -Description 'Heterogeneous short-running scheduling (prefer P-cores)'
+        [void](Invoke-AtlasPowerCfg -FilePath $powerCfgPath -ArgumentList @('/setactive', $active))
+    }
+    Write-AtlasLog -Message 'Applied Intel hybrid Prefer P-cores scheduling on the active power plan.'
 }
 
 function Invoke-AtlasPowerSavingState {

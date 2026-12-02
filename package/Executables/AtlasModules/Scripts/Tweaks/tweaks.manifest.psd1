@@ -258,7 +258,8 @@
                 'set-profile-pictures'
                 'backup-services'
                 'update-client-cbs'
-                # set-power-settings, x3d-checkup and dual-ccd-fix run after category tweaks through the install plan.
+                # set-power-settings, x3d-checkup, dual-ccd-fix, synez-cpu-plan-* and
+                # intel-prefer-p-cores run after category tweaks through the install plan.
             )
         }
         @{
@@ -290,6 +291,11 @@
         @{ Slug = 'performance/x3d-checkup'; ParentModes = @('Fresh', 'Upgrade') }
         # After set-power-settings so the dual-CCD Balanced plan wins over Windows Balanced or Synez Public Power.
         @{ Slug = 'performance/dual-ccd-fix'; ParentModes = @('Fresh', 'Upgrade') }
+        # After dual-ccd-fix so AMD 6-core / X3D get SYNEZ CPU Scheduler (parking off); dual CCD skips via Option.
+        @{ Slug = 'performance/synez-cpu-plan-6-core'; ParentModes = @('Fresh', 'Upgrade') }
+        @{ Slug = 'performance/synez-cpu-plan-x3d'; ParentModes = @('Fresh', 'Upgrade') }
+        # After set-power-settings so Intel Prefer P-cores applies on the active plan.
+        @{ Slug = 'performance/intel-prefer-p-cores'; ParentModes = @('Fresh', 'Upgrade') }
         # The install plan applies this on Upgrade and Rebase installs as its own step right after the
         # Defaults phase, while the default-user hive is still loaded.
         @{ Slug = 'qol/appearance/atlas-theme-upgrade'; ParentModes = @('Upgrade') }

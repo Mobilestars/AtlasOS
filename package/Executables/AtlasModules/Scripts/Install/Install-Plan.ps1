@@ -168,6 +168,21 @@ function Get-AtlasInstallPlan {
             Replay = 'Once'
         }
         [pscustomobject][ordered]@{
+            # After set-power-settings / dual-ccd-fix so AMD 6-core and X3D activate
+            # SYNEZ CPU Scheduler (parking off). Dual CCD skips via Option.
+            Key = 'Tweak/performance/synez-cpu-plan-6-core'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
+            Key = 'Tweak/performance/synez-cpu-plan-x3d'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
+            # After set-power-settings so Intel Prefer P-cores lands on the active plan.
+            Key = 'Tweak/performance/intel-prefer-p-cores'; Modes = $allModes
+            Replay = 'Once'
+        }
+        [pscustomobject][ordered]@{
             # After Defaults has replayed the user's choices and Tweaks/qol has
             # written the pin, so only what nothing else owns is put back.
             Key = 'Checkpoint/WindowsTransition'; Modes = $allModes

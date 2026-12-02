@@ -156,6 +156,11 @@ The SxS CABs built from `tools/sxsc` are reviewed before they're committed under
 | Tweak: `qol/appearance/atlas-theme-upgrade` | Upgrade, Rebase | Once |
 | Tweaks: networking, performance, privacy, qol, security, debloat, scripts, misc | All | Once |
 | Tweak: `scripts/set-power-settings` | Fresh | Once |
+| Tweak: `performance/x3d-checkup` | All | Once |
+| Tweak: `performance/dual-ccd-fix` | All | Once |
+| Tweak: `performance/synez-cpu-plan-6-core` | All | Once |
+| Tweak: `performance/synez-cpu-plan-x3d` | All | Once |
+| Tweak: `performance/intel-prefer-p-cores` | All | Once |
 | WindowsTransition | All | Once |
 | InstallingUserSetup | All | Once |
 | NotificationRestore | All | Always |

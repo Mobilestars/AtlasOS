@@ -84,6 +84,11 @@ Third-party components keep their own licences, listed with each entry.
 - Used by: the install choice **AMD dual CCD** (`cpu-amd-dual-ccd`), which imports this plan under the fixed GUID `7a3b5c1d-9e2f-4a6b-8c0d-1f2e3a4b5c6d` after power settings so it becomes active even when Synez Public Power was also imported
 - Keeps core parking available so AMD V-Cache game affinity can park the non-cache CCD
 
+## SYNEZ CPU Scheduler and Intel Prefer P-cores
+
+- **AMD 6 cores / AMD X3D** (`cpu-amd-6-cores`, `cpu-amd-x3d`): after power settings, Atlas creates and activates the SYNEZ CPU Scheduler plan under GUID `5e2e7a17-c9a0-4c0d-8e1f-000000002026` (core parking off, energy preference 0, Aggressive boost, throttle states off). Matches Apply-SYNEZ-CPU-Plan.cmd. Dual CCD does not use this plan so parking stays available.
+- **Intel** (`cpu-intel`): after power settings, prefers performant processors (P-cores) for long- and short-running threads on the active plan. Matches 2-Intel-Hybrid-Prefer-P-Cores.cmd.
+
 ## Autoruns and PowerRun
 
 | Path | SHA-256 |

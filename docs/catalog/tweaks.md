@@ -7,7 +7,7 @@ The [tweak definition schema](../../package/Executables/AtlasModules/Scripts/Twe
 
 - Categories: 8
 - Category tweaks: 209
-- Standalone tweaks: 5
+- Standalone tweaks: 8
 - Disabled definitions: 4
 
 ## How to read this page
@@ -300,6 +300,9 @@ Install modes: Fresh, Upgrade, Reapply and Rebase.
 | `scripts/set-power-settings`<br>Configure Power Settings | Turns off Fast Startup and applies your power-saving and hibernation choices. | Fresh | | Registry 1, Script `set-power-settings.ps1` |
 | `performance/x3d-checkup`<br>X3D Health Check | When Your choices selects AMD X3D, scans EXPO, BIOS age, chipset software, WHEA errors, Memory Integrity, the power plan, and dual-CCD items (core parking, V-Cache driver, Game Bar, Game Mode). Applies the fixes Atlas can make itself (Game Mode, dual-CCD core parking, Memory Integrity when VBS is already being turned off, Synez power plan when Turn off power saving was chosen). Remaining issues are written for the first-boot notice after install. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-amd-x3d` | Script `x3d-checkup.ps1` |
 | `performance/dual-ccd-fix`<br>Dual CCD X3D Fix | When Your choices selects AMD dual CCD (like 9950X3D), imports the bundled Synez dual-CCD Balanced power plan (core parking friendly) and clears the Game DVR policy that would block Xbox Game Bar. Game Mode and Game Bar install run in the user half. Matches the SYNEZ dual CCD fix pack. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-amd-dual-ccd` | Registry 1, Script `dual-ccd-fix.ps1` |
+| `performance/synez-cpu-plan-6-core`<br>SYNEZ CPU Scheduler (AMD 6 cores) | When Your choices selects AMD 6 cores, creates and activates the SYNEZ CPU Scheduler power plan with core parking off, max energy preference, Aggressive boost and throttle states off. Matches Apply-SYNEZ-CPU-Plan.cmd. Dual CCD keeps parking through its own Balanced plan instead. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-amd-6-cores` | Script `synez-cpu-plan.ps1` |
+| `performance/synez-cpu-plan-x3d`<br>SYNEZ CPU Scheduler (AMD X3D) | When Your choices selects AMD X3D, creates and activates the SYNEZ CPU Scheduler power plan with core parking off, max energy preference, Aggressive boost and throttle states off. Matches Apply-SYNEZ-CPU-Plan.cmd for single-CCD X3D. Dual CCD keeps parking through its own Balanced plan instead. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-amd-x3d` | Script `synez-cpu-plan.ps1` |
+| `performance/intel-prefer-p-cores`<br>Intel Prefer P-Cores | When Your choices selects Intel, prefers performant processors (P-cores) for long- and short-running threads on the active power plan. Matches 2-Intel-Hybrid-Prefer-P-Cores.cmd for hybrid Intel CPUs. | Fresh, Upgrade, Reapply and Rebase | Only with option `cpu-intel` | Script `intel-prefer-p-cores.ps1` |
 | `qol/appearance/atlas-theme-upgrade`<br>Refresh Theme On Upgrade | Keeps the Atlas theme as the default for new accounts when Atlas updates. The ThemeFile policy applies it at the next sign-in, without needing the user's session during the install. | Upgrade and Rebase | | Registry 1 |
 
 ## Disabled definitions
