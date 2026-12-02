@@ -3323,7 +3323,7 @@
         {
           "name": "Disable",
           "stateValue": 0,
-          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Disable SuperFetch.cmd",
+          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Disable SuperFetch (default).cmd",
           "reboot": "Recommend",
           "toolboxLauncher": "Scripts\\SuperFetch\\DisableSuperFetch.cmd",
           "work": {
@@ -3339,7 +3339,7 @@
         {
           "name": "Enable",
           "stateValue": 1,
-          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Enable SuperFetch (default).cmd",
+          "launcher": "6. Advanced Configuration\\Services\\Superfetch\\Enable SuperFetch.cmd",
           "reboot": "Recommend",
           "work": {
             "registry": 0,

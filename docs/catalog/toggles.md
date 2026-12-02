@@ -999,8 +999,8 @@ Turns SuperFetch (SysMain) and ReadyBoost on or off.
 
 | State | Value | Launcher | Restart | Work |
 | --- | --- | --- | --- | --- |
-| Disable | 0 | `6. Advanced Configuration\Services\Superfetch\Disable SuperFetch.cmd` | Recommend | MachineAction `Set-AtlasSuperFetchMachineState` |
-| Enable | 1 | `6. Advanced Configuration\Services\Superfetch\Enable SuperFetch (default).cmd` | Recommend | MachineAction `Set-AtlasSuperFetchMachineState` |
+| Disable | 0 | `6. Advanced Configuration\Services\Superfetch\Disable SuperFetch (default).cmd` | Recommend | MachineAction `Set-AtlasSuperFetchMachineState` |
+| Enable | 1 | `6. Advanced Configuration\Services\Superfetch\Enable SuperFetch.cmd` | Recommend | MachineAction `Set-AtlasSuperFetchMachineState` |
 
 ## Software
 
